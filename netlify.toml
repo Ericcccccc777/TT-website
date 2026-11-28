@@ -1,11 +1,10 @@
-# A production deploy costs 15 credits no matter how long the build takes, so a
-# commit that only touches specs, harness files or README must not spend one.
-# Exit 0 skips the build, non-zero runs it; `git diff --quiet` exits 0 exactly
-# when nothing outside the excluded paths changed. When $CACHED_COMMIT_REF is
-# missing (first build, cleared cache) git exits non-zero, so the fallback is
-# "build" rather than "silently skip".
+# 正式部署不管构建多久都按 15 credits 算，所以只改了文档、说明、README 的提交不该花这笔钱。
+# ignore 命令返回 0 = 跳过构建，非 0 = 照常构建;`git diff --quiet` 只在排除的路径以外都没改时返回 0。
+# 没有构建缓存时 Netlify 给的 CACHED_COMMIT_REF 等于 COMMIT_REF(或者是空的),同一个提交跟自己比永远「没改动」:
+# 2026-11-28 起 main 的正式构建因此全被取消(9 月以后缓存过期，被跳过的构建又不会留下缓存，就一直卡着)。
+# 所以只有确实有一个更早的、不同的提交可比时才看 diff,否则一律构建。
 [build]
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs' ':(exclude)docs-harness' ':(exclude).harness' ':(exclude).claude' ':(exclude).codex' ':(exclude).github' ':(exclude)*.md'"
+  ignore = "test -n \"$CACHED_COMMIT_REF\" && test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)docs' ':(exclude)docs-harness' ':(exclude).harness' ':(exclude).claude' ':(exclude).codex' ':(exclude).github' ':(exclude)*.md'"
 
 # Netlify secret scanning treats inlined Supabase anon URL/key (NEXT_PUBLIC) as
 # findings in the Next.js client bundle. Those vars are intended for the browser; omit by name.
