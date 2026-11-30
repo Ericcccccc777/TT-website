@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download · TMI</title>
-<meta name="description" content="Download the TMI v0.1.1 beta for macOS or Windows.">
+<meta name="description" content="Free beta v0.1.1. macOS 12 or later, Apple silicon and Intel; there&#39;s a Windows version too.">
 
 <link rel="canonical" href="https://www.tokenforest.com.au/tmi/en/download/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.tokenforest.com.au/tmi/zh/download/"><link rel="alternate" hreflang="en" href="https://www.tokenforest.com.au/tmi/en/download/"><link rel="alternate" hreflang="x-default" href="https://www.tokenforest.com.au/tmi/zh/download/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TMI">
 <meta property="og:title" content="Download · TMI">
-<meta property="og:description" content="Download the TMI v0.1.1 beta for macOS or Windows.">
+<meta property="og:description" content="Free beta v0.1.1. macOS 12 or later, Apple silicon and Intel; there&#39;s a Windows version too.">
 <meta property="og:image" content="https://www.tokenforest.com.au/tmi/img/og-en.png">
 <meta property="og:url" content="https://www.tokenforest.com.au/tmi/en/download/">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,13 +20,13 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mx2sb3zi">
-
-<script type="module" src="/tmi/js/site.js?v=mx2sb3zi"></script>
-<script type="module" src="/tmi/js/pet.js?v=mx2sb3zi"></script>
-
+<link rel="stylesheet" href="/tmi/css/site.css?v=mx3cgtmz">
+<link rel="stylesheet" href="/tmi/css/inkos.css?v=mx3cgtmz"><link rel="stylesheet" href="/tmi/css/download.css?v=mx3cgtmz">
+<script type="module" src="/tmi/js/site.js?v=mx3cgtmz"></script>
+<script type="module" src="/tmi/js/pet.js?v=mx3cgtmz"></script>
+<script type="module" src="/tmi/js/download.js?v=mx3cgtmz"></script>
 </head>
-<body class="page-download" data-lang="en">
+<body class="page-download dlb" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -48,25 +48,135 @@
 </header>
 <main id="main">
 <section class="wrap page-head">
-  <div class="panel dl">
-    <div class="dl-copy">
-      <h1 style="font-size:clamp(34px,5vw,56px)">Download</h1>
-      <p class="lead muted" style="font-size:18px;margin-top:12px">Download the TMI v0.1.1 beta for macOS or Windows.</p>
-      <div class="dl-buttons"><a class="btn btn-ink " href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-macos.dmg" >macOS</a><a class="btn btn-ink " href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-windows.zip" >Windows</a></div><p class="fine">Free test version for macOS 12 or later (Apple silicon and Intel) and Windows. Not code-signed yet.</p>
+  <div class="panel dlb-hero">
+    <div class="dlb-copy">
+      <h1>Download TMI</h1>
+      <p class="lead">Free beta v0.1.1. macOS 12 or later, Apple silicon and Intel; there&#39;s a Windows version too.</p>
+      <div class="dlb-buttons" data-dl>
+        <a class="btn btn-ink" data-os="mac" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-macos.dmg">Download for macOS<small>TokenForest-macos.dmg</small></a>
+        <a class="btn btn-ink" data-os="win" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-windows.zip" hidden>Download for Windows<small>TokenForest-windows.zip</small></a>
+      </div>
+      <p class="other"><a data-os-other="win" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-windows.zip">Also for Windows →</a><a data-os-other="mac" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-macos.dmg" hidden>Also for macOS →</a></p>
+      <div class="dl-phone" data-phone hidden><p>TMI runs on a computer. Open this page on your computer to download it.</p><button type="button" class="btn btn-sm" data-copy data-done="Copied">Copy this page&#39;s link</button></div>
     </div>
-    <div class="dl-art"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="cLAudE" fetchpriority="high" decoding="async"><img class="fig " src="/tmi/img/chars/codex_front.webp" width="300" height="390"
-    style="--nw:313.5;--nb:33.44;--body-shift:-23.5125;--span:170.33499999999998;--rise:292.59999999999997" data-frame="front" draggable="false" alt="CodeX" fetchpriority="high" decoding="async"><img class="fig " src="/tmi/img/chars/deepseek_front.webp" width="296" height="390"
-    style="--nw:296;--nb:21;--body-shift:-30.5;--span:237;--rise:322" data-frame="front" draggable="false" alt="BlueGiantFish" fetchpriority="high" decoding="async"></div>
+    <div class="dlb-art ink-os" aria-hidden="true">
+      <div class="os-screen hero-screen"><div class="os-menubar"><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span><span class="r">14:02</span></div><img class="her hero-her" src="/tmi/img/chars/claude_land.webp" width="300" height="330" alt="" loading="lazy"><div class="os-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sep"></span><svg class="gl" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M9 11h22l-2 25H11z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M6 11h28M15 11V6h10v5M16 17v13M20 17v13M24 17v13" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div></div>
+      <p class="lives"><svg class="ink-arrow lives-arrow" viewBox="0 0 100 44" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M4 6 C 40 4, 70 14, 92 38"/><path class="head" d="M80 32 L92 38 L90 24"/></svg><span>Once installed, she lives here</span></p>
+    </div>
   </div>
 </section>
-<section class="sec wrap">
-  <div class="cards2">
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">What you need for TMI v0.1.1</h2><ul class="points"><li>A Mac (Apple silicon or Intel) or a Windows PC.</li><li>To track token usage, use Claude Code, Codex or Kimi Code on this computer. Installing the app itself doesn’t require a command-line tool.</li><li>To chat with cLAudE or CodeX, sign in to the corresponding CLI using your own Claude or ChatGPT plan. For BlueGiantFish, enter your DeepSeek API key.</li></ul></div>
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">Getting started with TMI v0.1.1</h2><ol class="steps"><li>In the first-run guide, pick your main character: cLAudE, CodeX or BlueGiantFish.</li><li>For chat, open Settings → Cast, choose your companion and check Chat connection.</li><li>To join the leaderboard: Settings → Leaderboard.</li><li>WeChat, reaching out, time of her own: turn them on one by one in Settings. They all start off.</li></ol></div>
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">Opening it the first time on macOS</h2><ol class="steps"><li>Open the downloaded dmg and drag the app into Applications.</li><li>Open it from Applications. macOS will say it can&#39;t verify the app: it isn&#39;t signed with a paid Apple certificate, so this is expected. Click Done, not Move to Trash.</li><li>Open System Settings → Privacy &amp; Security, scroll down to Security, click Open Anyway next to the blocked app, authenticate, and confirm.</li><li>From then on it opens like any other app. You only do this once.</li></ol></div>
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">Windows</h2><ol class="steps"><li>Extract the whole zip first (right-click → Extract All), then run the exe inside the extracted folder.</li><li>If SmartScreen stops it, click More info → Run anyway.</li></ol>
-      <h3 style="font-size:20px;margin:24px 0 8px">Make sure it&#39;s the real thing</h3><p class="muted" style="margin:0">Every release comes with a SHA256SUMS file. Don&#39;t install a copy you got anywhere other than the releases page.</p></div>
+
+<section class="sec wrap" id="install">
+  <div class="sec-head"><h2>Install it</h2><p class="lead">The first launch gets stopped once: TMI isn&#39;t signed with a paid Apple or Microsoft certificate yet. That&#39;s expected. Just follow the pictures.</p></div>
+  <div class="dlb-bar">
+    <div class="os-tabs" role="tablist"><button type="button" role="tab" data-tab="mac" aria-selected="true">macOS</button><button type="button" role="tab" data-tab="win" aria-selected="false">Windows</button></div>
+    <div class="stuck"><b>Where are you stuck?</b><div class="chips" data-for="mac" ><a class="chip" href="#mac-1" data-jump="mac-1">The dmg is open, now what</a><a class="chip" href="#mac-2" data-jump="mac-2">It got blocked</a><a class="chip" href="#mac-3" data-jump="mac-3">Can&#39;t find Open Anyway</a><a class="chip" href="#mac-4" data-jump="mac-4">It wants a password?</a></div><div class="chips" data-for="win" hidden><a class="chip" href="#win-1" data-jump="win-1">How do I extract it</a><a class="chip" href="#win-2" data-jump="win-2">Extracted, which file</a><a class="chip" href="#win-3" data-jump="win-3">SmartScreen stopped it</a></div></div>
+  </div>
+  <ol class="stps" data-for="mac" ><li class="stp" id="mac-1">
+      <div class="stp-copy"><span class="n">1</span><h3>Drag TMI into Applications</h3><p>Open the downloaded TokenForest-macos.dmg and drag TMI onto the Applications folder next to it.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span><span class="r">14:02</span></div>
+        <div class="os-win" style="left:8%;top:16%;width:84%;height:62%"><div class="os-title"><span class="os-lights"><i></i><i></i><i></i></span><span class="t">TMI</span></div>
+          <div class="os-body dmg"><div class="os-icon"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><span>TMI</span></div>
+            <svg class="ink-arrow dmg-arrow" viewBox="0 0 120 44" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M10 34 C 40 8, 80 8, 110 30"/><path class="head" d="M98 20 L110 30 L96 36"/></svg>
+            <div class="os-icon"><svg class="gl" width="64" height="51" viewBox="0 0 64 51" aria-hidden="true">
+<path d="M3 9a4 4 0 0 1 4-4h15l6 6h29a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M3 18h58" stroke="#1F1E1D" stroke-width="2"/>
+<path d="M24 41l8-16 8 16M27.5 35h9" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span>Applications</span></div>
+            <span class="ghost"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"></span></div></div>
+        <div class="os-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sep"></span><svg class="gl" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M9 11h22l-2 25H11z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M6 11h28M15 11V6h10v5M16 17v13M20 17v13M24 17v13" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div></div></div></li><li class="stp" id="mac-2">
+      <div class="stp-copy"><span class="n">2</span><h3>Open it, it gets stopped once</h3><p>Open TMI from Applications. macOS says it can&#39;t verify it. Click Done, not Move to Trash.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span><span class="r">14:02</span></div>
+        <div class="os-win dim" style="left:6%;top:14%;width:88%;height:64%"><div class="os-title"><span class="os-lights"><i></i><i></i><i></i></span><span class="t">Applications</span></div><div class="os-body"></div></div>
+        <div class="os-alert"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><h4>“TMI” Not Opened</h4><p>Apple could not verify “TMI” is free of malware that may harm your Mac or compromise your privacy.</p>
+          <div class="acts"><span class="ringed"><span class="os-btn def">Done</span><span class="ink-note ok note-r">Click this</span></span><span class="crossed"><span class="os-btn">Move to Trash</span><span class="ink-note no note-r">Not this</span></span></div></div></div></div></li><li class="stp" id="mac-3">
+      <div class="stp-copy"><span class="n">3</span><h3>Allow it in Privacy &amp; Security</h3><p>Open System Settings → Privacy &amp; Security, scroll all the way down to Security and click Open Anyway.</p><p class="tip">The button stays there for about an hour after you try to open TMI. Don&#39;t see it? Open TMI once more.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span><span class="r">14:02</span></div>
+        <div class="os-win" style="left:4%;top:12%;width:92%;height:76%"><div class="os-title"><span class="os-lights"><i></i><i></i><i></i></span><span class="t">Privacy &amp; Security</span></div>
+          <div class="os-body"><div class="os-settings"><div class="os-side"><span class="">General</span><span class="">Appearance</span><span class="">Accessibility</span><span class="">Control Center</span><span class="">Desktop &amp; Dock</span><span class="">Displays</span><span class="sel">Privacy &amp; Security</span><span class="">Touch ID &amp; Password</span></div>
+            <div class="os-pane static"><div class="os-group fade"><div class="chev">Camera</div><div class="chev">Accessibility</div></div>
+              <h5>Security</h5>
+              <div class="os-group"><div>Allow applications from</div><div class="muted">App Store &amp; Known Developers</div>
+                <div class="blocked"><span>“TMI” was blocked to protect your Mac.</span><span class="ringed"><span class="os-btn">Open Anyway</span><span class="ink-note ok note-t">Click this</span></span></div></div>
+              <span class="pane-cue">Scroll down ↓</span></div></div></div></div></div></div></li><li class="stp" id="mac-4">
+      <div class="stp-copy"><span class="n">4</span><h3>Confirm and enter your password</h3><p>Click Open Anyway once more, then enter your Mac login password or use Touch ID.</p><p class="tip">That&#39;s macOS asking. A web page will never ask for your password.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span><span class="r">14:02</span></div>
+        <div class="os-alert left"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><h4>Open “TMI”?</h4>
+          <div class="acts"><span class="ringed"><span class="os-btn def">Open Anyway</span><span class="ink-note ok note-r">1</span></span><span class="os-btn">Cancel</span></div></div>
+        <div class="os-alert right"><span class="fp"><svg class="gl" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round">
+<path d="M12 34c-2-4-3-7-3-11a14 14 0 0 1 28 0v2"/><path d="M16 38c-1.5-3.5-2.5-8-2.5-15a9.5 9.5 0 0 1 19 0c0 4 0 7-1 10"/>
+<path d="M21 40c-1-4-2-9-2-17a4 4 0 0 1 8 0c0 6 0 11-2 16"/><path d="M23 23c0 7 0 12 3 18"/>
+</svg></span><p>Use Touch ID or enter your password to allow this.</p><div class="os-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="acts"><span class="ringed"><span class="os-btn def">OK</span><span class="ink-note ok note-r">2</span></span></div></div>
+        <svg class="ink-arrow between" viewBox="0 0 90 40" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M6 30 C 30 6, 60 6, 84 26"/><path class="head" d="M72 18 L84 26 L70 32"/></svg></div></div></li><li class="stp" id="mac-5">
+      <div class="stp-copy"><span class="n">5</span><h3>She moves in</h3><p>From then on it opens like any other app. You only do this once.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art home"><div class="os-menubar"><span><b>Finder</b></span><span>File</span><span>Edit</span><span>View</span><span class="r">14:02</span></div><img class="her home-her" src="/tmi/img/chars/claude_land.webp" width="300" height="330" alt="" loading="lazy"><span class="say-mini">I&#39;m in!</span><div class="os-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sep"></span><svg class="gl" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M9 11h22l-2 25H11z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M6 11h28M15 11V6h10v5M16 17v13M20 17v13M24 17v13" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div></div></div></li></ol><ol class="stps" data-for="win" hidden><li class="stp" id="win-1">
+      <div class="stp-copy"><span class="n">1</span><h3>Extract All first</h3><p>Right-click the downloaded TokenForest-windows.zip and choose Extract All.</p><p class="tip">Don&#39;t double-click inside the zip. It won&#39;t start from there.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art">
+        <div class="os-win w11" style="left:6%;top:8%;width:88%;height:74%"><div class="os-title"><span class="t">Downloads</span><span class="win-ctl">— ☐ ✕</span></div>
+          <div class="os-body"><div class="os-head"><span>Name</span><span>Type</span></div>
+            <div class="os-files"><span class="os-file sel"><svg class="gl" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+<path d="M5 2h11l5 5v17H5z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M16 2v5h5" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M11 4h2M11 7h2M11 10h2M11 13h2" stroke="#1F1E1D" stroke-width="1.8"/><rect x="10" y="15" width="4" height="5" fill="#1F1E1D"/>
+</svg><span>TokenForest-windows.zip</span><span class="kind">Compressed (zipped) Folder</span></span></div>
+            <div class="os-menu" style="left:18%;top:62px"><span class="mi">Open</span><span class="ringed"><span class="mi">Extract All…</span><span class="ink-note ok note-r">Click this</span></span><hr><span class="mi">Copy as path</span><span class="mi">Show more options</span></div></div></div>
+        <div class="os-taskbar" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><b>14:02</b></div></div></div></li><li class="stp" id="win-2">
+      <div class="stp-copy"><span class="n">2</span><h3>Run TMI.exe</h3><p>Open the extracted folder and double-click TMI.exe. Leave the _internal folder next to it.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art">
+        <div class="os-win w11" style="left:6%;top:8%;width:88%;height:74%"><div class="os-title"><span class="t">TokenForest-windows</span><span class="win-ctl">— ☐ ✕</span></div>
+          <div class="os-body"><div class="os-head"><span>Name</span><span>Type</span></div>
+            <div class="os-files"><span class="os-file"><svg class="gl" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+<path d="M2 6a2 2 0 0 1 2-2h6l2 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+</svg><span>_internal</span><span class="kind">File folder</span></span>
+              <span class="ringed"><span class="os-file"><img class="app-ico sm" src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><span>TMI.exe</span><span class="kind">Application</span></span><span class="ink-note ok note-b">Click this</span></span></div></div></div>
+        <div class="os-taskbar" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><b>14:02</b></div></div></div></li><li class="stp" id="win-3">
+      <div class="stp-copy"><span class="n">3</span><h3>If SmartScreen stops it</h3><p>Click More info first, then Run anyway. TMI isn&#39;t signed with a paid Microsoft certificate yet, so this is expected.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art two">
+        <div class="os-smart a"><h4><svg class="gl" width="22" height="22" viewBox="0 0 30 30" aria-hidden="true">
+<path d="M15 3l10 4v8c0 6-4.5 10-10 12C9.5 25 5 21 5 15V7z" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M11 15l3 3 6-6" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>Windows protected your PC</h4><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting.</p><span class="ringed"><span class="os-link">More info</span><span class="ink-note ok note-b">1</span></span>
+          <div class="acts"><span class="os-btn">Don&#39;t run</span></div></div>
+        <svg class="ink-arrow between" viewBox="0 0 90 40" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M6 30 C 30 6, 60 6, 84 26"/><path class="head" d="M72 18 L84 26 L70 32"/></svg>
+        <div class="os-smart b"><h4><svg class="gl" width="22" height="22" viewBox="0 0 30 30" aria-hidden="true">
+<path d="M15 3l10 4v8c0 6-4.5 10-10 12C9.5 25 5 21 5 15V7z" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M11 15l3 3 6-6" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>Windows protected your PC</h4><div class="meta"><span><b>App:</b> TMI.exe</span><span><b>Publisher:</b> Unknown publisher</span></div>
+          <div class="acts"><span class="ringed"><span class="os-btn def">Run anyway</span><span class="ink-note ok note-t">2</span></span><span class="os-btn">Don&#39;t run</span></div></div></div></div></li><li class="stp" id="win-4">
+      <div class="stp-copy"><span class="n">4</span><h3>She moves in</h3><p>You only do this once. After that, just double-click.</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art home"><img class="her home-her win" src="/tmi/img/chars/claude_land.webp" width="300" height="330" alt="" loading="lazy"><span class="say-mini win">I&#39;m in!</span><div class="os-taskbar" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><b>14:02</b></div></div></div></li></ol>
+</section>
+
+<section class="sec wrap" id="after">
+  <div class="sec-head"><h2>Once she&#39;s in</h2></div>
+  <div class="cards3"><div class="panel card3">
+    <img src="/tmi/img/chars/claude_idle.webp" width="300" height="330" alt="" loading="lazy">
+    <h3>Keep you company</h3><p>Nothing to set up.</p><span class="where">Right away</span></div><div class="panel card3">
+    <img src="/tmi/img/chars/claude_ledger.webp" width="300" height="330" alt="" loading="lazy">
+    <h3>Track the tokens you spend</h3><p>Use Claude Code, Codex or Kimi Code on this computer and she keeps count.</p><span class="where">Automatic</span></div><div class="panel card3">
+    <img src="/tmi/img/chars/claude_chat_a.webp" width="300" height="330" alt="" loading="lazy">
+    <h3>Chat with you</h3><p>cLAudE and CodeX use your own Claude or ChatGPT plan through their CLI; BlueGiantFish uses your own DeepSeek API key.</p><span class="where">Settings → Cast → Chat connection</span></div></div>
+  <p class="offs">Leaderboard, WeChat, reaching out, time of her own: they all start off. Turn them on one by one in Settings.</p>
+  <div class="cards2b">
+    <div class="panel pad upd"><div class="upd-card ink-os" aria-hidden="true"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="40" height="40" alt="" draggable="false"><div><b>TMI 0.1.2 is out</b><span>Click to update; it reopens by itself</span></div><i>×</i></div>
+      <h3>From now on it updates itself</h3><p>Turn on Auto-check for updates in Settings → About. When a new version is out, this card pops up in the top-right corner. Click Download and Update, then Restart Now. Coming from 0.1.0, install this one by hand.</p></div>
+    <div class="panel pad vfb"><img src="/tmi/img/chars/claude_stamp_c.webp" width="300" height="330" alt="" loading="lazy">
+      <div><h3>Make sure it&#39;s the real thing</h3><p>Every release comes with a SHA256SUMS file. Only download from this page or the GitHub releases page; don&#39;t install a copy from anywhere else.</p><p class="files"><code>SHA256SUMS</code></p>
+      <a class="btn btn-sm" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest" rel="noopener" target="_blank">Check on GitHub</a></div></div>
   </div>
 </section>
 </main>

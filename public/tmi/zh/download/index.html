@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>下载 · TMI</title>
-<meta name="description" content="下载 TMI v0.1.1 测试版，适用于 macOS 和 Windows。">
+<meta name="description" content="免费测试版 v0.1.1。macOS 12 及以上，Apple 芯片和 Intel 都能用；也有 Windows 版。">
 
 <link rel="canonical" href="https://www.tokenforest.com.au/tmi/zh/download/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.tokenforest.com.au/tmi/zh/download/"><link rel="alternate" hreflang="en" href="https://www.tokenforest.com.au/tmi/en/download/"><link rel="alternate" hreflang="x-default" href="https://www.tokenforest.com.au/tmi/zh/download/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TMI">
 <meta property="og:title" content="下载 · TMI">
-<meta property="og:description" content="下载 TMI v0.1.1 测试版，适用于 macOS 和 Windows。">
+<meta property="og:description" content="免费测试版 v0.1.1。macOS 12 及以上，Apple 芯片和 Intel 都能用；也有 Windows 版。">
 <meta property="og:image" content="https://www.tokenforest.com.au/tmi/img/og-zh.png">
 <meta property="og:url" content="https://www.tokenforest.com.au/tmi/zh/download/">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,13 +20,13 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mx2sb3zi">
-
-<script type="module" src="/tmi/js/site.js?v=mx2sb3zi"></script>
-<script type="module" src="/tmi/js/pet.js?v=mx2sb3zi"></script>
-
+<link rel="stylesheet" href="/tmi/css/site.css?v=mx3cgtmz">
+<link rel="stylesheet" href="/tmi/css/inkos.css?v=mx3cgtmz"><link rel="stylesheet" href="/tmi/css/download.css?v=mx3cgtmz">
+<script type="module" src="/tmi/js/site.js?v=mx3cgtmz"></script>
+<script type="module" src="/tmi/js/pet.js?v=mx3cgtmz"></script>
+<script type="module" src="/tmi/js/download.js?v=mx3cgtmz"></script>
 </head>
-<body class="page-download" data-lang="zh">
+<body class="page-download dlb" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a>
 <header class="topbar">
   <div class="wrap topbar-in">
@@ -48,25 +48,135 @@
 </header>
 <main id="main">
 <section class="wrap page-head">
-  <div class="panel dl">
-    <div class="dl-copy">
-      <h1 style="font-size:clamp(34px,5vw,56px)">下载</h1>
-      <p class="lead muted" style="font-size:18px;margin-top:12px">下载 TMI v0.1.1 测试版，适用于 macOS 和 Windows。</p>
-      <div class="dl-buttons"><a class="btn btn-ink " href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-macos.dmg" >macOS 版</a><a class="btn btn-ink " href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-windows.zip" >Windows 版</a></div><p class="fine">免费测试版，macOS 12 及以上（Apple 芯片和 Intel 都能用）和 Windows，暂时没有代码签名。</p>
+  <div class="panel dlb-hero">
+    <div class="dlb-copy">
+      <h1>下载 TMI</h1>
+      <p class="lead">免费测试版 v0.1.1。macOS 12 及以上，Apple 芯片和 Intel 都能用；也有 Windows 版。</p>
+      <div class="dlb-buttons" data-dl>
+        <a class="btn btn-ink" data-os="mac" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-macos.dmg">下载 macOS 版<small>TokenForest-macos.dmg</small></a>
+        <a class="btn btn-ink" data-os="win" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-windows.zip" hidden>下载 Windows 版<small>TokenForest-windows.zip</small></a>
+      </div>
+      <p class="other"><a data-os-other="win" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-windows.zip">也有 Windows 版 →</a><a data-os-other="mac" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest/download/TokenForest-macos.dmg" hidden>也有 macOS 版 →</a></p>
+      <div class="dl-phone" data-phone hidden><p>TMI 装在电脑上。在电脑上打开这一页再下载。</p><button type="button" class="btn btn-sm" data-copy data-done="复制好了">复制这一页的链接</button></div>
     </div>
-    <div class="dl-art"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="克劳德" fetchpriority="high" decoding="async"><img class="fig " src="/tmi/img/chars/codex_front.webp" width="300" height="390"
-    style="--nw:313.5;--nb:33.44;--body-shift:-23.5125;--span:170.33499999999998;--rise:292.59999999999997" data-frame="front" draggable="false" alt="代码X" fetchpriority="high" decoding="async"><img class="fig " src="/tmi/img/chars/deepseek_front.webp" width="296" height="390"
-    style="--nw:296;--nb:21;--body-shift:-30.5;--span:237;--rise:322" data-frame="front" draggable="false" alt="蓝色大肥鱼" fetchpriority="high" decoding="async"></div>
+    <div class="dlb-art ink-os" aria-hidden="true">
+      <div class="os-screen hero-screen"><div class="os-menubar"><span><b>访达</b></span><span>文件</span><span>编辑</span><span>显示</span><span class="r">14:02</span></div><img class="her hero-her" src="/tmi/img/chars/claude_land.webp" width="300" height="330" alt="" loading="lazy"><div class="os-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sep"></span><svg class="gl" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M9 11h22l-2 25H11z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M6 11h28M15 11V6h10v5M16 17v13M20 17v13M24 17v13" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div></div>
+      <p class="lives"><svg class="ink-arrow lives-arrow" viewBox="0 0 100 44" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M4 6 C 40 4, 70 14, 92 38"/><path class="head" d="M80 32 L92 38 L90 24"/></svg><span>装好以后，她住在这儿</span></p>
+    </div>
   </div>
 </section>
-<section class="sec wrap">
-  <div class="cards2">
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">使用 TMI v0.1.1 需要什么</h2><ul class="points"><li>一台 Mac（Apple 芯片和 Intel 都能用）或 Windows 电脑。</li><li>想记录 Token 用量，可以在这台电脑上使用 Claude Code、Codex 或 Kimi Code。单独安装 App 无需命令行工具。</li><li>和 cLAudE 或 CodeX 聊天，用自己的 Claude 或 ChatGPT 订阅登录对应的命令行。和大肥鱼聊天，填入自己的 DeepSeek API 密钥。</li></ul></div>
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">TMI v0.1.1 首次使用指南</h2><ol class="steps"><li>首次引导里选一位当主角色：cLAudE、CodeX 或大肥鱼。</li><li>打开「设置 → 她们」，选中想聊天的角色，在「聊天连接」里查看连接状态。</li><li>想上排行榜：设置 → 排行榜。</li><li>想连微信、让她主动找你、让她自己出去逛：设置里一样一样打开，默认都关着。</li></ol></div>
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">macOS 第一次打开</h2><ol class="steps"><li>打开下载的 dmg，把 App 拖进「应用程序」文件夹。</li><li>从「应用程序」里打开。会提示「无法验证」：App 没有买苹果的签名，这一步正常。点「完成」，别点「移到废纸篓」。</li><li>打开「系统设置 → 隐私与安全性」，往下翻到「安全性」，在被阻止的那一行旁边点「仍要打开」，验证身份，再确认一次。</li><li>之后就跟别的 App 一样了，只需要这一次。</li></ol></div>
-    <div class="panel pad"><h2 style="font-size:24px;margin-bottom:14px">Windows</h2><ol class="steps"><li>先把 zip 完整解压（右键 → 全部解压），再进解压出来的文件夹运行里面的 exe。</li><li>SmartScreen 拦的话，点「更多信息 → 仍要运行」。</li></ol>
-      <h3 style="font-size:20px;margin:24px 0 8px">确认下的是真的</h3><p class="muted" style="margin:0">每个版本都附一份 SHA256SUMS。下载页之外的地方给你的安装包，别装。</p></div>
+
+<section class="sec wrap" id="install">
+  <div class="sec-head"><h2>装好它</h2><p class="lead">第一次打开时系统会拦一下：没买苹果和微软的签名，这一步正常。照着图点就行。</p></div>
+  <div class="dlb-bar">
+    <div class="os-tabs" role="tablist"><button type="button" role="tab" data-tab="mac" aria-selected="true">macOS</button><button type="button" role="tab" data-tab="win" aria-selected="false">Windows</button></div>
+    <div class="stuck"><b>卡在哪一步？</b><div class="chips" data-for="mac" ><a class="chip" href="#mac-1" data-jump="mac-1">dmg 打开了，然后呢</a><a class="chip" href="#mac-2" data-jump="mac-2">打开时被拦住了</a><a class="chip" href="#mac-3" data-jump="mac-3">找不到「仍要打开」</a><a class="chip" href="#mac-4" data-jump="mac-4">要输密码？</a></div><div class="chips" data-for="win" hidden><a class="chip" href="#win-1" data-jump="win-1">怎么解压</a><a class="chip" href="#win-2" data-jump="win-2">解压了，运行哪个</a><a class="chip" href="#win-3" data-jump="win-3">被 SmartScreen 拦了</a></div></div>
+  </div>
+  <ol class="stps" data-for="mac" ><li class="stp" id="mac-1">
+      <div class="stp-copy"><span class="n">1</span><h3>把 TMI 拖进「应用程序」</h3><p>打开下载的 TokenForest-macos.dmg，把 TMI 拖到旁边的 Applications 文件夹上。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>访达</b></span><span>文件</span><span>编辑</span><span>显示</span><span class="r">14:02</span></div>
+        <div class="os-win" style="left:8%;top:16%;width:84%;height:62%"><div class="os-title"><span class="os-lights"><i></i><i></i><i></i></span><span class="t">TMI</span></div>
+          <div class="os-body dmg"><div class="os-icon"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><span>TMI</span></div>
+            <svg class="ink-arrow dmg-arrow" viewBox="0 0 120 44" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M10 34 C 40 8, 80 8, 110 30"/><path class="head" d="M98 20 L110 30 L96 36"/></svg>
+            <div class="os-icon"><svg class="gl" width="64" height="51" viewBox="0 0 64 51" aria-hidden="true">
+<path d="M3 9a4 4 0 0 1 4-4h15l6 6h29a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M3 18h58" stroke="#1F1E1D" stroke-width="2"/>
+<path d="M24 41l8-16 8 16M27.5 35h9" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><span>Applications</span></div>
+            <span class="ghost"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"></span></div></div>
+        <div class="os-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sep"></span><svg class="gl" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M9 11h22l-2 25H11z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M6 11h28M15 11V6h10v5M16 17v13M20 17v13M24 17v13" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div></div></div></li><li class="stp" id="mac-2">
+      <div class="stp-copy"><span class="n">2</span><h3>打开它，会被拦一下</h3><p>从「应用程序」里打开 TMI。系统会说无法验证它，点「完成」，别点「移到废纸篓」。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>访达</b></span><span>文件</span><span>编辑</span><span>显示</span><span class="r">14:02</span></div>
+        <div class="os-win dim" style="left:6%;top:14%;width:88%;height:64%"><div class="os-title"><span class="os-lights"><i></i><i></i><i></i></span><span class="t">应用程序</span></div><div class="os-body"></div></div>
+        <div class="os-alert"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><h4>未打开“TMI”</h4><p>Apple 无法验证“TMI”是否包含可能危害 Mac 安全或泄漏隐私的恶意软件。</p>
+          <div class="acts"><span class="ringed"><span class="os-btn def">完成</span><span class="ink-note ok note-r">点这个</span></span><span class="crossed"><span class="os-btn">移到废纸篓</span><span class="ink-note no note-r">别点</span></span></div></div></div></div></li><li class="stp" id="mac-3">
+      <div class="stp-copy"><span class="n">3</span><h3>去「隐私与安全性」放行</h3><p>打开「系统设置 → 隐私与安全性」，一直往下翻到「安全性」，点「仍要打开」。</p><p class="tip">这个按钮在你试着打开 TMI 之后一小时内都在。没看到，就回去再打开一次 TMI。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>访达</b></span><span>文件</span><span>编辑</span><span>显示</span><span class="r">14:02</span></div>
+        <div class="os-win" style="left:4%;top:12%;width:92%;height:76%"><div class="os-title"><span class="os-lights"><i></i><i></i><i></i></span><span class="t">隐私与安全性</span></div>
+          <div class="os-body"><div class="os-settings"><div class="os-side"><span class="">通用</span><span class="">外观</span><span class="">辅助功能</span><span class="">控制中心</span><span class="">桌面与程序坞</span><span class="">显示器</span><span class="sel">隐私与安全性</span><span class="">触控 ID 与密码</span></div>
+            <div class="os-pane static"><div class="os-group fade"><div class="chev">相机</div><div class="chev">辅助功能</div></div>
+              <h5>安全性</h5>
+              <div class="os-group"><div>允许从以下位置下载的应用程序</div><div class="muted">App Store 与已知开发者</div>
+                <div class="blocked"><span>已阻止使用“TMI”，以保护你的 Mac。</span><span class="ringed"><span class="os-btn">仍要打开</span><span class="ink-note ok note-t">点这个</span></span></div></div>
+              <span class="pane-cue">往下翻 ↓</span></div></div></div></div></div></div></li><li class="stp" id="mac-4">
+      <div class="stp-copy"><span class="n">4</span><h3>确认，再输一次密码</h3><p>再点一次「仍要打开」，然后输入 Mac 的登录密码，或者按一下指纹。</p><p class="tip">这是系统在问你。网页永远不会问你要密码。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art"><div class="os-menubar"><span><b>访达</b></span><span>文件</span><span>编辑</span><span>显示</span><span class="r">14:02</span></div>
+        <div class="os-alert left"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><h4>打开“TMI”？</h4>
+          <div class="acts"><span class="ringed"><span class="os-btn def">仍要打开</span><span class="ink-note ok note-r">1</span></span><span class="os-btn">取消</span></div></div>
+        <div class="os-alert right"><span class="fp"><svg class="gl" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round">
+<path d="M12 34c-2-4-3-7-3-11a14 14 0 0 1 28 0v2"/><path d="M16 38c-1.5-3.5-2.5-8-2.5-15a9.5 9.5 0 0 1 19 0c0 4 0 7-1 10"/>
+<path d="M21 40c-1-4-2-9-2-17a4 4 0 0 1 8 0c0 6 0 11-2 16"/><path d="M23 23c0 7 0 12 3 18"/>
+</svg></span><p>用触控 ID 或输入密码以允许此操作。</p><div class="os-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="acts"><span class="ringed"><span class="os-btn def">好</span><span class="ink-note ok note-r">2</span></span></div></div>
+        <svg class="ink-arrow between" viewBox="0 0 90 40" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M6 30 C 30 6, 60 6, 84 26"/><path class="head" d="M72 18 L84 26 L70 32"/></svg></div></div></li><li class="stp" id="mac-5">
+      <div class="stp-copy"><span class="n">5</span><h3>她住进来了</h3><p>之后就跟别的 App 一样打开，只需要这一次。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art home"><div class="os-menubar"><span><b>访达</b></span><span>文件</span><span>编辑</span><span>显示</span><span class="r">14:02</span></div><img class="her home-her" src="/tmi/img/chars/claude_land.webp" width="300" height="330" alt="" loading="lazy"><span class="say-mini">住进来了！</span><div class="os-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="sep"></span><svg class="gl" width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+<path d="M9 11h22l-2 25H11z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M6 11h28M15 11V6h10v5M16 17v13M20 17v13M24 17v13" fill="none" stroke="#1F1E1D" stroke-width="2.2" stroke-linecap="round"/>
+</svg></div></div></div></li></ol><ol class="stps" data-for="win" hidden><li class="stp" id="win-1">
+      <div class="stp-copy"><span class="n">1</span><h3>先全部解压缩</h3><p>在下载的 TokenForest-windows.zip 上点右键，选「全部解压缩」。</p><p class="tip">别直接在压缩包里双击，那样打不开。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art">
+        <div class="os-win w11" style="left:6%;top:8%;width:88%;height:74%"><div class="os-title"><span class="t">下载</span><span class="win-ctl">— ☐ ✕</span></div>
+          <div class="os-body"><div class="os-head"><span>名称</span><span>类型</span></div>
+            <div class="os-files"><span class="os-file sel"><svg class="gl" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+<path d="M5 2h11l5 5v17H5z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M16 2v5h5" fill="none" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M11 4h2M11 7h2M11 10h2M11 13h2" stroke="#1F1E1D" stroke-width="1.8"/><rect x="10" y="15" width="4" height="5" fill="#1F1E1D"/>
+</svg><span>TokenForest-windows.zip</span><span class="kind">压缩(zipped)文件夹</span></span></div>
+            <div class="os-menu" style="left:18%;top:62px"><span class="mi">打开</span><span class="ringed"><span class="mi">全部解压缩…</span><span class="ink-note ok note-r">点这个</span></span><hr><span class="mi">复制文件地址</span><span class="mi">显示更多选项</span></div></div></div>
+        <div class="os-taskbar" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><b>14:02</b></div></div></div></li><li class="stp" id="win-2">
+      <div class="stp-copy"><span class="n">2</span><h3>运行 TMI.exe</h3><p>进解压出来的文件夹，双击 TMI.exe。旁边的 _internal 文件夹别动，它要和 TMI.exe 放在一起。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art">
+        <div class="os-win w11" style="left:6%;top:8%;width:88%;height:74%"><div class="os-title"><span class="t">TokenForest-windows</span><span class="win-ctl">— ☐ ✕</span></div>
+          <div class="os-body"><div class="os-head"><span>名称</span><span>类型</span></div>
+            <div class="os-files"><span class="os-file"><svg class="gl" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+<path d="M2 6a2 2 0 0 1 2-2h6l2 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#ECE5D8" stroke="#1F1E1D" stroke-width="1.8" stroke-linejoin="round"/>
+</svg><span>_internal</span><span class="kind">文件夹</span></span>
+              <span class="ringed"><span class="os-file"><img class="app-ico sm" src="/tmi/img/icon/apple-touch-icon.png" width="64" height="64" alt="" draggable="false"><span>TMI.exe</span><span class="kind">应用程序</span></span><span class="ink-note ok note-b">点这个</span></span></div></div></div>
+        <div class="os-taskbar" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><b>14:02</b></div></div></div></li><li class="stp" id="win-3">
+      <div class="stp-copy"><span class="n">3</span><h3>SmartScreen 拦的话</h3><p>先点「更多信息」，再点「仍要运行」。没买微软的签名，所以会被拦，这一步正常。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art two">
+        <div class="os-smart a"><h4><svg class="gl" width="22" height="22" viewBox="0 0 30 30" aria-hidden="true">
+<path d="M15 3l10 4v8c0 6-4.5 10-10 12C9.5 25 5 21 5 15V7z" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M11 15l3 3 6-6" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>Windows 已保护你的电脑</h4><p>Microsoft Defender SmartScreen 阻止了无法识别的应用启动。</p><span class="ringed"><span class="os-link">更多信息</span><span class="ink-note ok note-b">1</span></span>
+          <div class="acts"><span class="os-btn">不运行</span></div></div>
+        <svg class="ink-arrow between" viewBox="0 0 90 40" aria-hidden="true" fill="none" stroke="#1F1E1D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" pathLength="1" d="M6 30 C 30 6, 60 6, 84 26"/><path class="head" d="M72 18 L84 26 L70 32"/></svg>
+        <div class="os-smart b"><h4><svg class="gl" width="22" height="22" viewBox="0 0 30 30" aria-hidden="true">
+<path d="M15 3l10 4v8c0 6-4.5 10-10 12C9.5 25 5 21 5 15V7z" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M11 15l3 3 6-6" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>Windows 已保护你的电脑</h4><div class="meta"><span><b>应用:</b> TMI.exe</span><span><b>发布者:</b> 未知发布者</span></div>
+          <div class="acts"><span class="ringed"><span class="os-btn def">仍要运行</span><span class="ink-note ok note-t">2</span></span><span class="os-btn">不运行</span></div></div></div></div></li><li class="stp" id="win-4">
+      <div class="stp-copy"><span class="n">4</span><h3>她住进来了</h3><p>只需要这一次，以后双击就开。</p></div>
+      <div class="stp-art ink-os" aria-hidden="true"><div class="os-screen art home"><img class="her home-her win" src="/tmi/img/chars/claude_land.webp" width="300" height="330" alt="" loading="lazy"><span class="say-mini win">住进来了！</span><div class="os-taskbar" aria-hidden="true"><i></i><i></i><i class="on"></i><i></i><b>14:02</b></div></div></div></li></ol>
+</section>
+
+<section class="sec wrap" id="after">
+  <div class="sec-head"><h2>装好之后</h2></div>
+  <div class="cards3"><div class="panel card3">
+    <img src="/tmi/img/chars/claude_idle.webp" width="300" height="330" alt="" loading="lazy">
+    <h3>住在桌上陪你</h3><p>什么都不用准备。</p><span class="where">装好就有</span></div><div class="panel card3">
+    <img src="/tmi/img/chars/claude_ledger.webp" width="300" height="330" alt="" loading="lazy">
+    <h3>记你花了多少 token</h3><p>这台电脑上用 Claude Code、Codex 或 Kimi Code，她自动记。</p><span class="where">自动</span></div><div class="panel card3">
+    <img src="/tmi/img/chars/claude_chat_a.webp" width="300" height="330" alt="" loading="lazy">
+    <h3>跟你聊天</h3><p>cLAudE、CodeX 用你自己的 Claude、ChatGPT 订阅登录命令行；大肥鱼填你自己的 DeepSeek API key。</p><span class="where">设置 → 她们 → 聊天连接</span></div></div>
+  <p class="offs">排行榜、连微信、她主动找你、她自己出去逛：默认都关着，想要了在设置里一样一样打开。</p>
+  <div class="cards2b">
+    <div class="panel pad upd"><div class="upd-card ink-os" aria-hidden="true"><img class="app-ico " src="/tmi/img/icon/apple-touch-icon.png" width="40" height="40" alt="" draggable="false"><div><b>TMI 有新版本 0.1.2</b><span>点这里更新，换好会自己重新打开</span></div><i>×</i></div>
+      <h3>以后它会自己更新</h3><p>在「设置 → 关于」打开「自动检查更新」。有新版本时屏幕右上角会冒出这张小条，点「下载并更新」，再点「立即重启」。从 0.1.0 升上来，要手动装这一次。</p></div>
+    <div class="panel pad vfb"><img src="/tmi/img/chars/claude_stamp_c.webp" width="300" height="330" alt="" loading="lazy">
+      <div><h3>确认下的是真的</h3><p>每个版本都附一份 SHA256SUMS。只从这一页或 GitHub 发布页下载，别处给你的安装包别装。</p><p class="files"><code>SHA256SUMS</code></p>
+      <a class="btn btn-sm" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/latest" rel="noopener" target="_blank">去 GitHub 发布页核对</a></div></div>
   </div>
 </section>
 </main>

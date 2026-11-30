@@ -1,0 +1,105 @@
+/* 墨线小样:网页上画的系统界面示意(不是截图)。按钮上的字和真系统一致,画法用本站的墨线、纸色、网点。 */
+.ink-os { --win: #FBF8F2; --bar: var(--paper-2); --hi: var(--clay); font-family: var(--sans); color: var(--ink); }
+.ink-os *, .ink-os *::before, .ink-os *::after { box-sizing: border-box; }
+.ink-os button { font: inherit; color: inherit; }
+.ink-os .gl { display: block; flex: none; }
+
+/* 屏幕 */
+.os-screen { position: relative; border: var(--line) solid var(--ink); border-radius: 16px; background: var(--paper-2); overflow: hidden; isolation: isolate; }
+.os-screen::before { content: ""; position: absolute; inset: 0; background-image: var(--dots-1); background-size: 7px 7px; opacity: .07; pointer-events: none; z-index: 0; }
+.os-menubar { position: absolute; left: 0; right: 0; top: 0; height: 26px; display: flex; align-items: center; gap: 16px; padding: 0 14px; border-bottom: var(--thin) solid var(--ink); background: var(--win); font-size: 13px; font-weight: 600; z-index: 2; white-space: nowrap; overflow: hidden; }
+.os-menubar .r { margin-left: auto; font-family: var(--mono); font-weight: 400; }
+.os-dock { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px; padding: 6px 9px; border: var(--thin) solid var(--ink); border-radius: 12px; background: var(--win); z-index: 2; }
+.os-dock i { width: 22px; height: 22px; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--paper-2); }
+.os-dock .sep { width: 1.5px; height: 22px; background: var(--ink); opacity: .4; }
+.os-taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: flex; align-items: center; justify-content: center; gap: 8px; border-top: var(--thin) solid var(--ink); background: var(--win); z-index: 2; }
+.os-taskbar i { width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 4px; }
+.os-taskbar i.on { background: var(--ink); }
+.os-taskbar b { position: absolute; right: 12px; font: 400 12px var(--mono); }
+
+/* 窗口 */
+.os-win { position: absolute; background: var(--win); border: var(--line) solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); overflow: hidden; z-index: 1; display: flex; flex-direction: column; }
+.os-win.w11 { border-radius: 8px; }
+.os-title { height: 32px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: var(--thin) solid var(--ink); background: var(--bar); font-size: 14px; font-weight: 700; white-space: nowrap; }
+.os-lights { display: flex; gap: 6px; flex: none; }
+.os-lights i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--win); }
+.os-title .t { flex: 1; text-align: center; margin-right: 52px; overflow: hidden; text-overflow: ellipsis; }
+.w11 .os-title .t { text-align: left; margin-right: 0; }
+.win-ctl { margin-left: auto; display: flex; gap: 16px; font: 400 14px var(--mono); }
+.os-body { position: relative; flex: 1; min-height: 0; }
+
+/* 图标 */
+.os-icon { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-align: center; border: 0; background: none; padding: 6px; border-radius: 10px; }
+button.os-icon { cursor: pointer; }
+button.os-icon:hover { background: rgba(31, 30, 29, .06); }
+.app-ico { display: block; width: 64px; height: 64px; border-radius: 15px; border: var(--line) solid var(--ink); background: #fff; object-fit: cover; }
+.app-ico.sm { width: 26px; height: 26px; border-radius: 6px; border-width: 1.5px; }
+
+/* 弹窗(macOS 那种居中的) */
+.os-alert { position: absolute; left: 50%; top: 50%; width: min(300px, 82%); transform: translate(-50%, -50%); background: var(--win); border: var(--line) solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); padding: 18px 18px 16px; text-align: center; z-index: 6; }
+.os-alert .app-ico { width: 52px; height: 52px; border-radius: 12px; margin: 0 auto 10px; }
+.os-alert h4 { font: 700 16px/1.3 var(--sans); margin: 0 0 6px; }
+.os-alert p { font-size: 13.5px; line-height: 1.45; margin: 0 0 14px; color: var(--ink-2); }
+.os-alert .acts { display: grid; gap: 8px; }
+.os-btn { min-height: 34px; padding: 4px 12px; border: var(--thin) solid var(--ink); border-radius: 8px; background: var(--win); font-weight: 600 !important; font-size: 14px !important; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.os-btn.def { background: var(--ink); color: var(--paper); }
+.os-btn:focus-visible, .os-icon:focus-visible, .os-file:focus-visible, .os-menu button:focus-visible, .os-link:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+.os-alert .fp { margin: 4px auto 10px; }
+.os-dots { display: flex; justify-content: center; gap: 7px; height: 30px; align-items: center; border: var(--thin) solid var(--ink); border-radius: 8px; background: #fff; margin: 0 0 12px; }
+.os-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+
+/* 系统设置 */
+.os-settings { display: grid; grid-template-columns: 34% 1fr; height: 100%; }
+.os-side { border-right: var(--thin) solid var(--ink); padding: 8px; font-size: 13.5px; display: grid; align-content: start; gap: 2px; overflow: hidden; background: var(--bar); }
+.os-side span { padding: 5px 8px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.os-side .sel { background: var(--ink); color: var(--paper); font-weight: 600; }
+.os-pane { position: relative; overflow-y: auto; padding: 12px 14px 16px; overscroll-behavior: contain; scrollbar-width: thin; }
+.os-pane h5 { font: 700 15px var(--sans); margin: 4px 0 8px; }
+.os-group { border: var(--thin) solid var(--ink); border-radius: 10px; background: rgba(255, 255, 255, .55); margin-bottom: 12px; }
+.os-group > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; font-size: 13.5px; }
+.os-group > div + div { border-top: 1px solid var(--rule); }
+.os-group .chev::after { content: "›"; font-size: 18px; line-height: 1; color: var(--ink-3); }
+.os-group .muted { color: var(--ink-2); }
+.os-group .blocked { align-items: flex-start; flex-direction: column; gap: 8px; }
+.os-group .blocked .os-btn { align-self: flex-end; }
+
+/* Windows:SmartScreen(深色那块) */
+.os-smart { position: absolute; inset: 8% 7% 15%; background: var(--ink); color: var(--paper); border: var(--line) solid var(--ink); box-shadow: 6px 6px 0 rgba(31, 30, 29, .35); padding: 20px 24px 18px; display: flex; flex-direction: column; z-index: 6; overflow: hidden; }
+.os-smart h4 { display: flex; align-items: center; gap: 10px; font: 600 22px/1.25 var(--sans); margin: 0 0 12px; }
+.os-smart p { font-size: 14px; line-height: 1.5; margin: 0 0 10px; opacity: .92; }
+.os-link { border: 0; background: none; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; align-self: flex-start; font-size: 14px !important; }
+.os-smart .meta { font-size: 14px; display: grid; gap: 2px; margin: 2px 0 0; }
+.os-smart .meta b { font-weight: 600; }
+.os-smart .acts { margin-top: auto; display: flex; justify-content: flex-end; gap: 10px; }
+.os-smart .os-btn { min-width: 92px; background: transparent; color: var(--paper); border-color: var(--paper); border-radius: 3px; }
+.os-smart .os-btn.def { background: var(--paper); color: var(--ink); }
+
+/* Windows:右键菜单、文件列表 */
+.os-menu { position: absolute; min-width: 200px; background: var(--win); border: var(--thin) solid var(--ink); border-radius: 8px; box-shadow: 4px 4px 0 var(--ink); padding: 4px; z-index: 7; font-size: 14px; }
+.os-menu button { display: block; width: 100%; text-align: left; padding: 6px 12px; border: 0; background: none; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.os-menu button:hover { background: var(--paper-2); }
+.os-menu hr { border: 0; border-top: 1px solid var(--rule); margin: 4px 0; }
+.os-files { padding: 8px; display: grid; gap: 2px; align-content: start; }
+.os-file { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border: 0; background: none; border-radius: 6px; font-size: 14px; text-align: left; cursor: pointer; }
+.os-file:hover, .os-file.sel { background: var(--paper-2); }
+.os-file .kind { margin-left: auto; color: var(--ink-3); font-size: 12.5px; }
+.os-head { display: grid; grid-template-columns: 1fr auto; padding: 4px 18px 4px 46px; font-size: 12.5px; color: var(--ink-3); border-bottom: 1px solid var(--rule); }
+
+/* 圈出来:指给你看点哪个 */
+.is-hint { position: relative; z-index: 3; box-shadow: 0 0 0 4px var(--hi) !important; animation: inkHint 1.1s ease-in-out infinite; }
+@keyframes inkHint { 50% { box-shadow: 0 0 0 8px rgba(217, 119, 87, .4) !important; } }
+.ink-ring { position: absolute; pointer-events: none; z-index: 8; }
+.ink-ring ellipse { fill: none; stroke: var(--hi); stroke-width: 3.2; stroke-linecap: round; }
+.ink-x { position: absolute; pointer-events: none; z-index: 8; }
+.ink-x path { fill: none; stroke: var(--alert); stroke-width: 3.2; stroke-linecap: round; }
+.ink-note { position: absolute; z-index: 9; font: 700 15px var(--sans); background: var(--paper); border: var(--thin) solid var(--ink); padding: 2px 8px; white-space: nowrap; box-shadow: 2px 2px 0 var(--ink); }
+.ink-note.ok { background: var(--clay); color: #fff; border-color: var(--ink); }
+.ink-note.no { color: var(--alert); }
+.ink-arrow { position: absolute; overflow: visible; pointer-events: none; z-index: 8; }
+
+/* 示意角标:让人一眼知道这是画的,不是真系统 */
+.sketch-tag { position: absolute; left: 10px; bottom: 8px; z-index: 9; font: 600 12px var(--mono); letter-spacing: .04em; color: var(--ink-2); background: var(--paper); border: 1px dashed var(--ink-3); padding: 1px 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-hint { animation: none; }
+}
