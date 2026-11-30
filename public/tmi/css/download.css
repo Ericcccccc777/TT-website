@@ -1,0 +1,151 @@
+/* 下载页「一步一图」(2026-11-30):每一步一张墨线小样,共用的系统界面样式在 inkos.css */
+
+/* 首屏 */
+.dlb-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.dlb-copy { padding: 48px 40px 40px; display: flex; flex-direction: column; justify-content: center; }
+.dlb-copy h1 { font-size: clamp(40px, 5vw, 62px); line-height: 1.1; }
+.dlb-copy .lead { font-size: 19px; line-height: 1.6; color: var(--ink-2); margin: 16px 0 0; max-width: 28em; }
+.dlb-buttons { display: flex; gap: 14px; margin: 30px 0 14px; }
+.dlb-buttons .btn { min-width: 260px; min-height: 70px; font-size: 20px; flex-direction: column; gap: 2px; }
+.dlb-buttons .btn small { font: 400 14px var(--mono); opacity: .78; }
+.dlb-copy .other { margin: 0; font-size: 18px; }
+.dlb-copy .other a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }
+.dlb-art { border-left: var(--line) solid var(--ink); background: var(--paper-2); padding: 34px 34px 22px; display: flex; flex-direction: column; justify-content: center; }
+.hero-screen { aspect-ratio: 16 / 10.4; }
+.hero-her { position: absolute; right: 5%; bottom: 52px; width: 23%; max-width: 140px; z-index: 3; animation: bobHer 3.6s ease-in-out infinite; }
+@keyframes bobHer { 50% { transform: translateY(-4px); } }
+.lives { display: flex; align-items: flex-start; justify-content: flex-end; gap: 4px; margin: 8px 6% 0 0; font: 700 18px var(--serif); }
+.lives .ink-arrow { position: static; width: 74px; height: auto; transform: scaleY(-1) rotate(8deg); order: 2; margin-top: -26px; }
+
+/* 安装 */
+.dlb-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; border-bottom: var(--line) solid var(--ink); }
+.dlb-bar .os-tabs { display: inline-flex; border: var(--line) solid var(--ink); border-bottom: 0; }
+.dlb-bar .os-tabs button { min-width: 140px; min-height: 48px; border: 0; background: var(--paper); font: 700 18px var(--sans); color: var(--ink); cursor: pointer; }
+.dlb-bar .os-tabs button + button { border-left: var(--line) solid var(--ink); }
+.dlb-bar .os-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.stuck { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 12px; }
+.stuck > b { font: 700 18px var(--serif); margin-right: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 14px; border: var(--thin) solid var(--ink); background: var(--paper); font: 600 16px var(--sans); color: var(--ink); text-decoration: none; box-shadow: 3px 3px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.chip:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.stps { list-style: none; margin: 0; padding: 0; }
+.stp { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 44px; align-items: center; padding: 40px 0; scroll-margin-top: 90px; }
+.stp + .stp { border-top: var(--thin) dashed var(--ink-3); }
+.stp-copy .n { display: inline-grid; place-items: center; width: 46px; height: 46px; background: var(--ink); color: var(--paper); font: 700 22px var(--mono); margin-bottom: 16px; }
+.stp-copy h3 { font: 700 clamp(24px, 2.6vw, 30px)/1.3 var(--serif); margin: 0 0 12px; }
+.stp-copy p { font-size: 18px; line-height: 1.7; color: var(--ink-2); margin: 0; }
+.stp-copy .tip { margin-top: 14px; padding: 10px 14px; border-left: 4px solid var(--clay); background: var(--paper-2); color: var(--ink); font-size: 17px; }
+.stp.flash .stp-copy .n { animation: flash .9s ease 2; }
+@keyframes flash { 50% { background: var(--clay); } }
+.os-screen.art { aspect-ratio: 16 / 10.4; box-shadow: 6px 6px 0 var(--ink); }
+
+/* 圈出来、划掉:用 CSS 画,手画感靠不规则的圆角和一点点歪 */
+.ringed, .crossed { position: relative; display: inline-flex; }
+.ringed::after { content: ""; position: absolute; inset: -9px -14px; border: 3px solid var(--clay); border-radius: 48% 52% 46% 54% / 56% 44% 58% 42%; transform: rotate(-2.5deg); pointer-events: none; z-index: 8; transition: transform .45s cubic-bezier(.2, .9, .3, 1.3), opacity .3s; }
+.crossed::after { content: ""; position: absolute; inset: -3px -6px; pointer-events: none; z-index: 8; transition: opacity .3s .15s;
+  background: linear-gradient(to top right, transparent calc(50% - 1.6px), var(--alert) calc(50% - 1.5px), var(--alert) calc(50% + 1.5px), transparent calc(50% + 1.6px)),
+              linear-gradient(to top left, transparent calc(50% - 1.6px), var(--alert) calc(50% - 1.5px), var(--alert) calc(50% + 1.5px), transparent calc(50% + 1.6px)); }
+.ink-note { top: 50%; transform: translateY(-50%); transition: opacity .3s .35s; }
+.note-r { left: calc(100% + 20px); }
+.note-l { right: calc(100% + 20px); }
+.note-b { top: calc(100% + 14px); left: 50%; transform: translateX(-50%); }
+.note-t { top: auto; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); }
+.stps.anim .stp:not(.in) .ringed::after { opacity: 0; transform: rotate(-2.5deg) scale(1.35); }
+.stps.anim .stp:not(.in) .crossed::after, .stps.anim .stp:not(.in) .ink-note { opacity: 0; }
+
+/* 每一步的小样 */
+.art .os-btn { display: inline-flex; align-items: center; justify-content: center; }
+.art .os-alert .acts > .ringed, .art .os-alert .acts > .crossed { display: flex; }
+.art .os-alert .acts .os-btn { width: 100%; }
+.art .dim { opacity: .55; }
+.dmg { display: flex; align-items: center; justify-content: space-around; padding: 10px 18px; position: relative; }
+.dmg .ink-arrow { position: static; width: 26%; max-width: 150px; height: auto; stroke-dasharray: 6 6; }
+.dmg .ghost { position: absolute; left: 20%; top: 50%; transform: translate(-50%, -62%); opacity: 0; pointer-events: none; }
+.stps.anim .stp.in .dmg .ghost { animation: ghost 2.6s ease-in-out .5s 2; }
+@keyframes ghost {
+  0% { left: 20%; top: 50%; opacity: 0; transform: translate(-50%, -62%) scale(1); }
+  12% { opacity: .9; }
+  55% { top: 30%; }
+  88% { left: 80%; top: 50%; opacity: .9; transform: translate(-50%, -62%) scale(.7); }
+  100% { left: 80%; top: 50%; opacity: 0; transform: translate(-50%, -62%) scale(.3); }
+}
+.os-pane.static { overflow: hidden; padding-top: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.os-pane.static > * { flex: none; }
+.os-pane.static .fade { opacity: .45; -webkit-mask-image: linear-gradient(transparent, #000 70%); mask-image: linear-gradient(transparent, #000 70%); border-top: 0; border-radius: 0 0 10px 10px; }
+.pane-cue { position: absolute; right: 10px; top: 8px; font: 700 13px var(--sans); color: var(--ink-2); }
+.art .os-alert.left, .art .os-alert.right { width: 39%; top: 53%; padding: 14px 14px 12px; }
+.art .os-alert.left { left: 25%; }
+.art .os-alert.right { left: 75%; }
+.art .os-alert.right p { font-size: 12.5px; margin-bottom: 10px; }
+.art .os-alert h4 { font-size: 15px; }
+.art .ink-arrow.between { left: 50%; top: 9%; width: 13%; transform: translateX(-50%); }
+.art .os-alert .ink-note, .art .os-smart .ink-note { padding: 0 8px; }
+.art .os-group .blocked { flex-direction: row; align-items: center; }
+.art .os-group .blocked .ringed { flex: none; }
+.os-menu .ringed::after { inset: -4px -8px; }
+.home-her { position: absolute; right: 5%; bottom: 52px; width: 22%; max-width: 150px; z-index: 3; }
+.home-her.win { bottom: 40px; }
+.say-mini { position: absolute; right: 26%; bottom: 40%; z-index: 4; padding: 6px 12px; border: var(--line) solid var(--ink); background: #FFFDF8; font: 700 16px var(--sans); box-shadow: 3px 3px 0 var(--ink); }
+.os-menu .mi { display: block; padding: 6px 12px; white-space: nowrap; }
+.os-menu .ringed { display: block; }
+.art .os-files .ringed { display: flex; }
+.art .os-files .ringed .os-file { width: 100%; }
+.art.two .os-smart { inset: 12% 52% 14% 4%; padding: 14px 14px 12px; }
+.art.two .os-smart.b { inset: 12% 4% 14% 52%; }
+.art.two .os-smart h4 { font-size: 15px; gap: 6px; margin-bottom: 8px; }
+.art.two .os-smart p, .art.two .os-smart .meta { font-size: 12.5px; }
+.art.two .os-smart .os-btn { min-width: 0; font-size: 12.5px !important; min-height: 28px; padding: 2px 8px; }
+.art.two .ink-arrow.between { top: 44%; width: 9%; z-index: 9; }
+
+/* 装好之后 */
+.cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-row); }
+.card3 { padding: 22px 24px 24px; display: flex; flex-direction: column; }
+.card3 img { width: 120px; height: auto; margin: -6px 0 6px -6px; }
+.card3 h3 { font: 700 23px/1.3 var(--serif); margin: 0 0 8px; }
+.card3 p { font-size: 18px; line-height: 1.65; color: var(--ink-2); margin: 0 0 16px; }
+.card3 .where { margin-top: auto; align-self: flex-start; font: 700 15px var(--mono); border: var(--thin) solid var(--ink); padding: 6px 10px; background: var(--paper-2); }
+.offs { font-size: 18px; color: var(--ink-2); margin: 20px 0 28px; }
+.cards2b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-row); }
+.cards2b h3 { font: 700 24px var(--serif); margin: 0 0 8px; }
+.cards2b p { font-size: 18px; line-height: 1.65; color: var(--ink-2); margin: 0 0 14px; }
+.upd .upd-card { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: #FFFDF8; border: var(--line) solid var(--ink); box-shadow: 5px 5px 0 var(--ink); position: relative; margin-bottom: 22px; max-width: 360px; }
+.upd-card .app-ico { width: 40px; height: 40px; border-radius: 10px; }
+.upd-card b { display: block; font: 700 17px var(--sans); }
+.upd-card span { font-size: 15px; color: var(--ink-2); }
+.upd-card i { position: absolute; right: 10px; top: 6px; font-style: normal; color: var(--ink-3); }
+.vfb { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: start; }
+.vfb img { width: 130px; height: auto; }
+.vfb code { font: 700 15px var(--mono); border: var(--thin) solid var(--ink); padding: 4px 8px; background: var(--paper-2); }
+
+@media (max-width: 960px) {
+  .dlb-hero { grid-template-columns: minmax(0, 1fr); }
+  .dlb-art { border-left: 0; border-top: var(--line) solid var(--ink); }
+  .stp { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 30px 0; }
+  .cards3, .cards2b { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .dlb-copy { padding: 30px 20px; }
+  .dlb-buttons .btn { width: 100%; min-width: 0; }
+  .dlb-art { padding: 18px; }
+  .os-settings { grid-template-columns: 1fr; }
+  .os-side { display: none; }
+  .os-screen.art { aspect-ratio: 4 / 3.4; }
+  .art .os-alert:not(.left):not(.right) { width: 62%; left: 39%; padding: 12px 12px 10px; }
+  .art .os-alert:not(.left):not(.right) p { display: none; }
+  .art .os-alert .app-ico { width: 34px; height: 34px; border-radius: 9px; margin-bottom: 6px; }
+  .art .os-alert h4 { font-size: 14px; }
+  .art .os-alert.right p { display: none; }
+  .ink-note { padding: 0 6px; }
+  .os-pane.static .fade { display: none; }
+  .note-r { left: calc(100% + 12px); }
+  .art .os-alert.left, .art .os-alert.right { width: 46%; }
+  .ink-note { font-size: 13px; }
+  .dlb-bar .os-tabs button { min-width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-her, .stp.flash .stp-copy .n, .stps.anim .stp.in .dmg .ghost { animation: none; }
+}
+.os-smart > .ringed { align-self: flex-start; }
+.art .os-files .ringed::after { inset: -6px -8px; }
+.dl-phone { margin-top: 18px; border: var(--line) dashed var(--ink); padding: 14px 16px; }
+.dl-phone p { margin: 0 0 10px; font-size: 18px; }
