@@ -1,0 +1,10 @@
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/comics/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/fonts/*
+  Cache-Control: public, max-age=2592000, immutable
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
