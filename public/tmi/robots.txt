@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.tokenforest.com.au/tmi/sitemap.xml

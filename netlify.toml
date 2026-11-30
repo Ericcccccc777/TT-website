@@ -49,3 +49,21 @@
   for = "/tmi/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000, immutable"
+
+# TMI 的站在 /tmi 下面(public/tmi,由 tOkeN-Website 构建)。Netlify 只读发布根目录的 _redirects,
+# public/tmi/_redirects 不起作用:/tmi 下不存在的页面以前落到主站的通用 404。下面三条让它们落到 TMI 自己的 404 页
+# (其余路径和 TMI 站自己的 _redirects 一样落到中文那页),状态码照旧是 404。路径上有文件的时候这些规则不生效(默认不 force),正常页面和图片不受影响。
+[[redirects]]
+  from = "/tmi/zh/*"
+  to = "/tmi/zh/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/tmi/en/*"
+  to = "/tmi/en/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/tmi/*"
+  to = "/tmi/zh/404.html"
+  status = 404
