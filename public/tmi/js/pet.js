@@ -38,7 +38,9 @@ function boot(D) {
   const sayEl = document.createElement("span"); sayEl.className = "pet-say"; sayEl.setAttribute("aria-live", "polite");
   const markEl = document.createElement("img"); markEl.className = "pet-mark"; markEl.alt = ""; markEl.hidden = true;
   const img = document.createElement("img"); img.className = "pet-img"; img.alt = ""; img.draggable = false;
-  root.append(tagEl, sayEl, markEl, img);
+  const strip = document.createElement("span"); strip.className = "pet-img pet-strip"; strip.hidden = true;
+  strip.setAttribute("aria-hidden", "true");
+  root.append(tagEl, sayEl, markEl, img, strip);
   const call = document.createElement("button");
   call.type = "button"; call.className = "pet-call"; call.hidden = true;
   const callImg = document.createElement("img"); callImg.alt = ""; callImg.width = 28; callImg.height = 28;
@@ -50,31 +52,44 @@ function boot(D) {
 
   // ── 状态 ──
   const P = { x: innerWidth + 80, y: innerHeight, vx: 0, vy: 0, face: -1, state: "idle", frame: "stand", target: null };
-  let w = 0, h = 0, nb = 0, axis = 0, flipped = false, frameIdx = 0, frameAt = 0, raf = 0, last = 0, sayTimer = 0, lastInput = performance.now();
+  let w = 0, h = 0, nb = 0, axis = 0, flipped = false, raf = 0, last = 0, sayTimer = 0, lastInput = performance.now();
+  const sheets = new Map();
   const said = {};
 
   const t = (k) => D.say[who]?.[k] || "";
   const fmt = (s, o) => String(s || "").replace(/\{(\w+)\}/g, (_, k) => (o[k] ?? ""));
   const home = () => innerWidth - (coarse || innerWidth < 720 ? 44 : 68);
 
-  function setFrame(name, flip = false) {
-    const box = D.frames[who][name] || D.frames[who].stand;
-    if (!D.frames[who][name]) name = "stand";
+  function setFrame(name, flip = false, cel = 0) {
+    const gait = name === "amble" && D.walks?.[who];
+    if (!gait && !D.frames[who][name]) name = "stand";
+    const box = gait ? gait.box : D.frames[who][name];
     P.frame = name;
+    P.cel = cel;
     const fs = scale();
     [w, h, nb] = [box[0] * fs, box[1] * fs, box[2] * fs];
     flipped = flip;
     axis = (flip ? box[0] - box[3] : box[3]) * fs;
-    const src = `/tmi/img/chars/${who}_${name}.webp`;
-    if (img.getAttribute("src") !== src) img.src = src;
-    img.style.width = `${w}px`;
-    img.style.transform = flip ? "scaleX(-1)" : "";
+    strip.hidden = !gait;
+    img.hidden = !!gait;
+    if (gait) {
+      strip.style.height = `${h}px`;
+      strip.style.backgroundImage = `url("${sheets.get(who).src}")`;
+      strip.style.backgroundSize = `${w * gait.columns}px ${h * gait.rows}px`;
+      strip.style.backgroundPosition = `${-(cel % gait.columns) * w}px ${-Math.floor(cel / gait.columns) * h}px`;
+    } else {
+      const src = `/tmi/img/chars/${who}_${name}.webp`;
+      if (img.getAttribute("src") !== src) img.src = src;
+    }
+    const drawing = gait ? strip : img;
+    drawing.style.width = `${w}px`;
+    drawing.style.transform = flip ? "scaleX(-1)" : "";
     place();
   }
 
   function place() {
     // P.x = 脚的中线,P.y = 脚踩的地方。图片的底边比脚低 nb。
-    root.style.transform = `translate(${Math.round(P.x - axis)}px, ${Math.round(P.y + nb - h)}px)`;
+    root.style.transform = `translate(${P.x - axis}px, ${P.y + nb - h}px)`;
     root.style.width = `${w}px`;
     root.style.height = `${h}px`;
   }
@@ -116,15 +131,32 @@ function boot(D) {
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
     if (P.state === "walk") {
-      const dx = P.target - P.x;
-      const step = 70 * dt;
-      if (Math.abs(dx) <= step) {
+      P.walkTime += dt;
+      const distance = Math.abs(P.target - P.from);
+      const gait = D.walks?.[who];
+      const stride = (gait?.stride ?? 150) * scale();
+      const span = distance / ((gait?.speed ?? 130) * scale()) + .2;
+      if (P.walkTime >= span || !distance) {
         finishWalk();
       } else {
-        P.face = dx > 0 ? 1 : -1;
-        P.x += Math.sign(dx) * step;
-        if (now - frameAt > 150) { frameAt = now; frameIdx = (frameIdx + 1) % WALK.length; }
-        setFrame(WALK[frameIdx], P.face < 0);       // 走路图朝右,往左走就翻过来
+        const ramp = Math.min(.2, span / 3), t = P.walkTime;
+        const s = t < ramp ? t * t / (2 * ramp) : t > span - ramp
+          ? span - ramp - (span - t) ** 2 / (2 * ramp) : t - ramp / 2;
+        const u = s / (span - ramp), sweep = 4 * Math.PI * distance / stride;
+        const moved = distance * u + .16 * stride / (4 * Math.PI) * (u * Math.sin(sweep) - Math.sin(u * sweep));
+        P.x = P.from + P.face * moved;
+        const phase = moved / stride + .25;
+        const flip = (P.face < 0) !== (gait?.facesLeft ?? (who === "claude"));
+        const sheet = sheets.get(who);
+        if (gait && sheet?.complete && sheet.naturalWidth) {
+          const index = Math.round(phase * gait.count);
+          setFrame("amble", flip, index % gait.count);
+          // 两张画之间仍然移动时，鞋底也对准地面。
+          const foot = P.face * (index / gait.count - phase) * stride;
+          strip.style.transform = `skewX(${Math.atan(foot / (h - nb))}rad) scaleX(${flip ? -1 : 1})`;
+        } else {
+          setFrame(WALK[Math.round(phase * WALK.length) % WALK.length], flip);
+        }
       }
     } else if (P.state === "air") {
       P.vy += 2600 * dt;
@@ -150,17 +182,33 @@ function boot(D) {
   function finishWalk() {
     P.x = P.target;
     P.state = "idle";
-    setFrame(P.after || "stand", false);
+    P.exiting = false;
+    setFrame(P.after || "stand", (P.face < 0) !== (D.walks?.[who]?.facesLeft ?? (who === "claude")));
     const arrived = P.then;
     P.after = null; P.then = null;
     arrived?.();
   }
-  function walkTo(x, after, then) {
-    P.target = Math.max(axis, Math.min(innerWidth - w + axis, x));
+  function walkTo(x, after, then, exiting = false) {
+    const gait = D.walks?.[who];
+    const stand = D.frames[who][after || "stand"] || D.frames[who].stand;
+    const goingLeft = x === P.x ? P.face < 0 : x < P.x;
+    const flip = goingLeft !== (gait?.facesLeft ?? (who === "claude"));
+    const left = (flip ? stand[0] - stand[3] : stand[3]) * scale();
+    const right = stand[0] * scale() - left;
+    P.exiting = exiting;
+    P.target = exiting ? innerWidth + w : Math.max(left, Math.min(innerWidth - right, x));
     P.after = after; P.then = then;
+    P.from = P.x;
+    P.face = Math.sign(P.target - P.x) || P.face;
+    P.walkTime = 0;
     P.state = "walk";
-    if (motion.matches) finishWalk();
-    else kick();
+    if (motion.matches || P.target === P.x) { finishWalk(); return; }
+    if (D.walks?.[who] && !sheets.has(who)) {
+      const image = new Image();
+      image.src = `/tmi/img/pet/${who}_amble.webp`;
+      sheets.set(who, image);
+    }
+    kick();
   }
   function settleDrop() {
     P.y = innerHeight;
@@ -327,6 +375,7 @@ function boot(D) {
     root.style.setProperty("--c", D.colors[who]);
     root.classList.remove("poof"); void root.offsetWidth; root.classList.add("poof");
     setFrame("stand", false);
+    if (P.state === "walk") walkTo(P.target, P.after, P.then, P.exiting);
     say(D.lines[who]?.[0] || "", { mark: "sparkle" });
     setupTag();
   }
@@ -340,7 +389,7 @@ function boot(D) {
       store.set("pet_hidden", "1");
       showCall();
       if (focused) call.focus({ preventScroll: true });
-    });
+    }, true);
   }
   function showCall() {
     callImg.src = `/tmi/img/avatars/${who}.webp`;
@@ -481,7 +530,11 @@ function boot(D) {
 
   addEventListener("resize", () => {
     if (root.hidden) return;
-    setFrame(P.frame, flipped);
+    setFrame(P.frame, flipped, P.cel);
+    if (P.state === "walk") {
+      P.y = innerHeight;
+      walkTo(P.target, P.after, P.then, P.exiting);
+    }
     if (P.state === "idle" || P.state === "sleep" || P.state === "busy") {
       P.y = innerHeight;
       P.x = Math.max(axis, Math.min(P.x, innerWidth - w + axis));

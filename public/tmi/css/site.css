@@ -666,6 +666,8 @@ details > summary::-webkit-details-marker { display: none; }
 .pet[hidden] { display: none; }
 .pet.held { cursor: grabbing; }
 .pet-img { width: 100%; height: auto; max-width: none; pointer-events: none; transform-origin: 50% 100%; }
+.pet-strip { display: block; background-repeat: no-repeat; transform-origin: center top; }
+.pet-img[hidden] { display: none; }
 .pet:focus-visible .pet-img { outline: 2px dashed var(--ink); outline-offset: 2px; }
 .pet.hop .pet-img { animation: pet-hop .45s cubic-bezier(.3,.7,.4,1); }
 .pet.mad .pet-img { animation: pet-shake .35s linear; }
