@@ -128,3 +128,7 @@
   .fg-portrait-art .fig, .fg-pin-name { transition: none; }
   .fg-track { scroll-behavior: auto; }
 }
+
+.fg-mahjong { margin: 1rem 0 0; max-width: 70rem; }
+.fg-mahjong img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); }
+.fg-mahjong figcaption { margin-top: .65rem; }
