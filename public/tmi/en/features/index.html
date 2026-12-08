@@ -20,11 +20,11 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mxd2yicg">
-
-<script type="module" src="/tmi/js/site.js?v=mxd2yicg"></script>
-<script type="module" src="/tmi/js/pet.js?v=mxd2yicg"></script>
-
+<link rel="stylesheet" href="/tmi/css/site.css?v=mxeitp5s">
+<link rel="stylesheet" href="/tmi/css/spotlights.css?v=mxeitp5s">
+<script type="module" src="/tmi/js/site.js?v=mxeitp5s"></script>
+<script type="module" src="/tmi/js/pet.js?v=mxeitp5s"></script>
+<script type="module" src="/tmi/js/spotlights.js?v=mxeitp5s"></script>
 </head>
 <body class="page-features" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
@@ -60,14 +60,53 @@
             <h2>On your desk</h2>
             <ul><li>She lives in the bottom-right corner, out of your way. Click to make her blink, hold for a heart, click too many times and she gets cross.</li><li>While your AI works, the sign over her head changes one word at a time; when it&#39;s done she hangs up a ✓.</li><li>When your AI needs a permission or asks you something, she holds up a sign.</li><li>Double-click her to see your token total and your Claude and Codex 5-hour and weekly limits; at 90% a low-battery icon lights up over her head.</li><li>When two of them are idle they act out little scenes; whichever AI you&#39;re using, its girl drops by.</li><li>You can pick her up and fling her; fling too hard and she gets dizzy. On holidays a Christmas tree, a lantern or a mooncake turns up on the desk.</li></ul>
           </div>
-        </article><article class="panel feat" id="moni">
-          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_look.webp" width="300" height="300"
-    style="--nw:316.5;--nb:33.76;--body-shift:-5.0112499999999995;--span:232.6275;--rise:251.08999999999997" data-frame="look" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
-          <div>
-            <h2>Moni · Ask about your screen</h2>
-            <ul><li>New installations show Moni in the top-right corner. Click to ask directly, or select text or an image and review the attachment before sending it to your signed-in Claude Code or Codex.</li><li>The default shortcut is Ctrl+Alt+Space on Windows and Control+Option+Command+Space on macOS. Moni asks for consent the first time you use screen selection.</li></ul>
+        </article><article id="moni" class="sp-moni" aria-labelledby="moni-title" data-sp-guide>
+    <header class="sp-moni-head"><span class="sp-face" aria-hidden="true"><i></i></span><div><h2 id="moni-title">Ask with Moni</h2><p>Ask directly from the upper-right corner of your desktop. When a chart or picture is easier to point at, circle the part you mean.</p></div></header>
+    <div class="sp-moni-stage">
+      <figure class="sp-poster">
+        <div class="sp-poster-title">Tideline Ferry</div>
+        <img src="/tmi/img/spotlights/ferry.webp" width="1000" height="667" loading="lazy" decoding="async" alt="">
+        <div class="sp-route"><strong>South Pier → North Bank</strong><table class="sp-timetable" aria-label="Sample timetable">
+    <thead><tr><th scope="col">Departs</th><th scope="col">Arrives</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table>
+          <button type="button" class="sp-pick-area" data-sp-pick aria-label="Circle this timetable" hidden><canvas aria-hidden="true"></canvas></button></div>
+        <figcaption>Sample timetable</figcaption>
+      </figure>
+      <div class="sp-demo">
+        <div class="sp-choices" data-sp-controls role="group" aria-label="Screen selection example" hidden><button type="button" data-sp-step="0" aria-pressed="true" aria-controls="moni-step-0">Select</button><button type="button" data-sp-step="1" aria-pressed="false" aria-controls="moni-step-1">Review</button><button type="button" data-sp-step="2" aria-pressed="false" aria-controls="moni-step-2">See the answer</button>
+  </div>
+        <section class="sp-moni-panel" id="moni-step-0" data-sp-panel="0" aria-labelledby="moni-caption-0">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>Moni</span></div>
+          <div class="sp-window-copy">
+            <h3 id="moni-caption-0">Pick part of the screen</h3>
+            <p>In the app, press the selection shortcut and trace the area you want. Here, the three sailings from South Pier are all the question needs.</p>
+            <button class="sp-action" type="button" data-sp-next hidden>Circle this timetable <span aria-hidden="true">→</span></button>
           </div>
-        </article><article class="panel feat" id="ledger">
+        </section><section class="sp-moni-panel" id="moni-step-1" data-sp-panel="1" aria-labelledby="moni-caption-1">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>Moni</span></div>
+          <div class="sp-window-copy"><div class="sp-attachment"><small>Selected attachment</small><table class="sp-timetable" aria-label="Selected attachment">
+    <thead><tr><th scope="col">Departs</th><th scope="col">Arrives</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table></div>
+            <h3 id="moni-caption-1">Check what you’re sending</h3>
+            <blockquote class="sp-question">I reach South Pier at 10:00. What’s the earliest I can get to North Bank?</blockquote><p>Once you release the selection, you can check the attachment and edit the question before sending it to your chosen model.</p>
+            <button class="sp-action" type="button" data-sp-next hidden>Ask this question <span aria-hidden="true">→</span></button>
+          </div>
+        </section><section class="sp-moni-panel" id="moni-step-2" data-sp-panel="2" aria-labelledby="moni-caption-2">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>Moni</span></div>
+          <div class="sp-window-copy">
+            <p class="sp-example-answer">Example answer</p><h3 id="moni-caption-2">The earliest arrival is 10:45</h3>
+            <p>Take the 10:20 from South Pier. It reaches North Bank at 10:45. The 09:40 service has already left.</p>
+            <button class="sp-action" type="button" data-sp-next hidden>Try again <span aria-hidden="true">↺</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="sp-moni-foot"><details><summary>Default selection shortcuts</summary>
+      <dl><dt>macOS</dt><dd><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Space</kbd></dd>
+      <dt>Windows</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd></dd></dl></details><p>Moni asks for consent the first time you select an area. Press Send to share your question and selection with the Claude Code or Codex account you’ve signed in to.</p></div>
+  </article><article class="panel feat" id="ledger">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
     style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
@@ -142,7 +181,7 @@
     style="--nw:296;--nb:21;--body-shift:-24.5;--span:239;--rise:316" data-frame="walk_c" draggable="false" alt="BlueGiantFish" loading="lazy" decoding="async"></div>
           <div>
             <h2>Her place</h2>
-            <ul><li>Both homes have Dou Dizhu. The card table in the one-bedroom also offers Sichuan Mahjong, played until the last active seats finish.</li><li>Exchange three tiles, declare a missing suit and keep playing after a win. The scorebook stores each seat’s net points per hand and running totals on this computer. <a href="/tmi/en/house/#mahjong">See the table</a>.</li></ul>
+            <ul><li>In the <strong>54 m² studio</strong>, select the dining table to start Dou Dizhu. It’s the only game at that table.</li><li>In the <strong>120 m² one-bedroom</strong>, select the round table in the card room to choose Dou Dizhu or Sichuan Mahjong.</li><li>Exchange three tiles, declare a missing suit and keep playing after a win. The scorebook stores each seat’s net points per hand and running totals on this computer. <a href="/tmi/en/house/#mahjong">See the table</a>.</li></ul>
           </div>
         </article><article class="panel feat" id="board">
           <div class="feat-art"><img class="fig air " src="/tmi/img/chars/claude_fly.webp" width="300" height="300"

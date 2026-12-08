@@ -20,11 +20,11 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mxd2yicg">
-
-<script type="module" src="/tmi/js/site.js?v=mxd2yicg"></script>
-<script type="module" src="/tmi/js/pet.js?v=mxd2yicg"></script>
-
+<link rel="stylesheet" href="/tmi/css/site.css?v=mxeitp5s">
+<link rel="stylesheet" href="/tmi/css/spotlights.css?v=mxeitp5s">
+<script type="module" src="/tmi/js/site.js?v=mxeitp5s"></script>
+<script type="module" src="/tmi/js/pet.js?v=mxeitp5s"></script>
+<script type="module" src="/tmi/js/spotlights.js?v=mxeitp5s"></script>
 </head>
 <body class="page-features" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a>
@@ -60,14 +60,53 @@
             <h2>坐在桌上</h2>
             <ul><li>住在屏幕右下角，不挡你干活。单击眨眼，长按冒爱心，连点会生气。</li><li>你的 AI 干活时，她头顶的牌子一个词一个词地换；做完了挂一块「✓」。</li><li>AI 要权限、问你问题时，她举牌子叫你。</li><li>双击她，冒出你的 token 总数和 Claude、Codex 的 5 小时 / 每周额度；用到 90% 她头顶亮低电量。</li><li>两位都闲着会演小剧场；你用哪家 AI，那家那位就过来坐一会儿。</li><li>可以拎起来甩出去，甩狠了会晕。过节桌上会多一棵圣诞树、一盏灯笼或一块月饼。</li></ul>
           </div>
-        </article><article class="panel feat" id="moni">
-          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_look.webp" width="300" height="300"
-    style="--nw:316.5;--nb:33.76;--body-shift:-5.0112499999999995;--span:232.6275;--rise:251.08999999999997" data-frame="look" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
-          <div>
-            <h2>墨尼 · 圈选提问</h2>
-            <ul><li>新安装默认显示右上角墨尼。点击可直接提问，也可圈选文字或图片，检查附图再发送给自己已登录的 Claude Code 或 Codex。</li><li>默认快捷键为 Windows 的 Ctrl+Alt+Space，macOS 的 Control+Option+Command+Space。首次圈选会征求同意。</li></ul>
+        </article><article id="moni" class="sp-moni" aria-labelledby="moni-title" data-sp-guide>
+    <header class="sp-moni-head"><span class="sp-face" aria-hidden="true"><i></i></span><div><h2 id="moni-title">墨尼 · 圈住就问</h2><p>右上角的墨尼可以直接提问。遇到说不清的图或表，就把那一块圈给它看。</p></div></header>
+    <div class="sp-moni-stage">
+      <figure class="sp-poster">
+        <div class="sp-poster-title">潮汐渡轮</div>
+        <img src="/tmi/img/spotlights/ferry.webp" width="1000" height="667" loading="lazy" decoding="async" alt="">
+        <div class="sp-route"><strong>南港 → 北岸</strong><table class="sp-timetable" aria-label="示例时刻表">
+    <thead><tr><th scope="col">出发</th><th scope="col">抵达</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table>
+          <button type="button" class="sp-pick-area" data-sp-pick aria-label="圈住这张时刻表" hidden><canvas aria-hidden="true"></canvas></button></div>
+        <figcaption>示例时刻表</figcaption>
+      </figure>
+      <div class="sp-demo">
+        <div class="sp-choices" data-sp-controls role="group" aria-label="圈选提问示例" hidden><button type="button" data-sp-step="0" aria-pressed="true" aria-controls="moni-step-0">圈选</button><button type="button" data-sp-step="1" aria-pressed="false" aria-controls="moni-step-1">核对附图</button><button type="button" data-sp-step="2" aria-pressed="false" aria-controls="moni-step-2">看回答</button>
+  </div>
+        <section class="sp-moni-panel" id="moni-step-0" data-sp-panel="0" aria-labelledby="moni-caption-0">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>墨尼</span></div>
+          <div class="sp-window-copy">
+            <h3 id="moni-caption-0">选中要问的那一块</h3>
+            <p>在 App 里按快捷键，沿着想问的地方画一圈。这个例子要选的是南港到北岸的三班渡轮。</p>
+            <button class="sp-action" type="button" data-sp-next hidden>圈住这张时刻表 <span aria-hidden="true">→</span></button>
           </div>
-        </article><article class="panel feat" id="ledger">
+        </section><section class="sp-moni-panel" id="moni-step-1" data-sp-panel="1" aria-labelledby="moni-caption-1">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>墨尼</span></div>
+          <div class="sp-window-copy"><div class="sp-attachment"><small>已选附图</small><table class="sp-timetable" aria-label="已选附图">
+    <thead><tr><th scope="col">出发</th><th scope="col">抵达</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table></div>
+            <h3 id="moni-caption-1">看一眼要发的附图</h3>
+            <blockquote class="sp-question">我 10:00 到南港，最早几点能到北岸？</blockquote><p>松手后可以检查选区、改写问题，准备好再发送给自己选的模型。</p>
+            <button class="sp-action" type="button" data-sp-next hidden>问这个问题 <span aria-hidden="true">→</span></button>
+          </div>
+        </section><section class="sp-moni-panel" id="moni-step-2" data-sp-panel="2" aria-labelledby="moni-caption-2">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>墨尼</span></div>
+          <div class="sp-window-copy">
+            <p class="sp-example-answer">示例回答</p><h3 id="moni-caption-2">最早 10:45 到北岸</h3>
+            <p>10:20 从南港出发，10:45 抵达。09:40 那班已经开走了。</p>
+            <button class="sp-action" type="button" data-sp-next hidden>重新圈选 <span aria-hidden="true">↺</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="sp-moni-foot"><details><summary>默认圈选快捷键</summary>
+      <dl><dt>macOS</dt><dd><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Space</kbd></dd>
+      <dt>Windows</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd></dd></dl></details><p>首次圈选会先征求同意。点击发送后，问题和选区才交给你已登录的 Claude Code 或 Codex。</p></div>
+  </article><article class="panel feat" id="ledger">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
     style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
@@ -142,7 +181,7 @@
     style="--nw:296;--nb:21;--body-shift:-24.5;--span:239;--rise:316" data-frame="walk_c" draggable="false" alt="蓝色大肥鱼" loading="lazy" decoding="async"></div>
           <div>
             <h2>小屋</h2>
-            <ul><li>小公寓和大一居都可以玩斗地主。大一居的棋牌室还可以选四川麻将「血战到底」。</li><li>换三张、定缺、有人胡牌后继续。四个座位每局的净分和累计积分存在本机。看<a href="/tmi/zh/house/#mahjong">牌桌实图</a>。</li></ul>
+            <ul><li><strong>54 ㎡ 小公寓</strong>的饭桌只玩斗地主，点一下就开局。</li><li><strong>120 ㎡ 大一居</strong>有独立棋牌室，点圆桌可以选斗地主或四川麻将「血战到底」。</li><li>换三张、定缺、有人胡牌后继续。四个座位每局的净分和累计积分存在本机。看<a href="/tmi/zh/house/#mahjong">牌桌实图</a>。</li></ul>
           </div>
         </article><article class="panel feat" id="board">
           <div class="feat-art"><img class="fig air " src="/tmi/img/chars/claude_fly.webp" width="300" height="300"
