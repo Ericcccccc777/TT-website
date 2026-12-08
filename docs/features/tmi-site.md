@@ -16,6 +16,10 @@ TMI (Token-Made Intelligence) is the desktop app that replaced the tree game: AI
 
 Every page of the TMI site is reachable under `/tmi/<lang>/…`: home, characters, features, house, comics, leaderboard, download, FAQ, about, privacy, security, terms. The leaderboard pages read the same Supabase database as this site, read-only, with the public anon key.
 
+The Chinese and English home pages link to two illustrated feature guides. In `features/#moni`, a visitor selects a fictional ferry timetable, reviews the attachment and reads a sample answer. The example runs locally with the supplied artwork and times. In `house/#mahjong`, visitors can step through the three-tile exchange, the missing suit and play after the first win, then expand an actual in-app table screenshot. All stages are readable with JavaScript disabled.
+
+The home, house and features pages show which games each table offers. Selecting the 54 m² studio’s dining table goes straight to Dou Dizhu. The round table in the 120 m² one-bedroom’s card room offers a choice of Dou Dizhu or Sichuan Mahjong.
+
 ### 2.3 The TMI desktop app links here
 
 The app's privacy, security, terms and leaderboard links open `/tmi/zh/…` or `/tmi/en/…` (Japanese and Korean fall back to English until the TMI site has those languages). The app's README badge image is still served by this site at `/badge/<id>.svg`.

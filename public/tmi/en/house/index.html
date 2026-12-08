@@ -20,11 +20,11 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mxd2yicg">
-<link rel="stylesheet" href="/tmi/css/field-guide.css?v=mxd2yicg"><link rel="stylesheet" href="/tmi/css/wardrobe.css?v=mxd2yicg">
-<script type="module" src="/tmi/js/site.js?v=mxd2yicg"></script>
-<script type="module" src="/tmi/js/pet.js?v=mxd2yicg"></script>
-<script type="module" src="/tmi/js/field-guide.js?v=mxd2yicg"></script>
+<link rel="stylesheet" href="/tmi/css/site.css?v=mxeitp5s">
+<link rel="stylesheet" href="/tmi/css/field-guide.css?v=mxeitp5s"><link rel="stylesheet" href="/tmi/css/wardrobe.css?v=mxeitp5s"><link rel="stylesheet" href="/tmi/css/spotlights.css?v=mxeitp5s">
+<script type="module" src="/tmi/js/site.js?v=mxeitp5s"></script>
+<script type="module" src="/tmi/js/pet.js?v=mxeitp5s"></script>
+<script type="module" src="/tmi/js/field-guide.js?v=mxeitp5s"></script><script type="module" src="/tmi/js/spotlights.js?v=mxeitp5s"></script>
 </head>
 <body class="page-house" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
     <div class="fg-room-page">
       <h3>Studio</h3>
       <p class="fg-area">54 m²</p>
-      <p class="fg-room-desc">One room and a lounge, with a balcony. Games on the TV, a dartboard on the wall.</p>
+      <p class="fg-room-desc">There’s a balcony off the lounge. Select the dining table by the kitchen to start a hand of Dou Dizhu. You can also throw darts or play games on the TV.</p>
       <dl class="fg-price"><dt>Tokens to move in</dt><dd>10M tokens</dd></dl>
       <div class="fg-notes"><details id="note-studio-1" name="studio-notes"><summary>The balcony table</summary><p>A little round table sits beside the railing, just outside the lounge. Look along the balcony and you can see the washing hanging up.</p></details><details id="note-studio-2" name="studio-notes"><summary>The mint-green kitchen</summary><p>The fridge and sink share one wall. The little round table beside them has room for dinner.</p></details></div>
     </div>
@@ -81,7 +81,7 @@
     <div class="fg-room-page">
       <h3>Big one-bedroom</h3>
       <p class="fg-area">120 m²</p>
-      <p class="fg-room-desc">Two round rooms joined together: a pool room, a games room, a bedroom, and a motorised screen hidden in the ceiling.</p>
+      <p class="fg-room-desc">Two round spaces house a pool room, a card room and a bedroom, with a motorised screen tucked into the ceiling. Select the round table in the card room to choose Dou Dizhu or Sichuan Mahjong.</p>
       <dl class="fg-price"><dt>Tokens to move in</dt><dd>100M tokens</dd></dl>
       <div class="fg-notes"><details id="note-one-bedroom-1" name="one-bedroom-notes"><summary>The card table</summary><p>Choose Dou Dizhu or four-seat Sichuan Mahjong at the round table. The scorebook keeps the net points for each completed hand.</p></details><details id="note-one-bedroom-2" name="one-bedroom-notes"><summary>The window seat</summary><p>The sofa follows the curve of the windows. Take a seat and invite her to watch a video you’ve added.</p></details></div>
     </div>
@@ -98,12 +98,36 @@
       <div><h3>What you do for real, she does at home</h3><p>When your AI is working, she walks to the computer; when a WeChat message comes in, she stops where she is and types with both hands. Browsing, her diary and drawing are her own time: click her then and she won&#39;t answer.</p></div>
     </div>
   </section>
-  <section class="sec wrap" id="mahjong">
-    <header class="sec-head"><h2>Sichuan Mahjong</h2><p class="lead">Take the fourth seat with cLAudE, CodeX and Big Blue Fish. Exchange three tiles and declare a missing suit. When someone wins, the remaining seats play on. The scorebook shows net points per hand and running totals.</p></header>
-    <figure class="fg-mahjong">
-      <img src="/tmi/img/house/mahjong-en.webp" width="390" height="700" alt="Sichuan Mahjong in the app, showing the three opponents, public discards and the player’s hand." loading="lazy" decoding="async">
-      <figcaption>One-bedroom → card table → Sichuan Mahjong. Rules and scores run locally. Explicitly asking CodeX at the table sends your message and recent public table actions.</figcaption>
-    </figure>
+  <section class="sec wrap sp-mahjong" id="mahjong" aria-labelledby="mahjong-title" data-sp-guide>
+    <div class="sp-table-shell">
+      <header class="sp-table-head"><p>House / 120 m² one-bedroom / Game table</p><h2 id="mahjong-title">Sichuan Mahjong</h2><p>Pull up a chair with cLAudE, CodeX and Big Blue Fish for a four-player Sichuan game.</p></header>
+      <dl class="sp-room-tables"><div>
+        <dt>Studio · 54 m²</dt><dd>Dining table · Dou Dizhu only</dd>
+      </div><div>
+        <dt>Big one-bedroom · 120 m²</dt><dd>Card room · Dou Dizhu or Sichuan Mahjong</dd>
+      </div></dl>
+      <div class="sp-table-content">
+        <div class="sp-cast-table" aria-hidden="true"><span class="sp-portraits" aria-hidden="true"><img src="/tmi/img/spotlights/claude-win.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><img src="/tmi/img/spotlights/codex-pong.webp" alt="" width="320" height="320" loading="lazy" decoding="async"><img src="/tmi/img/spotlights/deepseek-think.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+  </span><span class="sp-table-edge"></span></div>
+        <div class="sp-table-guide">
+          <div class="sp-choices" data-sp-controls role="group" aria-label="Sichuan Mahjong rules example" hidden><button type="button" data-sp-step="0" aria-pressed="true" aria-controls="table-rule-0">Exchange three</button><button type="button" data-sp-step="1" aria-pressed="false" aria-controls="table-rule-1">Missing suit</button><button type="button" data-sp-step="2" aria-pressed="false" aria-controls="table-rule-2">Play on</button>
+  </div>
+          <section id="table-rule-0" data-sp-panel="0" class="sp-rule" aria-labelledby="rule-title-0">
+            <span class="sp-tiles" role="img" aria-label="Two, three and four of characters" aria-hidden=""><img src="/tmi/img/spotlights/wan2.webp" width="139" height="190" alt="" loading="lazy" decoding="async"><img src="/tmi/img/spotlights/wan3.webp" width="139" height="190" alt="" loading="lazy" decoding="async"><img src="/tmi/img/spotlights/wan4.webp" width="139" height="190" alt="" loading="lazy" decoding="async"></span>
+            <div><h3 id="rule-title-0">Pass three of a suit</h3><p>All four seats exchange at once. You could pass the two, three and four of characters together. Three tiles come back in the direction set for this hand.</p></div>
+          </section><section id="table-rule-1" data-sp-panel="1" class="sp-rule" aria-labelledby="rule-title-1">
+            <span class="sp-tiles" role="img" aria-label="One, three and five of bamboo" aria-hidden=""><img src="/tmi/img/spotlights/tiao1.webp" width="139" height="190" alt="" loading="lazy" decoding="async"><img src="/tmi/img/spotlights/tiao3.webp" width="139" height="190" alt="" loading="lazy" decoding="async"><img src="/tmi/img/spotlights/tiao5.webp" width="139" height="190" alt="" loading="lazy" decoding="async"></span>
+            <div><h3 id="rule-title-1">Choose a suit to clear</h3><p>After the exchange, declare characters, dots or bamboo as your missing suit. If you choose bamboo, discard from it whenever you still hold a bamboo tile.</p></div>
+          </section><section id="table-rule-2" data-sp-panel="2" class="sp-rule" aria-labelledby="rule-title-2">
+            <div class="sp-winner"><img src="/tmi/img/spotlights/claude-win.webp" width="320" height="320" loading="lazy" alt=""></div>
+            <div><h3 id="rule-title-2">A win leaves the table in play</h3><p>A winner sits out while the others play on. The third win or an empty wall ends the hand. Each seat’s net points and running total go into your local scorebook.</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <details class="sp-table-photo"><summary>In-app table screenshot</summary>
+      <figure><img src="/tmi/img/house/mahjong-en.webp" width="1100" height="730" alt="Sichuan Mahjong in the app, showing the three opponents, public discards and the player’s hand." loading="lazy" decoding="async">
+      <figcaption>Asking CodeX at the table sends your question and recent public moves to the model.</figcaption></figure></details>
   </section>
   <section class="sec wrap fg-games">
     <header class="sec-head"><h2>Games at home</h2><p class="lead">Darts, pool and Mahjong run locally. Mahjong plays offline. Asking CodeX a table question or playing Who’s the Spy uses your own model.</p></header>
