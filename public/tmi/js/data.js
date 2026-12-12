@@ -14,6 +14,10 @@ export async function rest(query, { count = false, method = "GET", body } = {}) 
   if (count) headers.Prefer = "count=exact";
   if (body) headers["Content-Type"] = "application/json";
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${query}`, { method, headers, body: body ? JSON.stringify(body) : undefined });
+  // Keep the board usable while the new SQL projection is rolling out.
+  if (res.status === 400 && query.includes(",main_chan,ring_stage") && (await res.json()).code === "42703") {
+    return rest(query.replace(",main_chan,ring_stage", ""), { count, method, body });
+  }
   if (!res.ok && res.status !== 206) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   let total = null;
@@ -29,7 +33,7 @@ export async function stats() {
   return { players: Number(row?.total_trees || 0), tokens: Number(row?.total_tokens || 0) };
 }
 
-// ── 每个人身边站谁:按他最常用的那家 AI;没有模型明细就按 id 抽签(虚线框) ──
+// ── 每个人身边站谁:优先用账号主角色，旧版按用量或 id 回退 ──
 const VENDOR = [
   [/anthropic|claude/, "claude"], [/openai|codex|gpt|^o\d/, "codex"], [/deepseek/, "deepseek"],
   [/moonshot|kimi/, "kimi"], [/zhipu|glm|z\.?ai/, "glm"], [/google|gemini/, "gemini"],
@@ -50,12 +54,17 @@ export function lotOf(id) {
 /** rows 要有 id;回 Map(id → {who, lot, byVendor})。三次请求:id → user_id → 模型明细。 */
 export async function partners(rows) {
   const out = new Map(rows.map((r) => [r.id, { who: lotOf(r.id), lot: true, byVendor: {} }]));
+  for (const r of rows) {
+    if (MAIN.includes(r.main_chan)) out.set(r.id, { who: r.main_chan, lot: false, chosen: true, byVendor: {} });
+  }
+  rows = rows.filter((r) => !out.get(r.id).chosen);
   if (!rows.length) return out;
   try {
-    const { data: ids } = await rest(`leaderboard?select=id,user_id&id=in.${inList(rows.map((r) => r.id))}`);
+    const { data: ids } = await rest(`tmi_rankings?select=id,user_id&id=in.${inList(rows.map((r) => r.id))}`);
     const uid = new Map(ids.map((r) => [r.user_id, r.id]));
     if (!uid.size) return out;
-    const { data: models } = await rest(`leaderboard_models?select=user_id,provider,model,tokens&user_id=in.${inList([...uid.keys()])}&limit=2000`);
+    // 按用量从大到小取:人多了碰到 2000 行的上限时,先丢掉的是零头,不是谁的主力模型
+    const { data: models } = await rest(`tmi_models?select=user_id,provider,model,tokens&user_id=in.${inList([...uid.keys()])}&order=tokens.desc&limit=2000`);
     for (const m of models) {
       const id = uid.get(m.user_id);
       const who = vendorOf(m.provider, m.model);
@@ -114,7 +123,7 @@ async function homeBits() {
   if (table) {
     const body = table.querySelector("tbody");
     try {
-      const { data } = await rest(`leaderboard_public?select=id,username,score,region,updated_at&order=score.desc,id.asc&limit=${Number(table.dataset.limit || 5)}`);
+      const { data } = await rest(`leaderboard_public?select=id,username,score,region,updated_at,main_chan,ring_stage&order=score.desc,id.asc&limit=${Number(table.dataset.limit || 5)}`);
       const who = await partners(data);
       body.replaceChildren(...data.map((r, i) => playerRow(r, i + 1, who.get(r.id), { score: r.score })));
     } catch {
@@ -122,6 +131,17 @@ async function homeBits() {
     }
   }
 }
+
+export const STAGES = LANG === "zh" ? ["初见","回声","连线","同栖","共振","星轨","星冠","双星","无垠"]
+  : ["First Light","Echo","Thread","Home","Resonance","Orbit","Corona","Binary Stars","Infinity"];
+export function ringLabel(stage) {
+  return Number.isInteger(stage) && stage >= 1 && stage <= 9 ? `∞ ${stage}/9 · ${STAGES[stage - 1]}` : "";
+}
+const castName = { claude: "cLAudE", codex: "CodeX", deepseek: LANG === "zh" ? "大肥鱼" : "BlueGiantFish" };
+// 0.1.5 起只有账号能新上榜;以前的游客(12-12 快照里的那些)照旧显示,它们的 main_chan 是 null。
+// 只在这一列确实取到了(新版数据库)时才标,旧库退回不带这两列时什么都不标。
+const legacyGuest = (r) => Object.prototype.hasOwnProperty.call(r, "main_chan") && r.main_chan == null;
+const GUEST_NOTE = LANG === "zh" ? "旧版游客记录" : "Earlier guest entry";
 
 export const playerHref = (id) => `/tmi/${LANG}/p/?id=${encodeURIComponent(id)}`;
 
@@ -131,7 +151,10 @@ export function playerRow(r, rank, partner, { score, sub = "", updated = r.updat
   const tr = el("tr", { class: "clickable" },
     el("td", { class: `rank${rank <= 3 ? " top" : ""}`, text: String(rank) }),
     el("td", {}, el("div", { class: "who" }, avatar(partner?.who || lotOf(r.id), { size: 44, lot: partner ? partner.lot : true }),
-      el("a", { href, text: name }))),
+      el("div", { class: "who-copy" }, el("a", { href, text: name }),
+        partner?.chosen ? el("small", { class: "who-stage", text: [castName[partner.who], ringLabel(r.ring_stage),
+          ringLabel(r.ring_stage) && (LANG === "zh" ? "由客户端同步" : "Synced from app")].filter(Boolean).join(" · ") })
+          : legacyGuest(r) ? el("small", { class: "who-stage is-guest", text: GUEST_NOTE }) : null))),
     el("td", { class: "hide-sm" }, region(r.region)),
     el("td", { class: "r" }, el("span", { class: "tok", text: fmt(score) }), sub ? el("div", { class: "sub", text: sub }) : null),
     el("td", { class: "r hide-sm sub", text: updated ? when(updated) : "" }));

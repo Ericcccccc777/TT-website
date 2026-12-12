@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What they do · TMI</title>
-<meta name="description" content="Everything the app can do today. Most of it is on from the start; the few things that spend your quota or go online are off until you turn them on.">
+<meta name="description" content="Everything the app can do today. Most of it is on from the start; the few things that spend your quota or go online are off until you turn them on. Anything stamped 0.1.5 is new in this release.">
 
 <link rel="canonical" href="https://www.tokenforest.com.au/tmi/en/features/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.tokenforest.com.au/tmi/zh/features/"><link rel="alternate" hreflang="en" href="https://www.tokenforest.com.au/tmi/en/features/"><link rel="alternate" hreflang="x-default" href="https://www.tokenforest.com.au/tmi/zh/features/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TMI">
 <meta property="og:title" content="What they do · TMI">
-<meta property="og:description" content="Everything the app can do today. Most of it is on from the start; the few things that spend your quota or go online are off until you turn them on.">
+<meta property="og:description" content="Everything the app can do today. Most of it is on from the start; the few things that spend your quota or go online are off until you turn them on. Anything stamped 0.1.5 is new in this release.">
 <meta property="og:image" content="https://www.tokenforest.com.au/tmi/img/og-en.png">
 <meta property="og:url" content="https://www.tokenforest.com.au/tmi/en/features/">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,11 +20,11 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mxd2yicg">
-
-<script type="module" src="/tmi/js/site.js?v=mxd2yicg"></script>
-<script type="module" src="/tmi/js/pet.js?v=mxd2yicg"></script>
-
+<link rel="stylesheet" href="/tmi/css/site.css?v=mxk7uyd3">
+<link rel="stylesheet" href="/tmi/css/spotlights.css?v=mxk7uyd3"><link rel="stylesheet" href="/tmi/css/inkart.css?v=mxk7uyd3">
+<script type="module" src="/tmi/js/site.js?v=mxk7uyd3"></script>
+<script type="module" src="/tmi/js/pet.js?v=mxk7uyd3"></script>
+<script type="module" src="/tmi/js/spotlights.js?v=mxk7uyd3"></script>
 </head>
 <body class="page-features" data-lang="en">
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,7 @@
   <div class="wrap topbar-in">
     <a class="logo" href="/tmi/en/" aria-label="TMI"><span class="ava  " style="--c:#D97757"><img
     src="/tmi/img/avatars/claude.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="logo-word">TMI</span></a>
-    <nav class="nav" aria-label="Menu"><a href="/tmi/en/characters/" >Characters</a><a href="/tmi/en/features/" aria-current="page">What they do</a><a href="/tmi/en/house/" >Her place</a><a href="/tmi/en/comics/" >Comics</a><a href="/tmi/en/leaderboard/" >Leaderboard</a></nav>
+    <nav class="nav" aria-label="Menu"><a href="/tmi/en/characters/" >Characters</a><a href="/tmi/en/features/" aria-current="page">What they do</a><a href="/tmi/en/house/" >Her place</a><a href="/tmi/en/account/" >Account</a><a href="/tmi/en/leaderboard/" >Leaderboard</a></nav>
     <div class="topbar-end">
       <details class="lang">
         <summary>English</summary>
@@ -41,116 +41,230 @@
       <a class="btn btn-ink btn-sm" href="/tmi/en/download/">Download</a>
       <details class="menu">
         <summary>Menu</summary>
-        <nav class="menu-list" aria-label="Menu"><a href="/tmi/en/characters/" >Characters</a><a href="/tmi/en/features/" aria-current="page">What they do</a><a href="/tmi/en/house/" >Her place</a><a href="/tmi/en/comics/" >Comics</a><a href="/tmi/en/leaderboard/" >Leaderboard</a><a href="/tmi/en/download/">Download</a></nav>
+        <nav class="menu-list" aria-label="Menu"><a href="/tmi/en/characters/" >Characters</a><a href="/tmi/en/features/" aria-current="page">What they do</a><a href="/tmi/en/house/" >Her place</a><a href="/tmi/en/account/" >Account</a><a href="/tmi/en/leaderboard/" >Leaderboard</a><a href="/tmi/en/download/">Download</a></nav>
       </details>
     </div>
   </div>
 </header>
 <main id="main">
 <section class="wrap page-head">
-  <header class="sec-head"><h1>What they do</h1><p class="lead">Everything the app can do today. Most of it is on from the start; the few things that spend your quota or go online are off until you turn them on.</p></header>
-  <details class="feature-jump"><summary>On this page</summary><nav aria-label="On this page"><a href="#desk">On your desk</a><a href="#moni">Moni · Ask about your screen</a><a href="#ledger">Her Ledger</a><a href="#chat">Chat with her</a><a href="#wechat">Link WeChat</a><a href="#memory">What she remembers</a><a href="#reach">She reaches out</a><a href="#own">Time of her own</a><a href="#draw">A drawing a day</a><a href="#growth">The question she keeps turning over</a><a href="#today">Her day</a><a href="#context">Your day in context</a><a href="#house">Her place</a><a href="#board">Leaderboard</a></nav></details>
+  <header class="sec-head"><h1>What they do</h1><p class="lead">Everything the app can do today. Most of it is on from the start; the few things that spend your quota or go online are off until you turn them on. Anything stamped 0.1.5 is new in this release.</p></header>
+  <details class="feature-jump"><summary>On this page</summary><nav aria-label="On this page"><a href="#desk" class="is-new">On your desk</a><a href="#remind" class="is-new">Reminders and the small receipt</a><a href="#moni" class="">Moni · Ask about your screen</a><a href="#studio" class="is-new">Moni&#39;s studio, checklists and exports</a><a href="#ledger" class="">Her Ledger</a><a href="#chat" class="">Chat with her</a><a href="#wechat" class="">Link WeChat</a><a href="#memory" class="is-new">What she remembers</a><a href="#reach" class="">She reaches out</a><a href="#own" class="">Time of her own</a><a href="#draw" class="">A drawing a day</a><a href="#stages" class="is-new">Nine stages of growth</a><a href="#growth" class="">The question she keeps turning over</a><a href="#today" class="">Her day</a><a href="#context" class="">Your day in context</a><a href="#house" class="is-new">Her place</a><a href="#account" class="is-new">Your account and two computers</a><a href="#board" class="is-new">Leaderboard</a></nav></details>
   <div class="doc">
-    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#desk">On your desk</a><a href="#moni">Moni · Ask about your screen</a><a href="#ledger">Her Ledger</a><a href="#chat">Chat with her</a><a href="#wechat">Link WeChat</a><a href="#memory">What she remembers</a><a href="#reach">She reaches out</a><a href="#own">Time of her own</a><a href="#draw">A drawing a day</a><a href="#growth">The question she keeps turning over</a><a href="#today">Her day</a><a href="#context">Your day in context</a><a href="#house">Her place</a><a href="#board">Leaderboard</a></nav>
+    <nav class="toc" aria-label="On this page"><b>On this page</b><a href="#desk" class="is-new">On your desk</a><a href="#remind" class="is-new">Reminders and the small receipt</a><a href="#moni" class="">Moni · Ask about your screen</a><a href="#studio" class="is-new">Moni&#39;s studio, checklists and exports</a><a href="#ledger" class="">Her Ledger</a><a href="#chat" class="">Chat with her</a><a href="#wechat" class="">Link WeChat</a><a href="#memory" class="is-new">What she remembers</a><a href="#reach" class="">She reaches out</a><a href="#own" class="">Time of her own</a><a href="#draw" class="">A drawing a day</a><a href="#stages" class="is-new">Nine stages of growth</a><a href="#growth" class="">The question she keeps turning over</a><a href="#today" class="">Her day</a><a href="#context" class="">Your day in context</a><a href="#house" class="is-new">Her place</a><a href="#account" class="is-new">Your account and two computers</a><a href="#board" class="is-new">Leaderboard</a></nav>
     <div>
-      <article class="panel feat" id="desk">
+      <article class="panel feat is-fresh " id="desk">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_summon.webp" width="300" height="390"
     style="--nw:300;--nb:24;--body-shift:-0.5;--span:167;--rise:292" data-frame="summon" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
-            <h2>On your desk</h2>
-            <ul><li>She lives in the bottom-right corner, out of your way. Click to make her blink, hold for a heart, click too many times and she gets cross.</li><li>While your AI works, the sign over her head changes one word at a time; when it&#39;s done she hangs up a ✓.</li><li>When your AI needs a permission or asks you something, she holds up a sign.</li><li>Double-click her to see your token total and your Claude and Codex 5-hour and weekly limits; at 90% a low-battery icon lights up over her head.</li><li>When two of them are idle they act out little scenes; whichever AI you&#39;re using, its girl drops by.</li><li>You can pick her up and fling her; fling too hard and she gets dizzy. On holidays a Christmas tree, a lantern or a mooncake turns up on the desk.</li></ul>
+            <h2>On your desk<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">She lives in the bottom-right corner, out of your way. Click to make her blink, hold for a heart, click too many times and she gets cross.</li><li class="">While your AI works, the sign over her head changes one word at a time; when it&#39;s done she hangs up a ✓.</li><li class="is-new"><span class="new-chip">0.1.5</span>To change clothes they stand up, step into a fitting room, change behind the door and go back to their seats, several at once if needed. At 21:00 by your computer&#39;s clock they change into pyjamas, and at 07:00 back into weekday or weekend clothes.</li><li class="is-new"><span class="new-chip">0.1.5</span>On Windows she stays above the taskbar and other windows without taking focus, and steps aside for full-screen programs.</li><li class="">When two of them are idle they act out little scenes; whichever AI you&#39;re using, its girl drops by.</li><li class="">You can pick her up and fling her; fling too hard and she gets dizzy. On holidays a Christmas tree, a lantern or a mooncake turns up on the desk.</li></ul>
           </div>
-        </article><article class="panel feat" id="moni">
-          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_look.webp" width="300" height="300"
-    style="--nw:316.5;--nb:33.76;--body-shift:-5.0112499999999995;--span:232.6275;--rise:251.08999999999997" data-frame="look" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
+          
+        </article><article class="panel feat is-fresh has-wide" id="remind">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_slide_b.webp" width="300" height="390"
+    style="--nw:300;--nb:24;--body-shift:-0.5;--span:237;--rise:292" data-frame="slide_b" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
-            <h2>Moni · Ask about your screen</h2>
-            <ul><li>New installations show Moni in the top-right corner. Click to ask directly, or select text or an image and review the attachment before sending it to your signed-in Claude Code or Codex.</li><li>The default shortcut is Ctrl+Alt+Space on Windows and Control+Option+Command+Space on macOS. Moni asks for consent the first time you use screen selection.</li></ul>
+            <h2>Reminders and the small receipt<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">When Claude Code or Codex stops for your approval or an answer, the sign over her head turns black with a &quot;?&quot;, so you can tell from across the room. She also lets you know when Claude Code has a plan ready.</li><li class="">On macOS, Claude&#39;s approval requests reach her through a notification hook in Claude Code&#39;s settings. The app asks you once on a card and adds the hook only if you press Add; remove it or add it later under Settings → General → Claude Code reminders. If you turned it off in 0.1.4, it isn&#39;t quietly added back.</li><li class="">Double-click her for a small receipt of your new usage, with your Claude and Codex 5-hour and weekly quotas drawn as punched tickets. At 90% she holds up a low-quota sign once.</li><li class="">The app reads your Claude quota through your own claude CLI, about 600 tokens each time. Untick both 5-hour quota and Weekly quota under Settings → General → Usage bubble to stop it.</li></ul>
           </div>
-        </article><article class="panel feat" id="ledger">
+          <div class="feat-wide"><div class="remind-art" aria-hidden="true">
+    <div class="remind-her">
+      <span class="ask-sign"><b>?</b>Needs approval</span>
+      <img class="remind-fig" src="/tmi/img/chars/claude_brace.webp" width="358" height="460" alt="" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="slip">
+      <p class="slip-head"><b>Receipt</b><span>just now</span></p>
+      <p class="slip-row"><span>New usage</span><b class="num">124M tokens</b></p>
+      <div class="ticket" style="--c:#D97757;--p:62%">
+        <span class="ticket-name">Claude · 5-hour</span><b class="num">62%</b><i class="ticket-bar"></i><span class="ticket-hole"></span></div><div class="ticket" style="--c:#8A7BD0;--p:41%">
+        <span class="ticket-name">Codex · weekly</span><b class="num">41%</b><i class="ticket-bar"></i><span class="ticket-hole"></span></div>
+    </div>
+  </div></div>
+        </article><article id="moni" class="sp-moni" aria-labelledby="moni-title" data-sp-guide>
+    <header class="sp-moni-head"><span class="sp-face" aria-hidden="true"><i></i></span><div><h2 id="moni-title">Ask with Moni</h2><p>Ask directly from the upper-right corner of your desktop. When a chart or picture is easier to point at, circle the part you mean.</p></div></header>
+    <div class="sp-moni-stage">
+      <figure class="sp-poster">
+        <div class="sp-poster-title">Tideline Ferry</div>
+        <img src="/tmi/img/spotlights/ferry.webp" width="1000" height="667" loading="lazy" decoding="async" alt="">
+        <div class="sp-route"><strong>South Pier → North Bank</strong><table class="sp-timetable" aria-label="Sample timetable">
+    <thead><tr><th scope="col">Departs</th><th scope="col">Arrives</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table>
+          <button type="button" class="sp-pick-area" data-sp-pick aria-label="Circle this timetable" hidden><canvas aria-hidden="true"></canvas></button></div>
+        <figcaption>Sample timetable</figcaption>
+      </figure>
+      <div class="sp-demo">
+        <div class="sp-choices" data-sp-controls role="group" aria-label="Screen selection example" hidden><button type="button" data-sp-step="0" aria-pressed="true" aria-controls="moni-step-0">Select</button><button type="button" data-sp-step="1" aria-pressed="false" aria-controls="moni-step-1">Review</button><button type="button" data-sp-step="2" aria-pressed="false" aria-controls="moni-step-2">See the answer</button>
+  </div>
+        <section class="sp-moni-panel" id="moni-step-0" data-sp-panel="0" aria-labelledby="moni-caption-0">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>Moni</span></div>
+          <div class="sp-window-copy">
+            <h3 id="moni-caption-0">Pick part of the screen</h3>
+            <p>In the app, press the selection shortcut and trace the area you want. Here, the three sailings from South Pier are all the question needs.</p>
+            <button class="sp-action" type="button" data-sp-next hidden>Circle this timetable <span aria-hidden="true">→</span></button>
+          </div>
+        </section><section class="sp-moni-panel" id="moni-step-1" data-sp-panel="1" aria-labelledby="moni-caption-1">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>Moni</span></div>
+          <div class="sp-window-copy"><div class="sp-attachment"><small>Selected attachment</small><table class="sp-timetable" aria-label="Selected attachment">
+    <thead><tr><th scope="col">Departs</th><th scope="col">Arrives</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table></div>
+            <h3 id="moni-caption-1">Check what you’re sending</h3>
+            <blockquote class="sp-question">I reach South Pier at 10:00. What’s the earliest I can get to North Bank?</blockquote><p>Once you release the selection, you can check the attachment and edit the question before sending it to your chosen model.</p>
+            <button class="sp-action" type="button" data-sp-next hidden>Ask this question <span aria-hidden="true">→</span></button>
+          </div>
+        </section><section class="sp-moni-panel" id="moni-step-2" data-sp-panel="2" aria-labelledby="moni-caption-2">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>Moni</span></div>
+          <div class="sp-window-copy">
+            <p class="sp-example-answer">Example answer</p><h3 id="moni-caption-2">The earliest arrival is 10:45</h3>
+            <p>Take the 10:20 from South Pier. It reaches North Bank at 10:45. The 09:40 service has already left.</p>
+            <button class="sp-action" type="button" data-sp-next hidden>Try again <span aria-hidden="true">↺</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="sp-moni-foot"><details><summary>Default selection shortcuts</summary>
+      <dl><dt>macOS</dt><dd><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Space</kbd></dd>
+      <dt>Windows</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd></dd></dl></details><p>Moni asks for consent the first time you select an area. Press Send to share your question and selection with the Claude Code or Codex account you’ve signed in to.</p></div>
+  </article><article class="panel feat is-fresh has-wide" id="studio">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_draw_a.webp" width="303" height="390"
+    style="--nw:312.00000900000003;--nb:32.950496;--body-shift:-11.8415845;--span:280.079216;--rise:291.405949" data-frame="draw_a" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
+          <div>
+            <h2>Moni&#39;s studio, checklists and exports<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class=""><strong>Studio.</strong> Open it by asking for a picture, with the brush button or from the menu. Moni draws or edits images with your local Codex on your own ChatGPT quota. Add up to three reference images, then change the whole picture or only a lassoed area; outside the lasso nothing moves. Up to eight versions are kept to compare or continue from, and text questions keep working while it draws.</li><li class=""><strong>Checklists.</strong> A ring around Moni&#39;s avatar tracks checklists of up to 36 items, ticked off one by one. They stay on this computer until you delete them.</li><li class="">When you ask about a checklist, it goes with that question to the Claude or Codex you picked, which can change it as you ask. Changes show in the answer and can be undone until you quit TMI. Moni&#39;s consent notice changed for this, so if you agreed to the earlier one you&#39;ll confirm again.</li><li class=""><strong>Exports and result cards.</strong> Save images as PNG, JPEG or PDF, tables as Excel or CSV, and calendar events with a duration you choose. Arithmetic, percentages and exchange rates come back as result cards. Weather has hourly and daily forecasts with alerts for thunderstorms, strong wind and heavy rain, plus Bureau of Meteorology links for Australian cities.</li><li class="">TMI also finds the Codex bundled with the ChatGPT or Codex desktop app. If the chosen model is refused, it tries other models from the same provider, up to four attempts; if sign-in or the connection fails, Moni keeps your draft and screenshot.</li></ul>
+          </div>
+          <div class="feat-wide"><div class="moni-art " aria-hidden="true">
+    <div class="studio">
+      <div class="studio-pic"><img src="/tmi/img/spotlights/ferry.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"><span class="studio-lasso"></span></div>
+      <div class="studio-vers"><i class="">v1</i><i class="">v2</i><i class="on">v3</i><i class="empty">v4</i><i class="empty">v5</i><i class="empty">v6</i><i class="empty">v7</i><i class="empty">v8</i></div>
+    </div>
+    <div class="todo">
+      <span class="todo-ring" style="--p:67"><span class="sp-face" aria-hidden="true"><i></i></span></span>
+      <ul class="todo-list"><li class="is-done"><i></i>Fix the sign-in button</li><li class="is-done"><i></i>Write the PR description</li><li class=""><i></i>Send the weekly report</li></ul>
+    </div>
+  </div></div>
+        </article><article class="panel feat  " id="ledger">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
     style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
             <h2>Her Ledger</h2>
-            <ul><li>Compressed Codex archives (.zst) are deduplicated. The dashboard groups Git worktrees by project and lists in-app DeepSeek calls separately.</li><li>Right-click her to open it: what you spent each day, your busiest days, which models the money went to, which project cost the most, with a heatmap per project.</li><li>Reads the local logs of Claude Code, Codex and Kimi Code, de-duplicated per reply so nothing is counted twice.</li><li>Costs are estimates based on list prices. Refresh the price table yourself or turn on daily updates.</li><li>It opens as a separate read-only window: it doesn&#39;t change your settings or send anything out, apart from fetching the price table.</li></ul>
+            <ul><li class="">Compressed Codex archives (.zst) are deduplicated. The dashboard groups Git worktrees by project and lists in-app DeepSeek calls separately.</li><li class="">Right-click her to open it: what you spent each day, your busiest days, which models the money went to, which project cost the most, with a heatmap per project.</li><li class="">Reads the local logs of Claude Code, Codex and Kimi Code, de-duplicated per reply so nothing is counted twice.</li><li class="">Costs are estimates based on list prices. Refresh the price table yourself or turn on daily updates.</li><li class="">It opens as a separate read-only window: it doesn&#39;t change your settings or send anything out, apart from fetching the price table.</li></ul>
           </div>
-        </article><article class="panel feat" id="chat">
+          
+        </article><article class="panel feat  " id="chat">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_chat_giggle.webp" width="300" height="300"
     style="--nw:300;--nb:24;--body-shift:-7;--span:182;--rise:237" data-frame="chat_giggle" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
             <h2>Chat with her</h2>
-            <ul><li>The chat window in the app: ink on paper, her replies arrive one bubble at a time, with three dots while she thinks.</li><li>Send stickers and pats; drag in images and files. cLAudE and CodeX can see images.</li><li>Click the microphone to use macOS dictation. The app doesn&#39;t record anything itself.</li><li>She answers with her own brain: cLAudE uses your Claude subscription, CodeX your ChatGPT subscription, BlueGiantFish the DeepSeek key you enter.</li></ul>
+            <ul><li class="">The chat window in the app: ink on paper, her replies arrive one bubble at a time, with three dots while she thinks.</li><li class="">Send stickers and pats; drag in images and files. cLAudE and CodeX can see images.</li><li class="">Click the microphone to use macOS dictation. The app doesn&#39;t record anything itself.</li><li class="">She answers with her own brain: cLAudE uses your Claude subscription, CodeX your ChatGPT subscription, BlueGiantFish the DeepSeek key you enter.</li></ul>
           </div>
-        </article><article class="panel feat" id="wechat">
+          
+        </article><article class="panel feat  " id="wechat">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_stand.webp" width="300" height="390"
     style="--nw:313.5;--nb:33.44;--body-shift:-19.3325;--span:189.14499999999998;--rise:294.69" data-frame="stand" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
           <div>
             <h2>Link WeChat<small>Off by default</small></h2>
-            <ul><li>Through WeClaw and WeChat&#39;s official ClawBot: scan once and you can talk to her from WeChat on your phone.</li><li>One character at a time, whoever is on your desk. Switch your main character and WeChat switches with her.</li><li>You install WeClaw yourself; Settings has install notes you can paste to an AI.</li></ul>
+            <ul><li class="">Through WeClaw and WeChat&#39;s official ClawBot: scan once and you can talk to her from WeChat on your phone.</li><li class="">One character at a time, whoever is on your desk. Switch your main character and WeChat switches with her.</li><li class="">You install WeClaw yourself; Settings has install notes you can paste to an AI.</li></ul>
           </div>
-        </article><article class="panel feat" id="memory">
+          
+        </article><article class="panel feat is-fresh " id="memory">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_idle.webp" width="296" height="300"
     style="--nw:307.84000000000003;--nb:21.84;--body-shift:-7.28;--span:239.20000000000005;--rise:272.48" data-frame="idle" draggable="false" alt="BlueGiantFish" loading="lazy" decoding="async"></div>
           <div>
-            <h2>What she remembers</h2>
-            <ul><li>Your chats are distilled into notes. Only a small part is always on her mind; the rest comes back when you bring it up.</li><li>She forgets: things you haven&#39;t mentioned in a while blur, and the details return when you talk about them again. You set how fast she forgets.</li><li>Her notes are visible in Settings and can be wiped with one click.</li></ul>
+            <h2>What she remembers<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">Your chats are distilled into notes. Only a small part is always on her mind; the rest comes back when you bring it up.</li><li class="">She forgets: things you haven&#39;t mentioned in a while blur, and the details return when you talk about them again. You set how fast she forgets.</li><li class="">Her notes are visible in Settings and can be wiped with one click.</li><li class="is-new"><span class="new-chip">0.1.5</span>Signed in with &quot;Remember our chats&quot; on, up to eight selected note summaries per companion sync to your account. Contact details, addresses, health and similar topics are filtered out first, and raw chats stay on this computer.</li></ul>
           </div>
-        </article><article class="panel feat" id="reach">
+          
+        </article><article class="panel feat  " id="reach">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_walk_b.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:6;--span:126;--rise:279" data-frame="walk_b" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
+    style="--nw:300;--nb:24;--body-shift:0;--span:124;--rise:284" data-frame="walk_b" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
             <h2>She reaches out<small>Off by default</small></h2>
-            <ul><li>You set the most messages she can send a day. She won&#39;t start a new topic while you&#39;re mid-conversation.</li><li>In the app she pops up a small card in the top-right corner; with WeChat linked she messages you there too (WeChat only lets her through within 24 hours of your last message to her).</li><li>If she falls into the same pattern too often, the app counts it and nudges her to say it differently.</li></ul>
+            <ul><li class="">You set the most messages she can send a day. She won&#39;t start a new topic while you&#39;re mid-conversation.</li><li class="">In the app she pops up a small card in the top-right corner; with WeChat linked she messages you there too (WeChat only lets her through within 24 hours of your last message to her).</li><li class="">If she falls into the same pattern too often, the app counts it and nudges her to say it differently.</li></ul>
           </div>
-        </article><article class="panel feat" id="own">
+          
+        </article><article class="panel feat  " id="own">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_walk_a.webp" width="300" height="390"
-    style="--nw:313.5;--nb:33.44;--body-shift:0;--span:188.10000000000002;--rise:294.69" data-frame="walk_a" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
+    style="--nw:313.5;--nb:33.44;--body-shift:0;--span:186.01;--rise:294.69" data-frame="walk_a" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
           <div>
             <h2>Time of her own<small>Off by default</small></h2>
-            <ul><li>Each outing starts from a random idea (a word, a year, a place). She follows it around the web and writes what she finds in her notebook.</li><li>Each morning she checks the news from home and from the neighbours. The app fetches the headlines from the official sites, so she can&#39;t invent them.</li><li>She reads the books you put on her shelf and the paper you subscribe to, and listens to songs you&#39;ve played at her place.</li><li>She goes browsing without her notes about you, so a web page can&#39;t trick her into putting your business into a URL.</li></ul>
+            <ul><li class="">Each outing starts from a random idea (a word, a year, a place). She follows it around the web and writes what she finds in her notebook.</li><li class="">Each morning she checks the news from home and from the neighbours. The app fetches the headlines from the official sites, so she can&#39;t invent them.</li><li class="">She reads the books you put on her shelf and the paper you subscribe to, and listens to songs you&#39;ve played at her place.</li><li class="">She goes browsing without her notes about you, so a web page can&#39;t trick her into putting your business into a URL.</li></ul>
           </div>
-        </article><article class="panel feat" id="draw">
+          
+        </article><article class="panel feat  " id="draw">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_draw_reveal.webp" width="303" height="390"
     style="--nw:312.00000900000003;--nb:32.950496;--body-shift:-7.207921000000001;--span:252.27723499999996;--rise:291.405949" data-frame="draw_reveal" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
           <div>
             <h2>A drawing a day<small>Off by default</small></h2>
-            <ul><li>cLAudE draws with code (she writes SVG), CodeX uses an image tool, and BlueGiantFish can draw too.</li><li>Turn on &quot;Ask GPT to draw&quot; and GPT paints from her description for a nicer picture.</li></ul>
+            <ul><li class="">cLAudE draws with code (she writes SVG), CodeX uses an image tool, and BlueGiantFish can draw too.</li><li class="">Turn on &quot;Ask GPT to draw&quot; and GPT paints from her description for a nicer picture.</li></ul>
           </div>
-        </article><article class="panel feat" id="growth">
+          
+        </article><article class="panel feat is-fresh has-wide" id="stages">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_cheer.webp" width="296" height="300"
+    style="--nw:307.84000000000003;--nb:21.84;--body-shift:-9.36;--span:243.36;--rise:273.52" data-frame="cheer" draggable="false" alt="BlueGiantFish" loading="lazy" decoding="async"></div>
+          <div>
+            <h2>Nine stages of growth<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">Each companion grows through nine stages, from First Light to Infinity, with new light effects from Orbit, stage 6. Click a stage name in Growth to see what it needs and how far along you are.</li><li class="">The conditions mix several things: how much you&#39;ve talked, on how many days, affinity and memories, and from stage 4 a home. Thoughts and milestones from stage 3 and reading notes from stage 4 only appear with Her own time turned on, which is off by default.</li><li class="">Signed in, you can give her pocket money: 100,000 tokens at a time, up to three a day each. It adds a little affinity, more slowly as it goes, up to +10. It only comes out of your balance, not your rank, and can&#39;t be taken back.</li><li class="">She spends her own savings on things she likes: cLAudE keeps 200,000 in reserve and buys a book at 1,200,000; CodeX buys coffee at 400,000; BlueGiantFish buys fruit whenever she has 150,000.</li></ul>
+          </div>
+          <div class="feat-wide"><figure class="nine" style="--c:#D97757">
+    <div class="nine-pick" role="radiogroup" aria-label="Choose whose nine stages to see">
+      <input type="radio" name="nine-who" id="nine-claude" value="claude" checked><label for="nine-claude" style="--c:#D97757">cLAudE</label><input type="radio" name="nine-who" id="nine-codex" value="codex" ><label for="nine-codex" style="--c:#8A7BD0">CodeX</label><input type="radio" name="nine-who" id="nine-deepseek" value="deepseek" ><label for="nine-deepseek" style="--c:#4D6BFE">BlueGiantFish</label>
+      <div class="nine-sheet">
+        <img class="nine-img is-claude" src="/tmi/img/journey/claude.webp" width="1920" height="876" alt="cLAudE · First Light → Infinity" loading="lazy" decoding="async"><img class="nine-img is-codex" src="/tmi/img/journey/codex.webp" width="1920" height="876" alt="CodeX · First Light → Infinity" loading="lazy" decoding="async"><img class="nine-img is-deepseek" src="/tmi/img/journey/deepseek.webp" width="1920" height="876" alt="BlueGiantFish · First Light → Infinity" loading="lazy" decoding="async">
+        <ol class="nine-names" aria-hidden="true"><li><b>01</b>First Light</li><li><b>02</b>Echo</li><li><b>03</b>Thread</li><li><b>04</b>Home</li><li><b>05</b>Resonance</li><li><b>06</b>Orbit</li><li><b>07</b>Corona</li><li><b>08</b>Binary Stars</li><li><b>09</b>Infinity</li></ol>
+      </div>
+    </div>
+    <figcaption>Sketch: the nine stages drawn by the app&#39;s ring renderer from made-up data, not anyone&#39;s real memories. Pick a name to switch.</figcaption>
+  </figure></div>
+        </article><article class="panel feat  " id="growth">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_deep_a.webp" width="299" height="390"
     style="--nw:310.96000000000004;--nb:21.84;--body-shift:-11.440000000000001;--span:206.96000000000004;--rise:279.76" data-frame="deep_a" draggable="false" alt="BlueGiantFish" loading="lazy" decoding="async"></div>
           <div>
             <h2>The question she keeps turning over<small>Off by default</small></h2>
-            <ul><li>cLAudE asks what it means to be even, CodeX what it means to be done, BlueGiantFish what it means to be full.</li><li>What she reads and what you talk about become material. She sorts it weekly and writes a chapter a month.</li><li>The Growth window shows how far she&#39;s got. You can quiz her, teach her, or talk it through with her.</li><li>You can change her question. Her growth page keeps her current idea beside the evidence, the counterexamples and what she still wants to know.</li></ul>
+            <ul><li class="">cLAudE asks what it means to be even, CodeX what it means to be done, BlueGiantFish what it means to be full.</li><li class="">What she reads and what you talk about become material. She sorts it weekly and writes a chapter a month.</li><li class="">The Growth window shows how far she&#39;s got. You can quiz her, teach her, or talk it through with her.</li><li class="">You can change her question. Her growth page keeps her current idea beside the evidence, the counterexamples and what she still wants to know.</li></ul>
           </div>
-        </article><article class="panel feat" id="today">
+          
+        </article><article class="panel feat  " id="today">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_front.webp" width="300" height="390"
     style="--nw:313.5;--nb:33.44;--body-shift:-23.5125;--span:170.33499999999998;--rise:292.59999999999997" data-frame="front" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
           <div>
             <h2>Her day</h2>
-            <ul><li>Flip the chat window to Today: what she&#39;s doing now, what she read and drew today, how many times she came looking for you.</li><li>The daily AI news comic lives on this page too.</li></ul>
+            <ul><li class="">Flip the chat window to Today: what she&#39;s doing now, what she read and drew today, how many times she came looking for you.</li><li class="">The daily AI news comic lives on this page too.</li></ul>
           </div>
-        </article><article class="panel feat" id="context">
+          
+        </article><article class="panel feat  " id="context">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_ledger.webp" width="384" height="520"
     style="--nw:179.250048;--nb:1.867188;--body-shift:-2.333985;--span:180.18364200000002;--rise:239.00006399999998" data-frame="ledger" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
             <h2>Your day in context<small>Off by default</small></h2>
-            <ul><li>Choose inputs for each character in Settings, including foreground-app activity and your own Claude Code or Codex conversations.</li></ul>
+            <ul><li class="">Choose inputs for each character in Settings, including foreground-app activity and your own Claude Code or Codex conversations.</li></ul>
           </div>
-        </article><article class="panel feat" id="house">
-          <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_walk_c.webp" width="296" height="390"
-    style="--nw:296;--nb:21;--body-shift:-24.5;--span:239;--rise:316" data-frame="walk_c" draggable="false" alt="BlueGiantFish" loading="lazy" decoding="async"></div>
+          
+        </article><article class="panel feat is-fresh " id="house">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_tea_b.webp" width="300" height="330"
+    style="--nw:273;--nb:21.84;--body-shift:0;--span:169.26;--rise:243.88" data-frame="tea_b" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
-            <h2>Her place</h2>
-            <ul><li>Both homes have Dou Dizhu. The card table in the one-bedroom also offers Sichuan Mahjong, played until the last active seats finish.</li><li>Exchange three tiles, declare a missing suit and keep playing after a win. The scorebook stores each seat’s net points per hand and running totals on this computer. <a href="/tmi/en/house/#mahjong">See the table</a>.</li></ul>
+            <h2>Her place<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="is-new"><span class="new-chip">0.1.5</span>cLAudE and CodeX live in the house. BlueGiantFish no longer moves in, but Dou Dizhu, Sichuan Mahjong and the mini-games still invite her.</li><li class="">In the <strong>54 m² studio</strong>, select the dining table to start Dou Dizhu. It’s the only game at that table.</li><li class="">In the <strong>120 m² one-bedroom</strong>, select the round table in the card room to choose Dou Dizhu or Sichuan Mahjong.</li><li class="">Exchange three, declare a missing suit and play to six fan. Opening wins, closed hands and last-tile wins score separately. Live totals and payment breakdowns stay on this computer. <a href="/tmi/en/house/#mahjong">See the table</a>.</li><li class="is-new"><span class="new-chip">0.1.5</span>Signed in, the homes you&#39;ve bought follow your account, and on a new computer the house offers to restore them. Game rules and hints are clearer too.</li></ul>
           </div>
-        </article><article class="panel feat" id="board">
+          
+        </article><article class="panel feat is-fresh " id="account">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_show.webp" width="300" height="300"
+    style="--nw:316.5;--nb:33.76;--body-shift:0.5275;--span:220.49499999999995;--rise:250.035" data-frame="show" draggable="false" alt="CodeX" loading="lazy" decoding="async"></div>
+          <div>
+            <h2>Your account and two computers<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">TMI works without an account. Sign in with email to use two computers, receive gifted tokens, give pocket money or join the leaderboard.</li><li class="">Right-click her and choose Account &amp; rank → Register / sign in, enter your email and the 6-digit code. Your first verification creates the account. Codes come from TMI &lt;support@tokenforest.com.au&gt;.</li><li class="">One account can be signed in on two computers at once, Mac or Windows. Totals, balance, homes and each companion&#39;s growth follow the account; raw chats, short-term memories and keys stay on each computer.</li><li class="">Gifted tokens go to signed-in accounts only. They arrive automatically and are listed separately in the house balance. Gifts only add to what you can spend; your rank counts actual usage.</li><li class="">Rename, remove or sign out devices. Permanently deleting the account takes a new email code and tearing open a paper seal. <a href="/tmi/en/account/">How accounts work</a></li></ul>
+          </div>
+          
+        </article><article class="panel feat is-fresh " id="board">
           <div class="feat-art"><img class="fig air " src="/tmi/img/chars/claude_fly.webp" width="300" height="300"
     style="--nw:300;--nb:35;--body-shift:15.5;--span:181;--rise:219" data-frame="fly" draggable="false" alt="cLAudE" loading="lazy" decoding="async"></div>
           <div>
-            <h2>Leaderboard<small>Off by default</small></h2>
-            <ul><li>Once on, it uploads a nickname, region, token total and per-model totals. You can add one project to show off.</li><li>No dates or timelines are uploaded, so the board can&#39;t tell when you work.</li><li>Pause it, turn it off, or ask us to delete your row at any time.</li></ul>
+            <h2>Leaderboard<small>Off by default</small><span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">The leaderboard counts accounts. Sign in, set a display name, pick a leaderboard companion, then turn on Join the leaderboard and confirm; all your computers share one rank.</li><li class="">Joining publishes your display name, region, chosen companion and her ∞ stage, your total and last-30-days usage, per-model and per-provider totals, and when your entry was created and last updated. A project showcase is a separate switch.</li><li class="">Your email, devices, balance, gifts, homes, memories and chats stay private. The update time is public, though, and tells roughly when you use TMI.</li><li class="">Signing out alone doesn&#39;t take you off the board; turn off Join the leaderboard. Entries from earlier guest versions still show and move into your account when you sign in.</li></ul>
           </div>
+          
         </article>
     </div>
   </div>
@@ -164,7 +278,7 @@
       <p>Tiny AI characters who live in the corner of your screen.</p>
     </div>
     <nav class="footer-col" aria-label="Meet them"><h3>Meet them</h3>
-      <a href="/tmi/en/characters/">Characters</a><a href="/tmi/en/features/">What they do</a><a href="/tmi/en/house/">Her place</a><a href="/tmi/en/comics/">Comics</a><a href="/tmi/en/leaderboard/">Leaderboard</a>
+      <a href="/tmi/en/characters/">Characters</a><a href="/tmi/en/features/">What they do</a><a href="/tmi/en/house/">Her place</a><a href="/tmi/en/account/">Account</a><a href="/tmi/en/leaderboard/">Leaderboard</a>
       <a href="/tmi/en/download/">Download</a></nav>
     <nav class="footer-col" aria-label="Help"><h3>Help</h3>
       <a href="/tmi/en/faq/">FAQ</a>
@@ -178,6 +292,6 @@
   </div>
   <div class="wrap footer-fine"><p>The characters are fan creations. Claude, Codex, DeepSeek and the other names are trademarks of their owners; TMI is not affiliated with or endorsed by them.</p><p>© 2026 TMI · Token-Made Intelligence</p></div>
 </footer>
-<script type="application/json" id="pet-data">{"who":"claude","frames":{"claude":{"stand":[300,390,24,138],"summon":[300,390,24,150.5],"walk_a":[300,390,24,140],"walk_b":[300,390,24,144],"walk_c":[300,390,24,140],"lift":[300,300,18,133.5],"fly":[300,300,35,134.5],"tuck":[322.49986800000005,415.09884000000005,25.544544000000002,163.91082400000002],"brace":[299.999997,386.13860999999997,23.762376,149.0098995],"sleep":[300,300,24,111],"slide_b":[300,390,24,150.5]},"codex":{"stand":[313.5,407.54999999999995,33.44,176.08249999999998],"summon":[313.5,407.54999999999995,33.44,157.27249999999998],"walk_a":[313.5,407.54999999999995,33.44,156.75],"walk_b":[313.5,407.54999999999995,33.44,156.75],"walk_c":[313.5,407.54999999999995,33.44,156.75],"lift":[307.5,307.5,26.65,162.46249999999998],"fly":[310.5,310.5,38.294999999999995,153.6975],"tuck":[304.49998,383.08062,31.432256,153.723377],"brace":[316.50008,398.17752,32.670976,161.31294400000002],"sleep":[316.5,316.5,33.76,162.73375],"slide_b":[313.5,407.54999999999995,33.44,156.2275]},"deepseek":{"stand":[296,390,21,183.5],"summon":[296,390,21,147.5],"walk_a":[296,390,21,173.5],"walk_b":[296,390,21,176.5],"walk_c":[296,390,21,172.5],"lift":[290.08,294,10.78,148.96],"fly":[296,300,29,146],"tuck":[300.000135,383.60673,20.655747,145.32793425],"brace":[310.500065,397.03287,21.378693,157.2860985],"sleep":[307.84000000000003,312,21.84,161.72],"slide_b":[296,390,21,148.5]}},"walks":{"claude":{"box":[300,390,24,150],"count":24,"columns":6,"rows":4,"stride":164,"speed":132,"facesLeft":true},"codex":{"box":[313.5,407.54999999999995,33.44,156.75],"count":24,"columns":6,"rows":4,"stride":152,"speed":124,"facesLeft":false},"deepseek":{"box":[296,390,21,148],"count":24,"columns":6,"rows":4,"stride":148,"speed":116,"facesLeft":false}},"names":{"claude":"cLAudE","codex":"CodeX","deepseek":"BlueGiantFish"},"colors":{"claude":"#D97757","codex":"#8A7BD0","deepseek":"#4D6BFE"},"hrefs":{"claude":"/tmi/en/characters/claude/","codex":"/tmi/en/characters/codex/","deepseek":"/tmi/en/characters/deepseek/"},"words":{"claude":["Cooking","Stirring","Whisking","Kneading","Fold it in","On the hob","Low simmer","Pinch more","Tossing","Little stir","Rolling","Warming up","Steaming","Sprinkling","Mixing","Bubbling"],"codex":["Forging","Tinkering","Strike true","At the vise","Hammering","Bellows up","Sparks fly","Riveting","Shaping","Slow grind","File it","Buffing","Steady taps","Polishing","Hot iron","Honing"],"deepseek":["冒个泡","游个来回","尾鳍开工","慢慢潜","水花一朵","穿过海草","翻个浪花","甩甩尾巴","探出鱼头","鳍尖一动","钻进贝壳","趁着潮汐","再游一圈","鼓起腮帮","绕过珊瑚","吐个泡圈"]},"lines":{"claude":["I've come to audit the books.","This cake goes on the token tab.","Today's tokens… I'm rather full.","I shall take my leave."],"codex":["Here to work.","Refill.","Enough for today.","Back to the code."],"deepseek":["Here for free food~","One more bowl!","Full… sleepy.","Full! Nap time~"]},"say":{"claude":{"hello":"I'm here to inspect.","grab":"Put me down this instant!","dizzy":"…I am not dizzy.","wake":"I wasn't asleep!","back":"You're back? I kept the books for you.","download":"That one. Click it.","select":"Copying that into the ledger?","rival":"Hmph. Her again.","mad":"One more poke and it goes on your tab.","scroll":"Slow down, the books won't balance."},"codex":{"hello":"Mm.","grab":"…Let go.","dizzy":"Try that again.","wake":"Awake.","back":"You're back.","download":"Click this.","select":"Copied?","rival":"The bookkeeper's here.","mad":"Enough.","scroll":"Slower."},"deepseek":{"hello":"I'm here! Got any snacks?","grab":"I'm flying!","dizzy":"Spinny… spinny…","wake":"Is it dinner?","back":"You're back!","download":"Click it, click it!","select":"Is that bit tasty?","rival":"Does she have snacks?","mad":"Hmph, no more pats.","scroll":"Whoa, I'm getting dizzy"}},"ui":{"label":"{name}: click her, drag and fling her, right-click to swap","touchLabel":"{name}. Tap her, or touch and hold to switch characters or put her away.","call":"Call {name} back","switch":"Swap to {name}","page":"Go to her page","sleep":"Let her nap","hide":"Put her away","stats":"{players} people on the leaderboard, {tokens} tokens fed in total."}}</script>
+<script type="application/json" id="pet-data">{"who":"claude","frames":{"claude":{"stand":[300,390,24,138],"summon":[300,390,24,150.5],"walk_a":[300,390,24,150],"walk_b":[300,390,24,150],"walk_c":[300,390,24,150],"lift":[300,300,18,133.5],"fly":[300,300,35,134.5],"tuck":[322.500004,414.38548000000003,25.223464,164.853354],"brace":[300.000062,385.47494,23.463691999999998,142.8771245],"sleep":[300,300,24,111],"slide_b":[300,390,24,150.5]},"codex":{"stand":[313.5,407.54999999999995,33.44,176.08249999999998],"summon":[313.5,407.54999999999995,33.44,157.27249999999998],"walk_a":[313.5,407.54999999999995,33.44,156.75],"walk_b":[313.5,407.54999999999995,33.44,156.75],"walk_c":[313.5,407.54999999999995,33.44,156.75],"lift":[307.5,307.5,26.65,162.46249999999998],"fly":[310.5,310.5,38.294999999999995,153.6975],"tuck":[304.49998,383.08062,31.432256,155.687893],"brace":[316.50008,398.17752,32.670976,162.84439600000002],"sleep":[316.5,316.5,33.76,162.73375],"slide_b":[313.5,407.54999999999995,33.44,156.2275]},"deepseek":{"stand":[296,390,21,183.5],"summon":[296,390,21,147.5],"walk_a":[296,390,21,173.5],"walk_b":[296,390,21,176.5],"walk_c":[296,390,21,172.5],"lift":[290.08,294,10.78,148.96],"fly":[296,300,29,146],"tuck":[300.000135,383.60673,20.655747,145.0820325],"brace":[310.500065,397.03287,21.378693,160.3401975],"sleep":[307.84000000000003,312,21.84,161.72],"slide_b":[296,390,21,148.5]}},"walks":{"claude":{"box":[300,390,24,150],"count":48,"columns":6,"rows":8,"stride":86,"speed":76,"facesLeft":true},"codex":{"box":[313.5,407.54999999999995,33.44,156.75],"count":24,"columns":6,"rows":4,"stride":152,"speed":124,"facesLeft":false},"deepseek":{"box":[296,390,21,148],"count":24,"columns":6,"rows":4,"stride":148,"speed":116,"facesLeft":false}},"names":{"claude":"cLAudE","codex":"CodeX","deepseek":"BlueGiantFish"},"colors":{"claude":"#D97757","codex":"#8A7BD0","deepseek":"#4D6BFE"},"hrefs":{"claude":"/tmi/en/characters/claude/","codex":"/tmi/en/characters/codex/","deepseek":"/tmi/en/characters/deepseek/"},"words":{"claude":["Cooking","Stirring","Whisking","Kneading","Fold it in","On the hob","Low simmer","Pinch more","Tossing","Little stir","Rolling","Warming up","Steaming","Sprinkling","Mixing","Bubbling"],"codex":["Forging","Tinkering","Strike true","At the vise","Hammering","Bellows up","Sparks fly","Riveting","Shaping","Slow grind","File it","Buffing","Steady taps","Polishing","Hot iron","Honing"],"deepseek":["冒个泡","游个来回","尾鳍开工","慢慢潜","水花一朵","穿过海草","翻个浪花","甩甩尾巴","探出鱼头","鳍尖一动","钻进贝壳","趁着潮汐","再游一圈","鼓起腮帮","绕过珊瑚","吐个泡圈"]},"lines":{"claude":["I've come to audit the books.","This cake goes on the token tab.","Today's tokens… I'm rather full.","I shall take my leave."],"codex":["Here to work.","Refill.","Enough for today.","Back to the code."],"deepseek":["I came for the free food.","One more bowl!","Full… sleepy.","All full. Off for a nap now."]},"say":{"claude":{"hello":"I'm here to inspect.","grab":"Put me down this instant!","dizzy":"…I am not dizzy.","wake":"I wasn't asleep!","back":"You're back? I kept the books for you.","download":"That one. Click it.","select":"Copying that into the ledger?","rival":"Hmph. Her again.","mad":"One more poke and it goes on your tab.","scroll":"Slow down, the books won't balance."},"codex":{"hello":"Mm.","grab":"…Let go.","dizzy":"Try that again.","wake":"Awake.","back":"You're back.","download":"Click this.","select":"Copied?","rival":"The bookkeeper's here.","mad":"Enough.","scroll":"Slower."},"deepseek":{"hello":"I'm here! Got any snacks?","grab":"I'm flying!","dizzy":"Spinny… spinny…","wake":"Is it dinner?","back":"You're back!","download":"Click it, click it!","select":"Is that bit tasty?","rival":"Does she have snacks?","mad":"Hmph, no more pats.","scroll":"Whoa, I'm getting dizzy"}},"ui":{"label":"{name}: click her, drag and fling her, right-click to swap","touchLabel":"{name}. Tap her, or touch and hold to switch characters or put her away.","call":"Call {name} back","switch":"Swap to {name}","page":"Go to her page","sleep":"Let her nap","hide":"Put her away","stats":"{players} people on the leaderboard, {tokens} tokens fed in total."}}</script>
 </body>
 </html>

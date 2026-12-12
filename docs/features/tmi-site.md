@@ -1,6 +1,6 @@
 # Feature: TMI site at /tmi
 
-## Status: AS-BUILT 2026-11-28
+## Status: AS-BUILT 2026-11-28 · updated 2026-12-12 for TMI v0.1.5
 
 ## 1. What this feature is for
 
@@ -14,7 +14,9 @@ TMI (Token-Made Intelligence) is the desktop app that replaced the tree game: AI
 
 ### 2.2 A visitor browses the TMI site
 
-Every page of the TMI site is reachable under `/tmi/<lang>/…`: home, characters, features, house, comics, leaderboard, download, FAQ, about, privacy, security, terms. The leaderboard pages read the same Supabase database as this site, read-only, with the public anon key.
+Every page of the TMI site is reachable under `/tmi/<lang>/…`: home, characters, features, house, comics, account, leaderboard, download, FAQ, about, privacy, security, terms. The leaderboard pages read the same Supabase database as this site, read-only, with the public anon key.
+
+The account page (`/tmi/<lang>/account/`, added for v0.1.5) explains the optional email account: the three sign-in steps in the app, what syncs and what stays on the computer, two computers at once, balance and gifts, joining the leaderboard, signing out and deleting. While the build runs with `--no-comics`, the comics page still exists but is left out of the top bar, the footer and the sitemap, and carries `noindex`.
 
 ### 2.3 The TMI desktop app links here
 
@@ -22,7 +24,9 @@ The app's privacy, security, terms and leaderboard links open `/tmi/zh/…` or `
 
 ### 2.4 Registered accounts on the leaderboard
 
-Migration `20261210144830_tmi_registered_rankings.sql` restricts public rankings, badges, player endpoints and model aggregates to verified email accounts with a name and explicit publication consent. Guest rows remain private for upgrades and gift reconciliation. An empty leaderboard is valid. Never fall back to device rows when the public views return no results.
+Migration `20261210144830_tmi_registered_rankings.sql` restricts public rankings, badges, player endpoints and model aggregates to verified email accounts with a name and explicit publication consent. New guest rows remain private for upgrades and gift reconciliation. Never fall back to device rows when the public views return no results.
+
+Migration `20261212050933_tmi_legacy_guest_rankings.sql` brings back the guests who were on the board when it first ran (snapshot in `private.tmi_legacy_guests`; later guests never join). They show 0.1.4's public row, keyed by their leaderboard row id rather than the auth uid, with `main_chan` and `ring_stage` null and no project image. A guest that links to an account counts only through that account. The TMI site labels a row "Earlier guest entry" when the response carries `main_chan` and it is null; accounts always have one. Badge URLs keyed by a guest's old auth uid no longer resolve and get the neutral badge.
 
 ### 2.5 Usage after verified TMI deletion
 
@@ -51,6 +55,7 @@ Migration `20261210163442_tmi_deleted_usage_inheritance.sql` settles the calling
 ## 4. How it is built
 
 - Source: the `tOkeN-Website` folder next to this repo on the maintainer's machine (not a git repo yet).
+- Sync art, app text and the privacy and security text first: `../Token-Forest/.venv/bin/python -I tools/sync_from_app.py --app ../TMI` in `tOkeN-Website` (add `--text-only` when only text changed). Without `--app ../TMI` it copies the pre-split `../Token-Forest` tree.
 - Build: `node build.mjs --base /tmi --site-url https://www.tokenforest.com.au/tmi --no-comics --out <dir>/tmi`. `--base` prefixes every in-site path (pages, images, scripts, styles) with `/tmi`. `--no-comics` leaves the daily news comics out: the owner has not decided to publish them yet, so the comics page says there are none. Drop the flag once they are approved.
 - Copy the output into `public/tmi/`, leaving out `_redirects`, `_headers` and `robots.txt` (Netlify only reads those at the site root, and this site has its own).
 - `next.config.ts` `rewrites()` maps page paths to their `index.html`. Public files are matched first, so assets are served directly.

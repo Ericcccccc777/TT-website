@@ -1,6 +1,6 @@
 // 「她记得的事」的 ∞。形状和 App 的 src/memring.py 是同一组数:宽幅的 ∞,两头宽、中间收成一点,交叉点上一颗星。
 //   data-ring="live"  :角色页那一个。五束流道里流着 0 和 1,鼠标放上去说这一股是哪种记忆(举的例子是编的,写在页面上)。
-//   data-ring="stars" :玩家页那一个。只有星点,糊过、缩小、不能点 —— 只看得出大概有多少,看不到任何一条内容。
+//   data-ring="stars" :玩家页那一个。只使用公开阶段和编号生成星点与轮廓，预览不产生网络请求。
 // 网站拿不到任何人的记忆:live 用的是字典里编的例子,stars 只用一个「有多少」的档位,点的位置由玩家 id 当种子随机撒。
 
 const A = 216, B = 146, K = 0.22, WMAX = 17;
@@ -213,20 +213,32 @@ function live(canvas) {
   addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); draw(performance.now()); }, 150); });
 }
 
-// ─────────────────────────── 玩家页:糊过的星空 ───────────────────────────
-// level = round(log2(1 + 记得的条数)),0..12。只用这一个数,星的位置是用玩家 id 撒的,和她记了什么无关。
-export function stars(canvas, { seed = "x", level = null, color = "#D97757" } = {}) {
+// ─────────────────────────── 玩家页:九阶星空 ───────────────────────────
+// Public stage 1–9. The player id seeds synthetic stars. No private content is loaded.
+export function stars(canvas, { seed = "x", level = null, color = "#D97757", atlas } = {}) {
   const { ctx, W, H } = fit(canvas);
   const k = Math.min((W - 16) / (2 * (A + WMAX)), (H - 16) / (B * 1.2));
   const cx = W / 2, cy = H / 2;
-  const { line } = centreLine(900);
-  const r = rng(seed);
   ctx.clearRect(0, 0, W, H);
   const known = Number.isFinite(level);
-  const lv = known ? Math.max(0, Math.min(12, level)) : 0;
+  const lv = known ? Math.max(1, Math.min(9, Math.trunc(level))) : 0;
+  // A 3×3 sheet of the desktop renderer keeps the public page light. On an old
+  // server, during download or if decoding fails, retain the seeded star field.
+  if (known && atlas?.naturalWidth === 1920 && atlas.naturalHeight === 876) {
+    const i = lv - 1;
+    const scale = Math.min(W / 640, H / 292);
+    const width = 640 * scale, height = 292 * scale;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(atlas, (i % 3) * 640, Math.floor(i / 3) * 292, 640, 292,
+      (W - width) / 2, (H - height) / 2, width, height);
+    return;
+  }
+  const { line } = centreLine(900);
+  const r = rng(seed);
   // 0 档也留一圈很淡的轮廓:宫殿在,只是还空着
-  const count = known ? Math.round(40 + 22 * 2 ** (lv * 0.62)) : 150;
-  const palette = known ? [color, "#FFF6E8", "#F3D9B1", "#BFD3FF"] : ["#B9B1A6"];
+  const count = known ? Math.round(32 + 13 * 2 ** (lv * 0.60)) : 150;
+  const hue = [color, "#c6c9ef", "#63bafe", "#6adfc4", "#ff9870", "#fa77b2", "#59dfff", "#b88dff", "#5de4d8", "#ffb047"][lv];
+  const palette = known ? [hue, "#fff8e9", color, "#c8deff"] : ["#B9B1A6"];
   for (let i = 0; i < count; i++) {
     const [x, y, nx, ny, w] = line[Math.floor(r() * line.length)];
     const s = (r() * 2 - 1) * 1.25;
