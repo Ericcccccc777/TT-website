@@ -1,5 +1,37 @@
 import { getSupabaseAdminClient } from "@/lib/supabase/admin-client";
 
+type AccountDevice = {
+  device_id: string;
+  device_uid: string;
+  active: boolean;
+  earned: number;
+  shown: number;
+  withheld: number;
+};
+
+// Server-only. The caller must pass the same Ranger admin check as the moderation table.
+// Parse a pasted player URL as text. The server never follows it.
+export async function getAccountDevices(input: string) {
+  let id = input.trim();
+  if (!id) return null;
+  try {
+    if (id.startsWith("https://")) id = new URL(id).searchParams.get("id") ?? "";
+  } catch {
+    return { message: "tmiInvalid" as const };
+  }
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)) {
+    return { message: "tmiInvalid" as const };
+  }
+  try {
+    const { data, error } = await getSupabaseAdminClient().rpc("tmi_admin_devices", { player_id: id });
+    if (error) return { message: "tmiError" as const };
+    const devices = (data ?? []) as AccountDevice[];
+    return devices.length ? { devices } : { message: "tmiNone" as const };
+  } catch {
+    return { message: "tmiError" as const };
+  }
+}
+
 /** How long a row must sit un-synced before /ranger treats it as an abandoned orphan (safe to
  *  delete). The row's own updated_at is the only orphan signal an attacker cannot forge (they
  *  can't write a victim's row), so this staleness — not the client-writable prev_uid/score — is

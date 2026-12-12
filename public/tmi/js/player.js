@@ -1,5 +1,5 @@
 // 玩家页:?id=<排行榜那一行的 id>。昵称、项目说明这些是玩家自己填的字,一律 textContent。
-import { rest, partners, el, fmt, avatar, region, vendorOf, COLORS, LANG, SUPABASE } from "./data.js";
+import { rest, partners, el, fmt, avatar, region, vendorOf, COLORS, LANG, SUPABASE, STAGES, ringLabel, MAIN } from "./data.js";
 import { fullNum } from "./format.js";
 import { stars } from "./ring.js";
 
@@ -26,7 +26,7 @@ async function main() {
   pageState("loading");
   let row;
   try {
-    const { data } = await rest(`leaderboard_public?select=id,username,score,recent_score,region,created_at,updated_at,project_name,project_desc,project_url,project_image&id=eq.${id}`);
+    const { data } = await rest(`rpc/tmi_player?player_id=${id}&select=id,username,score,recent_score,region,created_at,updated_at,main_chan,ring_stage,project_name,project_desc,project_url,project_image`);
     if (!Array.isArray(data)) throw new Error("Invalid player list");
     row = data[0];
   } catch {
@@ -69,11 +69,14 @@ async function showMeta(row) {
 async function showCompanion(row) {
   const who = (await partners([row])).get(row.id);
   const w = who?.who || "claude";
-  const art = S.boxes[w] || S.boxes.claude;
-  $("[data-fig]").style.setProperty("--c", COLORS[w]);
-  $("[data-fig]").replaceChildren(el("img", { class: "fig", src: `/tmi/img/chars/${w}_slide_a.webp`, width: art.w, height: art.h,
-    style: `--nw:${art.width};--nb:${art.below};--body-shift:${art.shift}`, alt: S.latin[w] }));
-  const say = S.say?.[w];
+  // 大立绘只有三位主角有(slide_a 和它的尺寸):旧版游客按用量分到小月、智狐、哈基米时,立绘和台词退回 cLAudE,
+  // 下面的名牌和头像照样写分到的那一位。
+  const figWho = MAIN.includes(w) ? w : "claude";
+  const art = S.boxes[figWho];
+  $("[data-fig]").style.setProperty("--c", COLORS[figWho]);
+  $("[data-fig]").replaceChildren(el("img", { class: "fig", src: `/tmi/img/chars/${figWho}_slide_a.webp`, width: art.w, height: art.h,
+    style: `--nw:${art.width};--nb:${art.below};--body-shift:${art.shift}`, alt: S.latin[figWho] }));
+  const say = S.say?.[figWho];
   if (say) {
     $("[data-say]").textContent = say.replace("{total}", fmt(row.score)).replace("{recent}", fmt(row.recent_score || 0));
     $("[data-say]").hidden = false;
@@ -82,18 +85,16 @@ async function showCompanion(row) {
   partner.replaceChildren(avatar(w, { size: 56, lot: who?.lot }), el("div", {},
     el("small", { class: "muted", text: S.partner }),
     el("div", {}, el("b", { style: `font-family:var(--serif);font-size:22px;color:${COLORS[w]}`, text: S.latin[w] }), (S.names[w] !== S.latin[w] ? el("span", { class: "muted", text: ` ${S.names[w]}` }) : null)),
-    el("small", { class: "fine", text: who?.lot ? S.partnerLot : S.partnerBy.replace("{ai}", S.ai[w]) })));
+    el("small", { class: "fine", text: who?.chosen ? S.partnerChosen : who?.lot ? S.partnerLot : S.partnerBy.replace("{ai}", S.ai[w]) })));
 
-  palace(row.id, w);
+  palace(row, w);
 }
 
 async function loadModels(rowId) {
   const box = $("[data-models]");
   box.replaceChildren(el("p", { class: "muted", text: S.common.loading }));
   try {
-    const { data: ids } = await rest(`leaderboard?select=user_id&id=eq.${rowId}`);
-    const uid = ids[0]?.user_id;
-    const { data: models } = uid ? await rest(`leaderboard_models?select=provider,model,tokens&user_id=eq.${uid}&order=tokens.desc&limit=30`) : { data: [] };
+    const { data: models } = await rest(`rpc/tmi_player_models?player_id=${rowId}&select=provider,model,tokens&order=tokens.desc&limit=30`);
     if (!models.length) box.replaceChildren(el("p", { class: "muted", text: S.noModels }));
     else {
       const max = Math.max(1, ...models.map((m) => Number(m.tokens)));
@@ -136,27 +137,53 @@ $("[data-share]").addEventListener("click", async (e) => {
   catch { prompt(S.share, location.href); }
 });
 
-const LEVEL_TEXT = (lv) => (lv <= 0 ? 0 : lv <= 2 ? 1 : lv <= 4 ? 2 : lv <= 6 ? 3 : lv === 7 ? 4 : lv <= 9 ? 5 : 6);
-async function palace(rowId, w) {
+async function compareStage(who, level, note) {
+  if (!["claude", "codex", "deepseek"].includes(who) || level < 6) return;
+  try {
+    const { total } = await rest(`leaderboard_public?select=id&main_chan=eq.${who}&ring_stage=gte.${level}&limit=1`, { count: true });
+    if (!Number.isInteger(total) || total < 1) return;
+    const label = LANG === "zh"
+      ? `公开榜中，同一主角有 ${total} 人达到第 ${level} 阶及以上。`
+      : `${total} on the public board reached stage ${level} or higher with this companion.`;
+    note.append(document.createElement("br"), label);
+  } catch { /* Stage details remain usable if the optional count is unavailable. */ }
+}
+
+function palace(row, w) {
   const box = $("[data-palace]");
   if (!box) return;
-  let level = null;
-  if (S.memLive) {
-    try {
-      const { data } = await rest(`leaderboard_public?select=${S.memColumn}&id=eq.${rowId}`);
-      const v = Number(data?.[0]?.[S.memColumn]);
-      if (Number.isFinite(v)) level = v;
-    } catch { /* 这一列还没有就当没上传 */ }
+  const level = ringLabel(row.ring_stage) ? row.ring_stage : null;
+  const canvas = box.querySelector("canvas");
+  const caption = $("[data-preview-label]");
+  const list = $("[data-journey]");
+  const atlas = new Image();
+  atlas.decoding = "async";
+  let selected = level;
+  function render() {
+    stars(canvas, { seed: row.id, level: selected, color: COLORS[w], atlas });
+    box.classList.toggle("is-empty", selected === null);
+    caption.textContent = selected === level ? S.mem.tryStages : S.mem.preview + " · " + ringLabel(selected);
+    list.querySelectorAll("button").forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i + 1 === selected));
+    });
   }
-  // 本机预览:?mem=N 看看 N 档长什么样(线上不认,免得有人拿链接冒充别人的大小)
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-    const q = new URLSearchParams(location.search).get("mem");
-    if (q !== null && /^\d{1,2}$/.test(q)) level = Number(q);
+  $("[data-mem-level]").textContent = ringLabel(level) || "—";
+  const note = $("[data-mem-note]");
+  note.textContent = level === null ? S.mem.pending : S.mem.note;
+  if (level !== null) {
+    note.append(document.createElement("br"), LANG === "zh" ? "阶段由客户端同步。" : "Stage synced from the app.");
+    compareStage(row.main_chan, level, note);
   }
-  stars(box.querySelector("canvas"), { seed: rowId, level, color: COLORS[w] });
-  box.classList.toggle("is-empty", level === null);
-  $("[data-mem-level]").textContent = level === null ? "—" : S.mem.levels[LEVEL_TEXT(level)];
-  if (level === null) $("[data-mem-note]").textContent = S.mem.pending;
+  list.replaceChildren(...STAGES.map((name, i) => {
+    const button = el("button", { type: "button" }, el("span", { text: String(i+1).padStart(2, "0") }), name);
+    button.addEventListener("click", () => { selected = selected === i + 1 ? level : i + 1; render(); });
+    return el("li", { class: i < level ? "reached" : "", "aria-current": i + 1 === level ? "step" : null }, button);
+  }));
+  render();
+  new ResizeObserver(render).observe(canvas);
+  atlas.onload = render;
+  const who = ["claude", "codex", "deepseek"].includes(w) ? w : "claude";
+  atlas.src = `/tmi/img/journey/${who}.webp?v=aurora2`;
 }
 
 main();

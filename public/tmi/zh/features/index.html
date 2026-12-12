@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>她们会做什么 · TMI</title>
-<meta name="description" content="下面是 App 现在能做的全部事情。大部分默认就开着；会花你额度、会出网的那几样，默认关，要你自己打开。">
+<meta name="description" content="下面是 App 现在能做的全部事情。大部分默认就开着；会花你额度、会出网的那几样，默认关，要你自己打开。盖着「0.1.5」章的，是这一版新加的。">
 
 <link rel="canonical" href="https://www.tokenforest.com.au/tmi/zh/features/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.tokenforest.com.au/tmi/zh/features/"><link rel="alternate" hreflang="en" href="https://www.tokenforest.com.au/tmi/en/features/"><link rel="alternate" hreflang="x-default" href="https://www.tokenforest.com.au/tmi/zh/features/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TMI">
 <meta property="og:title" content="她们会做什么 · TMI">
-<meta property="og:description" content="下面是 App 现在能做的全部事情。大部分默认就开着；会花你额度、会出网的那几样，默认关，要你自己打开。">
+<meta property="og:description" content="下面是 App 现在能做的全部事情。大部分默认就开着；会花你额度、会出网的那几样，默认关，要你自己打开。盖着「0.1.5」章的，是这一版新加的。">
 <meta property="og:image" content="https://www.tokenforest.com.au/tmi/img/og-zh.png">
 <meta property="og:url" content="https://www.tokenforest.com.au/tmi/zh/features/">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,11 +20,11 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mxd2yicg">
-
-<script type="module" src="/tmi/js/site.js?v=mxd2yicg"></script>
-<script type="module" src="/tmi/js/pet.js?v=mxd2yicg"></script>
-
+<link rel="stylesheet" href="/tmi/css/site.css?v=mxk83l0n">
+<link rel="stylesheet" href="/tmi/css/spotlights.css?v=mxk83l0n"><link rel="stylesheet" href="/tmi/css/inkart.css?v=mxk83l0n">
+<script type="module" src="/tmi/js/site.js?v=mxk83l0n"></script>
+<script type="module" src="/tmi/js/pet.js?v=mxk83l0n"></script>
+<script type="module" src="/tmi/js/spotlights.js?v=mxk83l0n"></script>
 </head>
 <body class="page-features" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a>
@@ -32,7 +32,7 @@
   <div class="wrap topbar-in">
     <a class="logo" href="/tmi/zh/" aria-label="TMI"><span class="ava  " style="--c:#D97757"><img
     src="/tmi/img/avatars/claude.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="logo-word">TMI</span></a>
-    <nav class="nav" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" aria-current="page">她们会做什么</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/comics/" >漫画</a><a href="/tmi/zh/leaderboard/" >排行榜</a></nav>
+    <nav class="nav" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" aria-current="page">她们会做什么</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/account/" >账号</a><a href="/tmi/zh/leaderboard/" >排行榜</a></nav>
     <div class="topbar-end">
       <details class="lang">
         <summary>中文</summary>
@@ -41,116 +41,230 @@
       <a class="btn btn-ink btn-sm" href="/tmi/zh/download/">下载</a>
       <details class="menu">
         <summary>菜单</summary>
-        <nav class="menu-list" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" aria-current="page">她们会做什么</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/comics/" >漫画</a><a href="/tmi/zh/leaderboard/" >排行榜</a><a href="/tmi/zh/download/">下载</a></nav>
+        <nav class="menu-list" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" aria-current="page">她们会做什么</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/account/" >账号</a><a href="/tmi/zh/leaderboard/" >排行榜</a><a href="/tmi/zh/download/">下载</a></nav>
       </details>
     </div>
   </div>
 </header>
 <main id="main">
 <section class="wrap page-head">
-  <header class="sec-head"><h1>她们会做什么</h1><p class="lead">下面是 App 现在能做的全部事情。大部分默认就开着；会花你额度、会出网的那几样，默认关，要你自己打开。</p></header>
-  <details class="feature-jump"><summary>这一页</summary><nav aria-label="这一页"><a href="#desk">坐在桌上</a><a href="#moni">墨尼 · 圈选提问</a><a href="#ledger">她的账本</a><a href="#chat">跟她聊天</a><a href="#wechat">连上微信</a><a href="#memory">她记得的事</a><a href="#reach">她主动找你</a><a href="#own">她自己的时间</a><a href="#draw">一天画一张</a><a href="#growth">她一直在想的问题</a><a href="#today">她的今天</a><a href="#context">她知道你今天在忙什么</a><a href="#house">小屋</a><a href="#board">排行榜</a></nav></details>
+  <header class="sec-head"><h1>她们会做什么</h1><p class="lead">下面是 App 现在能做的全部事情。大部分默认就开着；会花你额度、会出网的那几样，默认关，要你自己打开。盖着「0.1.5」章的，是这一版新加的。</p></header>
+  <details class="feature-jump"><summary>这一页</summary><nav aria-label="这一页"><a href="#desk" class="is-new">坐在桌上</a><a href="#remind" class="is-new">提醒和小账单</a><a href="#moni" class="">墨尼 · 圈选提问</a><a href="#studio" class="is-new">墨尼的画室、待办和导出</a><a href="#ledger" class="">她的账本</a><a href="#chat" class="">跟她聊天</a><a href="#wechat" class="">连上微信</a><a href="#memory" class="is-new">她记得的事</a><a href="#reach" class="">她主动找你</a><a href="#own" class="">她自己的时间</a><a href="#draw" class="">一天画一张</a><a href="#stages" class="is-new">九个成长阶段</a><a href="#growth" class="">她一直在想的问题</a><a href="#today" class="">她的今天</a><a href="#context" class="">她知道你今天在忙什么</a><a href="#house" class="is-new">小屋</a><a href="#account" class="is-new">账号和两台电脑</a><a href="#board" class="is-new">排行榜</a></nav></details>
   <div class="doc">
-    <nav class="toc" aria-label="这一页"><b>这一页</b><a href="#desk">坐在桌上</a><a href="#moni">墨尼 · 圈选提问</a><a href="#ledger">她的账本</a><a href="#chat">跟她聊天</a><a href="#wechat">连上微信</a><a href="#memory">她记得的事</a><a href="#reach">她主动找你</a><a href="#own">她自己的时间</a><a href="#draw">一天画一张</a><a href="#growth">她一直在想的问题</a><a href="#today">她的今天</a><a href="#context">她知道你今天在忙什么</a><a href="#house">小屋</a><a href="#board">排行榜</a></nav>
+    <nav class="toc" aria-label="这一页"><b>这一页</b><a href="#desk" class="is-new">坐在桌上</a><a href="#remind" class="is-new">提醒和小账单</a><a href="#moni" class="">墨尼 · 圈选提问</a><a href="#studio" class="is-new">墨尼的画室、待办和导出</a><a href="#ledger" class="">她的账本</a><a href="#chat" class="">跟她聊天</a><a href="#wechat" class="">连上微信</a><a href="#memory" class="is-new">她记得的事</a><a href="#reach" class="">她主动找你</a><a href="#own" class="">她自己的时间</a><a href="#draw" class="">一天画一张</a><a href="#stages" class="is-new">九个成长阶段</a><a href="#growth" class="">她一直在想的问题</a><a href="#today" class="">她的今天</a><a href="#context" class="">她知道你今天在忙什么</a><a href="#house" class="is-new">小屋</a><a href="#account" class="is-new">账号和两台电脑</a><a href="#board" class="is-new">排行榜</a></nav>
     <div>
-      <article class="panel feat" id="desk">
+      <article class="panel feat is-fresh " id="desk">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_summon.webp" width="300" height="390"
     style="--nw:300;--nb:24;--body-shift:-0.5;--span:167;--rise:292" data-frame="summon" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
-            <h2>坐在桌上</h2>
-            <ul><li>住在屏幕右下角，不挡你干活。单击眨眼，长按冒爱心，连点会生气。</li><li>你的 AI 干活时，她头顶的牌子一个词一个词地换；做完了挂一块「✓」。</li><li>AI 要权限、问你问题时，她举牌子叫你。</li><li>双击她，冒出你的 token 总数和 Claude、Codex 的 5 小时 / 每周额度；用到 90% 她头顶亮低电量。</li><li>两位都闲着会演小剧场；你用哪家 AI，那家那位就过来坐一会儿。</li><li>可以拎起来甩出去，甩狠了会晕。过节桌上会多一棵圣诞树、一盏灯笼或一块月饼。</li></ul>
+            <h2>坐在桌上<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">住在屏幕右下角，不挡你干活。单击眨眼，长按冒爱心，连点会生气。</li><li class="">你的 AI 干活时，她头顶的牌子一个词一个词地换；做完了挂一块「✓」。</li><li class="is-new"><span class="new-chip">0.1.5</span>换衣服时，她们起身走进试衣间，关门换好再回座位，几位可以同时换。每天按电脑时间 21:00 换睡衣，07:00 换回工作日或周末的衣服。</li><li class="is-new"><span class="new-chip">0.1.5</span>Windows 上，她待在任务栏和其他窗口前面，不抢焦点；有全屏程序时自动让开。</li><li class="">两位都闲着会演小剧场；你用哪家 AI，那家那位就过来坐一会儿。</li><li class="">可以拎起来甩出去，甩狠了会晕。过节桌上会多一棵圣诞树、一盏灯笼或一块月饼。</li></ul>
           </div>
-        </article><article class="panel feat" id="moni">
-          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_look.webp" width="300" height="300"
-    style="--nw:316.5;--nb:33.76;--body-shift:-5.0112499999999995;--span:232.6275;--rise:251.08999999999997" data-frame="look" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
+          
+        </article><article class="panel feat is-fresh has-wide" id="remind">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_slide_b.webp" width="300" height="390"
+    style="--nw:300;--nb:24;--body-shift:-0.5;--span:237;--rise:292" data-frame="slide_b" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
-            <h2>墨尼 · 圈选提问</h2>
-            <ul><li>新安装默认显示右上角墨尼。点击可直接提问，也可圈选文字或图片，检查附图再发送给自己已登录的 Claude Code 或 Codex。</li><li>默认快捷键为 Windows 的 Ctrl+Alt+Space，macOS 的 Control+Option+Command+Space。首次圈选会征求同意。</li></ul>
+            <h2>提醒和小账单<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">Claude Code 或 Codex 停下来等你批准、回答，她头顶的牌子反白，前面一个「?」，隔着半个屋子也看得见。Claude Code 写好计划时，她也会提醒你。</li><li class="">在 macOS 上，Claude 的这类消息要靠 Claude Code 设置里的一条通知钩子传过来。App 先用一张卡问你一次，点「加上」才加；以后在「设置 → 通用 → Claude Code 提醒」里能移除或加上。0.1.4 里关掉过的，不会被悄悄加回去。</li><li class="">双击她，弹出一张小账单：列出新增的用量，Claude 和 Codex 的 5 小时、每周额度画成检票券。用到 90%，她会举一次低额度的牌子。</li><li class="">Claude 的额度由 App 用你的 claude 命令行读，每次约 600 token。在「设置 → 通用 → 用量气泡」里把「5 小时额度」「每周额度」都取消勾选，就不读了。</li></ul>
           </div>
-        </article><article class="panel feat" id="ledger">
+          <div class="feat-wide"><div class="remind-art" aria-hidden="true">
+    <div class="remind-her">
+      <span class="ask-sign"><b>?</b>等你批准</span>
+      <img class="remind-fig" src="/tmi/img/chars/claude_brace.webp" width="358" height="460" alt="" loading="lazy" decoding="async" draggable="false">
+    </div>
+    <div class="slip">
+      <p class="slip-head"><b>小账单</b><span>刚刚</span></p>
+      <p class="slip-row"><span>新增</span><b class="num">1.24 亿 token</b></p>
+      <div class="ticket" style="--c:#D97757;--p:62%">
+        <span class="ticket-name">Claude · 5 小时</span><b class="num">62%</b><i class="ticket-bar"></i><span class="ticket-hole"></span></div><div class="ticket" style="--c:#8A7BD0;--p:41%">
+        <span class="ticket-name">Codex · 每周</span><b class="num">41%</b><i class="ticket-bar"></i><span class="ticket-hole"></span></div>
+    </div>
+  </div></div>
+        </article><article id="moni" class="sp-moni" aria-labelledby="moni-title" data-sp-guide>
+    <header class="sp-moni-head"><span class="sp-face" aria-hidden="true"><i></i></span><div><h2 id="moni-title">墨尼 · 圈住就问</h2><p>右上角的墨尼可以直接提问。遇到说不清的图或表，就把那一块圈给它看。</p></div></header>
+    <div class="sp-moni-stage">
+      <figure class="sp-poster">
+        <div class="sp-poster-title">潮汐渡轮</div>
+        <img src="/tmi/img/spotlights/ferry.webp" width="1000" height="667" loading="lazy" decoding="async" alt="">
+        <div class="sp-route"><strong>南港 → 北岸</strong><table class="sp-timetable" aria-label="示例时刻表">
+    <thead><tr><th scope="col">出发</th><th scope="col">抵达</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table>
+          <button type="button" class="sp-pick-area" data-sp-pick aria-label="圈住这张时刻表" hidden><canvas aria-hidden="true"></canvas></button></div>
+        <figcaption>示例时刻表</figcaption>
+      </figure>
+      <div class="sp-demo">
+        <div class="sp-choices" data-sp-controls role="group" aria-label="圈选提问示例" hidden><button type="button" data-sp-step="0" aria-pressed="true" aria-controls="moni-step-0">圈选</button><button type="button" data-sp-step="1" aria-pressed="false" aria-controls="moni-step-1">核对附图</button><button type="button" data-sp-step="2" aria-pressed="false" aria-controls="moni-step-2">看回答</button>
+  </div>
+        <section class="sp-moni-panel" id="moni-step-0" data-sp-panel="0" aria-labelledby="moni-caption-0">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>墨尼</span></div>
+          <div class="sp-window-copy">
+            <h3 id="moni-caption-0">选中要问的那一块</h3>
+            <p>在 App 里按快捷键，沿着想问的地方画一圈。这个例子要选的是南港到北岸的三班渡轮。</p>
+            <button class="sp-action" type="button" data-sp-next hidden>圈住这张时刻表 <span aria-hidden="true">→</span></button>
+          </div>
+        </section><section class="sp-moni-panel" id="moni-step-1" data-sp-panel="1" aria-labelledby="moni-caption-1">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>墨尼</span></div>
+          <div class="sp-window-copy"><div class="sp-attachment"><small>已选附图</small><table class="sp-timetable" aria-label="已选附图">
+    <thead><tr><th scope="col">出发</th><th scope="col">抵达</th></tr></thead>
+    <tbody><tr><td>09:40</td><td>10:05</td></tr><tr><td>10:20</td><td>10:45</td></tr><tr><td>11:10</td><td>11:35</td></tr></tbody>
+  </table></div>
+            <h3 id="moni-caption-1">看一眼要发的附图</h3>
+            <blockquote class="sp-question">我 10:00 到南港，最早几点能到北岸？</blockquote><p>松手后可以检查选区、改写问题，准备好再发送给自己选的模型。</p>
+            <button class="sp-action" type="button" data-sp-next hidden>问这个问题 <span aria-hidden="true">→</span></button>
+          </div>
+        </section><section class="sp-moni-panel" id="moni-step-2" data-sp-panel="2" aria-labelledby="moni-caption-2">
+          <div class="sp-window-bar"><span class="sp-face" aria-hidden="true"><i></i></span><span>墨尼</span></div>
+          <div class="sp-window-copy">
+            <p class="sp-example-answer">示例回答</p><h3 id="moni-caption-2">最早 10:45 到北岸</h3>
+            <p>10:20 从南港出发，10:45 抵达。09:40 那班已经开走了。</p>
+            <button class="sp-action" type="button" data-sp-next hidden>重新圈选 <span aria-hidden="true">↺</span></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="sp-moni-foot"><details><summary>默认圈选快捷键</summary>
+      <dl><dt>macOS</dt><dd><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Space</kbd></dd>
+      <dt>Windows</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd></dd></dl></details><p>首次圈选会先征求同意。点击发送后，问题和选区才交给你已登录的 Claude Code 或 Codex。</p></div>
+  </article><article class="panel feat is-fresh has-wide" id="studio">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_draw_a.webp" width="303" height="390"
+    style="--nw:312.00000900000003;--nb:32.950496;--body-shift:-11.8415845;--span:280.079216;--rise:291.405949" data-frame="draw_a" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
+          <div>
+            <h2>墨尼的画室、待办和导出<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class=""><strong>画室</strong>：说一句、点画笔或从菜单打开，用本机的 Codex 和你自己的 ChatGPT 额度出图、改图。最多加三张参考图；可以整张改，也可以圈住一块只改那一块，圈外不动。最多留八个版本，能对比、从旧版接着改，画图时文字问答照常能用。</li><li class=""><strong>待办</strong>：墨尼头像外面一圈是待办进度，每张清单最多 36 项，一项一项勾。清单存在这台电脑上，你删之前一直在。</li><li class="">问到待办时，清单会跟着这一问交给你选的 Claude 或 Codex，它可以照你说的改；改了什么写在回答里，关掉 TMI 之前都能撤销。墨尼的授权说明为此改过，同意过旧版的人会再确认一次。</li><li class=""><strong>导出和结果卡</strong>：图片存成 PNG、JPEG 或 PDF，表格存成 Excel 或 CSV，日历事件选好时长再导出。算术、百分比和汇率直接给结果卡；天气有逐小时、逐日预报，雷暴、大风、暴雨会提醒，澳洲城市附气象局链接。</li><li class="">ChatGPT 或 Codex 桌面版自带的 Codex 也能自动找到。所选型号用不了，会换同一家的其他型号再试，最多四次；登录或连接失败时，墨尼留着你的草稿和截图。</li></ul>
+          </div>
+          <div class="feat-wide"><div class="moni-art " aria-hidden="true">
+    <div class="studio">
+      <div class="studio-pic"><img src="/tmi/img/spotlights/ferry.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"><span class="studio-lasso"></span></div>
+      <div class="studio-vers"><i class="">v1</i><i class="">v2</i><i class="on">v3</i><i class="empty">v4</i><i class="empty">v5</i><i class="empty">v6</i><i class="empty">v7</i><i class="empty">v8</i></div>
+    </div>
+    <div class="todo">
+      <span class="todo-ring" style="--p:67"><span class="sp-face" aria-hidden="true"><i></i></span></span>
+      <ul class="todo-list"><li class="is-done"><i></i>改登录页的按钮</li><li class="is-done"><i></i>给 PR 写说明</li><li class=""><i></i>周五前交周报</li></ul>
+    </div>
+  </div></div>
+        </article><article class="panel feat  " id="ledger">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
     style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
             <h2>她的账本</h2>
-            <ul><li>支持 Codex .zst 压缩归档；同一会话只计算一次。按项目与 Git 工作树归并，App 内 DeepSeek 调用单列。</li><li>右键她打开。每天花了多少、哪天用得最凶、钱花在哪个模型上、哪个项目最费，点进项目还有热力图。</li><li>读 Claude Code、Codex、Kimi Code 的本机日志，按回复去重，不会多算。</li><li>金额按价目表估算。你可以手动更新价格，也可以打开每日自动更新。</li><li>是一个单独的只读窗口：它不改你的设置，也不往外发东西（除了取价格表）。</li></ul>
+            <ul><li class="">支持 Codex .zst 压缩归档；同一会话只计算一次。按项目与 Git 工作树归并，App 内 DeepSeek 调用单列。</li><li class="">右键她打开。每天花了多少、哪天用得最凶、钱花在哪个模型上、哪个项目最费，点进项目还有热力图。</li><li class="">读 Claude Code、Codex、Kimi Code 的本机日志，按回复去重，不会多算。</li><li class="">金额按价目表估算。你可以手动更新价格，也可以打开每日自动更新。</li><li class="">是一个单独的只读窗口：它不改你的设置，也不往外发东西（除了取价格表）。</li></ul>
           </div>
-        </article><article class="panel feat" id="chat">
+          
+        </article><article class="panel feat  " id="chat">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_chat_giggle.webp" width="300" height="300"
     style="--nw:300;--nb:24;--body-shift:-7;--span:182;--rise:237" data-frame="chat_giggle" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
             <h2>跟她聊天</h2>
-            <ul><li>App 里的聊天窗：纸底墨字，她一句一句冒出来，想的时候有三个点。</li><li>发表情包、拍一拍；把图片和文件拖进来，cLAudE 和 CodeX 看得见图。</li><li>点麦克风用 macOS 自带的听写，App 自己不录音。</li><li>回你的是她自己的脑子：cLAudE 用你的 Claude 订阅，CodeX 用你的 ChatGPT 订阅，大肥鱼用你填的 DeepSeek key。</li></ul>
+            <ul><li class="">App 里的聊天窗：纸底墨字，她一句一句冒出来，想的时候有三个点。</li><li class="">发表情包、拍一拍；把图片和文件拖进来，cLAudE 和 CodeX 看得见图。</li><li class="">点麦克风用 macOS 自带的听写，App 自己不录音。</li><li class="">回你的是她自己的脑子：cLAudE 用你的 Claude 订阅，CodeX 用你的 ChatGPT 订阅，大肥鱼用你填的 DeepSeek key。</li></ul>
           </div>
-        </article><article class="panel feat" id="wechat">
+          
+        </article><article class="panel feat  " id="wechat">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_stand.webp" width="300" height="390"
     style="--nw:313.5;--nb:33.44;--body-shift:-19.3325;--span:189.14499999999998;--rise:294.69" data-frame="stand" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
           <div>
             <h2>连上微信<small>默认关</small></h2>
-            <ul><li>借 WeClaw 和微信官方的 ClawBot，扫一次码，在手机微信里也能跟她说话。</li><li>一次连一位，就是桌上那位；换主角色，微信跟着换。</li><li>WeClaw 要你自己装；设置里有一段可以复制给 AI 的安装说明。</li></ul>
+            <ul><li class="">借 WeClaw 和微信官方的 ClawBot，扫一次码，在手机微信里也能跟她说话。</li><li class="">一次连一位，就是桌上那位；换主角色，微信跟着换。</li><li class="">WeClaw 要你自己装；设置里有一段可以复制给 AI 的安装说明。</li></ul>
           </div>
-        </article><article class="panel feat" id="memory">
+          
+        </article><article class="panel feat is-fresh " id="memory">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_idle.webp" width="296" height="300"
     style="--nw:307.84000000000003;--nb:21.84;--body-shift:-7.28;--span:239.20000000000005;--rise:272.48" data-frame="idle" draggable="false" alt="蓝色大肥鱼" loading="lazy" decoding="async"></div>
           <div>
-            <h2>她记得的事</h2>
-            <ul><li>聊过的事整理成一条条笔记。常驻在她脑子里的只有一小块，别的等你提到才想起来。</li><li>会忘：好久不提的变模糊，重新聊到细节才回来。忘得快慢在设置里拖。</li><li>她的笔记在设置里看得到，能一键清空。</li></ul>
+            <h2>她记得的事<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">聊过的事整理成一条条笔记。常驻在她脑子里的只有一小块，别的等你提到才想起来。</li><li class="">会忘：好久不提的变模糊，重新聊到细节才回来。忘得快慢在设置里拖。</li><li class="">她的笔记在设置里看得到，能一键清空。</li><li class="is-new"><span class="new-chip">0.1.5</span>登录账号并打开「记住聊过的事」时，每位角色会同步最多 8 条精选笔记摘要；联系方式、住址、健康这类内容先筛掉。聊天原文留在本机。</li></ul>
           </div>
-        </article><article class="panel feat" id="reach">
+          
+        </article><article class="panel feat  " id="reach">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_walk_b.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:6;--span:126;--rise:279" data-frame="walk_b" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
+    style="--nw:300;--nb:24;--body-shift:0;--span:124;--rise:284" data-frame="walk_b" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
             <h2>她主动找你<small>默认关</small></h2>
-            <ul><li>一天最多几条你来填。正聊着的时候她不另起话头。</li><li>在 App 里冒右上角的小条；连了微信也发到微信（微信只放行 24 小时内跟她说过话的号）。</li><li>她最近说话老一个套路，程序会数出来提醒她换个说法。</li></ul>
+            <ul><li class="">一天最多几条你来填。正聊着的时候她不另起话头。</li><li class="">在 App 里冒右上角的小条；连了微信也发到微信（微信只放行 24 小时内跟她说过话的号）。</li><li class="">她最近说话老一个套路，程序会数出来提醒她换个说法。</li></ul>
           </div>
-        </article><article class="panel feat" id="own">
+          
+        </article><article class="panel feat  " id="own">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_walk_a.webp" width="300" height="390"
-    style="--nw:313.5;--nb:33.44;--body-shift:0;--span:188.10000000000002;--rise:294.69" data-frame="walk_a" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
+    style="--nw:313.5;--nb:33.44;--body-shift:0;--span:186.01;--rise:294.69" data-frame="walk_a" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
           <div>
             <h2>她自己的时间<small>默认关</small></h2>
-            <ul><li>每回先抽一个念头（一个词、一个年份、一个地方），照着它出去逛网页，记进小本子。</li><li>每天早上先看看自家和邻居家的新闻：标题由 App 从官网取，不让她自己编。</li><li>读你放上书架的书、你订的报纸，听你在小屋里放过的歌。</li><li>逛的时候不带关于你的笔记，免得网页骗她把你的事塞进网址。</li></ul>
+            <ul><li class="">每回先抽一个念头（一个词、一个年份、一个地方），照着它出去逛网页，记进小本子。</li><li class="">每天早上先看看自家和邻居家的新闻：标题由 App 从官网取，不让她自己编。</li><li class="">读你放上书架的书、你订的报纸，听你在小屋里放过的歌。</li><li class="">逛的时候不带关于你的笔记，免得网页骗她把你的事塞进网址。</li></ul>
           </div>
-        </article><article class="panel feat" id="draw">
+          
+        </article><article class="panel feat  " id="draw">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_draw_reveal.webp" width="303" height="390"
     style="--nw:312.00000900000003;--nb:32.950496;--body-shift:-7.207921000000001;--span:252.27723499999996;--rise:291.405949" data-frame="draw_reveal" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
           <div>
             <h2>一天画一张<small>默认关</small></h2>
-            <ul><li>cLAudE 用代码画（她写 SVG），CodeX 用生图工具画，大肥鱼也能画。</li><li>可以打开「请 GPT 代画」，让 GPT 照她写的描述画得更好看。</li></ul>
+            <ul><li class="">cLAudE 用代码画（她写 SVG），CodeX 用生图工具画，大肥鱼也能画。</li><li class="">可以打开「请 GPT 代画」，让 GPT 照她写的描述画得更好看。</li></ul>
           </div>
-        </article><article class="panel feat" id="growth">
+          
+        </article><article class="panel feat is-fresh has-wide" id="stages">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_cheer.webp" width="296" height="300"
+    style="--nw:307.84000000000003;--nb:21.84;--body-shift:-9.36;--span:243.36;--rise:273.52" data-frame="cheer" draggable="false" alt="蓝色大肥鱼" loading="lazy" decoding="async"></div>
+          <div>
+            <h2>九个成长阶段<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">三位各有九个成长阶段，从「初见」到「无垠」，第六阶「星轨」起有新的光效。在「成长」里点阶段名，能看到升阶条件和你们走到哪了。</li><li class="">条件有好几样：聊了多少、聊了几天、亲密度、记忆，第 4 阶起还要有一套小屋。第 3 阶起的念头和里程碑、第 4 阶起的阅读笔记，要打开「她自己的时间」才会产生，这个开关默认关。</li><li class="">登录后可以给她零花钱：每笔 10 万 token，每位每天最多三笔，亲密度会加一点，越往后加得越慢，最多加 10 点。零花钱只扣余额，不影响排行榜，送出去就不能撤回。</li><li class="">她用自己的存款买喜欢的东西：cLAudE 留 20 万备用，攒够 120 万买本书；CodeX 攒够 40 万买咖啡；大肥鱼攒到 15 万就去买水果。</li></ul>
+          </div>
+          <div class="feat-wide"><figure class="nine" style="--c:#D97757">
+    <div class="nine-pick" role="radiogroup" aria-label="选一位看她的九阶">
+      <input type="radio" name="nine-who" id="nine-claude" value="claude" checked><label for="nine-claude" style="--c:#D97757">cLAudE</label><input type="radio" name="nine-who" id="nine-codex" value="codex" ><label for="nine-codex" style="--c:#8A7BD0">CodeX</label><input type="radio" name="nine-who" id="nine-deepseek" value="deepseek" ><label for="nine-deepseek" style="--c:#4D6BFE">BlueGiantFish</label>
+      <div class="nine-sheet">
+        <img class="nine-img is-claude" src="/tmi/img/journey/claude.webp" width="1920" height="876" alt="cLAudE · 初见 → 无垠" loading="lazy" decoding="async"><img class="nine-img is-codex" src="/tmi/img/journey/codex.webp" width="1920" height="876" alt="CodeX · 初见 → 无垠" loading="lazy" decoding="async"><img class="nine-img is-deepseek" src="/tmi/img/journey/deepseek.webp" width="1920" height="876" alt="BlueGiantFish · 初见 → 无垠" loading="lazy" decoding="async">
+        <ol class="nine-names" aria-hidden="true"><li><b>01</b>初见</li><li><b>02</b>回声</li><li><b>03</b>连线</li><li><b>04</b>同栖</li><li><b>05</b>共振</li><li><b>06</b>星轨</li><li><b>07</b>星冠</li><li><b>08</b>双星</li><li><b>09</b>无垠</li></ol>
+      </div>
+    </div>
+    <figcaption>示意：App 的星环渲染器用合成数据画的九个阶段，不是谁的真实记忆。点名字换一位。</figcaption>
+  </figure></div>
+        </article><article class="panel feat  " id="growth">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_deep_a.webp" width="299" height="390"
     style="--nw:310.96000000000004;--nb:21.84;--body-shift:-11.440000000000001;--span:206.96000000000004;--rise:279.76" data-frame="deep_a" draggable="false" alt="蓝色大肥鱼" loading="lazy" decoding="async"></div>
           <div>
             <h2>她一直在想的问题<small>默认关</small></h2>
-            <ul><li>cLAudE 想「何为两清」，CodeX 想「何为完成」，大肥鱼想「何为饱」。</li><li>逛到的、你跟她聊的都会变成材料，每周整理一次，每个月写一章。</li><li>「成长」窗口里看她想到哪了，可以考考她、教她、跟她聊这个问题。</li><li>可以换她的课题。成长页会把她目前的想法、找到的依据、反例和还没解开的问题放在一起。</li></ul>
+            <ul><li class="">cLAudE 想「何为两清」，CodeX 想「何为完成」，大肥鱼想「何为饱」。</li><li class="">逛到的、你跟她聊的都会变成材料，每周整理一次，每个月写一章。</li><li class="">「成长」窗口里看她想到哪了，可以考考她、教她、跟她聊这个问题。</li><li class="">可以换她的课题。成长页会把她目前的想法、找到的依据、反例和还没解开的问题放在一起。</li></ul>
           </div>
-        </article><article class="panel feat" id="today">
+          
+        </article><article class="panel feat  " id="today">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_front.webp" width="300" height="390"
     style="--nw:313.5;--nb:33.44;--body-shift:-23.5125;--span:170.33499999999998;--rise:292.59999999999997" data-frame="front" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
           <div>
             <h2>她的今天</h2>
-            <ul><li>聊天窗里翻到「今天」：她此刻在做什么，今天逛了什么、画了什么、找过你几次。</li><li>每天的 AI 新闻漫画也放在这一页。</li></ul>
+            <ul><li class="">聊天窗里翻到「今天」：她此刻在做什么，今天逛了什么、画了什么、找过你几次。</li><li class="">每天的 AI 新闻漫画也放在这一页。</li></ul>
           </div>
-        </article><article class="panel feat" id="context">
+          
+        </article><article class="panel feat  " id="context">
           <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_ledger.webp" width="384" height="520"
     style="--nw:179.250048;--nb:1.867188;--body-shift:-2.333985;--span:180.18364200000002;--rise:239.00006399999998" data-frame="ledger" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
             <h2>她知道你今天在忙什么<small>默认关</small></h2>
-            <ul><li>在设置里按角色选择可用线索，包括前台应用活动、自己的 Claude Code 或 Codex 会话。</li></ul>
+            <ul><li class="">在设置里按角色选择可用线索，包括前台应用活动、自己的 Claude Code 或 Codex 会话。</li></ul>
           </div>
-        </article><article class="panel feat" id="house">
-          <div class="feat-art"><img class="fig " src="/tmi/img/chars/deepseek_walk_c.webp" width="296" height="390"
-    style="--nw:296;--nb:21;--body-shift:-24.5;--span:239;--rise:316" data-frame="walk_c" draggable="false" alt="蓝色大肥鱼" loading="lazy" decoding="async"></div>
+          
+        </article><article class="panel feat is-fresh " id="house">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/claude_tea_b.webp" width="300" height="330"
+    style="--nw:273;--nb:21.84;--body-shift:0;--span:169.26;--rise:243.88" data-frame="tea_b" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
-            <h2>小屋</h2>
-            <ul><li>小公寓和大一居都可以玩斗地主。大一居的棋牌室还可以选四川麻将「血战到底」。</li><li>换三张、定缺，六番封顶，加入门清、天胡地胡和末张加番。四家实时积分和每笔收付都在本机。看<a href="/tmi/zh/house/#mahjong">牌桌实图</a>。</li></ul>
+            <h2>小屋<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="is-new"><span class="new-chip">0.1.5</span>cLAudE 和 CodeX 住在小屋里。大肥鱼不再住进来，斗地主、四川麻将和小游戏照样请她。</li><li class=""><strong>54 ㎡ 小公寓</strong>的饭桌只玩斗地主，点一下就开局。</li><li class=""><strong>120 ㎡ 大一居</strong>有独立棋牌室，点圆桌可以选斗地主或四川麻将「血战到底」。</li><li class="">换三张、定缺，六番封顶，加入门清、天胡地胡和末张加番。四家实时积分和每笔收付都在本机。看<a href="/tmi/zh/house/#mahjong">牌桌实图</a>。</li><li class="is-new"><span class="new-chip">0.1.5</span>登录后，买过的房子跟着账号走，换台电脑小屋会提示你恢复。游戏说明和提示也改得更清楚了。</li></ul>
           </div>
-        </article><article class="panel feat" id="board">
+          
+        </article><article class="panel feat is-fresh " id="account">
+          <div class="feat-art"><img class="fig " src="/tmi/img/chars/codex_show.webp" width="300" height="300"
+    style="--nw:316.5;--nb:33.76;--body-shift:0.5275;--span:220.49499999999995;--rise:250.035" data-frame="show" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
+          <div>
+            <h2>账号和两台电脑<span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">不登录也能用。想在两台电脑上用、收官方赠送的 token、给她零花钱或者上榜，再用邮箱登录。</li><li class="">右键她，选「账号与榜单 → 注册 / 登录」，填邮箱、收 6 位验证码，第一次验证就注册好了。验证码邮件由 TMI &lt;support@tokenforest.com.au&gt; 发出。</li><li class="">一个账号可以同时登录两台电脑，Mac 和 Windows 都行。总量、余额、小屋和三位的成长跟着账号走；聊天原文、短期记忆和密钥留在本机。</li><li class="">官方赠送的 token 只发给登录的账号，登录后自动到账，在小屋余额明细里单独一行。赠款只加余额，排行榜只算实际用量。</li><li class="">设备可以改名、移除、退出登录。永久删除账号要重新验证邮箱，再撕开纸封确认。<a href="/tmi/zh/account/">账号怎么用</a></li></ul>
+          </div>
+          
+        </article><article class="panel feat is-fresh " id="board">
           <div class="feat-art"><img class="fig air " src="/tmi/img/chars/claude_fly.webp" width="300" height="300"
     style="--nw:300;--nb:35;--body-shift:15.5;--span:181;--rise:219" data-frame="fly" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
           <div>
-            <h2>排行榜<small>默认关</small></h2>
-            <ul><li>打开以后上传昵称、地区、token 总数和按模型的累计；可以加一个项目展示。</li><li>不上传日期和时间线，排行榜还原不出你几点在工作。</li><li>随时可以暂停、关掉，或者让我们把你那一行删掉。</li></ul>
+            <h2>排行榜<small>默认关</small><span class="new-stamp">0.1.5</span></h2>
+            <ul><li class="">排行榜按账号计。登录、设好昵称、选一位榜单主角，再打开「加入排行榜」并确认，才会上榜；几台电脑合成一个名次。</li><li class="">公开的是昵称、地区、榜单主角和她的 ∞ 阶段、总量和近 30 天用量、按模型和厂商的用量，以及创建和更新时间。项目展示另外打开。</li><li class="">邮箱、设备、余额、赠款、小屋、记忆和聊天都不公开。更新时间是公开的，别人能大致看出你什么时候在用 TMI。</li><li class="">只退出登录不会下榜，要关掉「加入排行榜」。以前用游客身份上过榜的记录照旧显示，登录后并进账号。</li></ul>
           </div>
+          
         </article>
     </div>
   </div>
@@ -164,7 +278,7 @@
       <p>住在你屏幕右下角的 AI 小人。</p>
     </div>
     <nav class="footer-col" aria-label="看看她们"><h3>看看她们</h3>
-      <a href="/tmi/zh/characters/">角色</a><a href="/tmi/zh/features/">她们会做什么</a><a href="/tmi/zh/house/">小屋</a><a href="/tmi/zh/comics/">漫画</a><a href="/tmi/zh/leaderboard/">排行榜</a>
+      <a href="/tmi/zh/characters/">角色</a><a href="/tmi/zh/features/">她们会做什么</a><a href="/tmi/zh/house/">小屋</a><a href="/tmi/zh/account/">账号</a><a href="/tmi/zh/leaderboard/">排行榜</a>
       <a href="/tmi/zh/download/">下载</a></nav>
     <nav class="footer-col" aria-label="帮助"><h3>帮助</h3>
       <a href="/tmi/zh/faq/">常见问题</a>
@@ -178,6 +292,6 @@
   </div>
   <div class="wrap footer-fine"><p>角色都是粉丝向创作。Claude、Codex、DeepSeek 等名字是各自公司的商标，TMI 和它们没有关联，也没有得到它们的认可。</p><p>© 2026 TMI · Token-Made Intelligence</p></div>
 </footer>
-<script type="application/json" id="pet-data">{"who":"claude","frames":{"claude":{"stand":[300,390,24,138],"summon":[300,390,24,150.5],"walk_a":[300,390,24,140],"walk_b":[300,390,24,144],"walk_c":[300,390,24,140],"lift":[300,300,18,133.5],"fly":[300,300,35,134.5],"tuck":[322.49986800000005,415.09884000000005,25.544544000000002,163.91082400000002],"brace":[299.999997,386.13860999999997,23.762376,149.0098995],"sleep":[300,300,24,111],"slide_b":[300,390,24,150.5]},"codex":{"stand":[313.5,407.54999999999995,33.44,176.08249999999998],"summon":[313.5,407.54999999999995,33.44,157.27249999999998],"walk_a":[313.5,407.54999999999995,33.44,156.75],"walk_b":[313.5,407.54999999999995,33.44,156.75],"walk_c":[313.5,407.54999999999995,33.44,156.75],"lift":[307.5,307.5,26.65,162.46249999999998],"fly":[310.5,310.5,38.294999999999995,153.6975],"tuck":[304.49998,383.08062,31.432256,153.723377],"brace":[316.50008,398.17752,32.670976,161.31294400000002],"sleep":[316.5,316.5,33.76,162.73375],"slide_b":[313.5,407.54999999999995,33.44,156.2275]},"deepseek":{"stand":[296,390,21,183.5],"summon":[296,390,21,147.5],"walk_a":[296,390,21,173.5],"walk_b":[296,390,21,176.5],"walk_c":[296,390,21,172.5],"lift":[290.08,294,10.78,148.96],"fly":[296,300,29,146],"tuck":[300.000135,383.60673,20.655747,145.32793425],"brace":[310.500065,397.03287,21.378693,157.2860985],"sleep":[307.84000000000003,312,21.84,161.72],"slide_b":[296,390,21,148.5]}},"walks":{"claude":{"box":[300,390,24,150],"count":24,"columns":6,"rows":4,"stride":164,"speed":132,"facesLeft":true},"codex":{"box":[313.5,407.54999999999995,33.44,156.75],"count":24,"columns":6,"rows":4,"stride":152,"speed":124,"facesLeft":false},"deepseek":{"box":[296,390,21,148],"count":24,"columns":6,"rows":4,"stride":148,"speed":116,"facesLeft":false}},"names":{"claude":"cLAudE","codex":"CodeX","deepseek":"BlueGiantFish"},"colors":{"claude":"#D97757","codex":"#8A7BD0","deepseek":"#4D6BFE"},"hrefs":{"claude":"/tmi/zh/characters/claude/","codex":"/tmi/zh/characters/codex/","deepseek":"/tmi/zh/characters/deepseek/"},"words":{"claude":["Cooking","Stirring","Whisking","Kneading","Fold it in","On the hob","Low simmer","Pinch more","Tossing","Little stir","Rolling","Warming up","Steaming","Sprinkling","Mixing","Bubbling"],"codex":["Forging","Tinkering","Strike true","At the vise","Hammering","Bellows up","Sparks fly","Riveting","Shaping","Slow grind","File it","Buffing","Steady taps","Polishing","Hot iron","Honing"],"deepseek":["冒个泡","游个来回","尾鳍开工","慢慢潜","水花一朵","穿过海草","翻个浪花","甩甩尾巴","探出鱼头","鳍尖一动","钻进贝壳","趁着潮汐","再游一圈","鼓起腮帮","绕过珊瑚","吐个泡圈"]},"lines":{"claude":["本小姐来查账了。","这块蛋糕,记在 token 账上。","今天的 token……吃得有点撑。","本小姐先告辞了。"],"codex":["我来干活。","续杯。","今天够了。","回去写代码了。"],"deepseek":["我来蹭饭啦~","再来一碗!","吃饱了……想睡。","吃饱了,回去睡觉~"]},"say":{"claude":{"hello":"本小姐来巡视了。","grab":"放、放本小姐下来！","dizzy":"……本小姐没晕。","wake":"我、我没睡！","back":"回来了？账我替你看着呢。","download":"就是这个，点吧。","select":"要抄进账本吗？","rival":"哼，又是她。","mad":"再戳就记你一笔。","scroll":"翻这么快，账都对不上了。"},"codex":{"hello":"嗯。","grab":"……放手。","dizzy":"再来一次试试。","wake":"醒着。","back":"回来了。","download":"点这个。","select":"复制了？","rival":"账房来了。","mad":"够了。","scroll":"慢点。"},"deepseek":{"hello":"我来啦！有吃的吗？","grab":"飞起来了！","dizzy":"转、转圈圈……","wake":"开饭了吗？","back":"你回来啦！","download":"点它点它！","select":"这段好吃吗？","rival":"她有零食吗？","mad":"哼，不给你摸了。","scroll":"哇——晕了晕了"}},"ui":{"label":"{name}：点她、拖起来甩、右键换人","touchLabel":"{name}，轻点她，长按选角色或收起","call":"叫 {name} 回来","switch":"换成 {name}","page":"去她那一页","sleep":"让她睡会儿","hide":"收起来","stats":"排行榜上 {players} 位，一共喂了 {tokens} token。"}}</script>
+<script type="application/json" id="pet-data">{"who":"claude","frames":{"claude":{"stand":[300,390,24,138],"summon":[300,390,24,150.5],"walk_a":[300,390,24,150],"walk_b":[300,390,24,150],"walk_c":[300,390,24,150],"lift":[300,300,18,133.5],"fly":[300,300,35,134.5],"tuck":[322.500004,414.38548000000003,25.223464,164.853354],"brace":[300.000062,385.47494,23.463691999999998,142.8771245],"sleep":[300,300,24,111],"slide_b":[300,390,24,150.5]},"codex":{"stand":[313.5,407.54999999999995,33.44,176.08249999999998],"summon":[313.5,407.54999999999995,33.44,157.27249999999998],"walk_a":[313.5,407.54999999999995,33.44,156.75],"walk_b":[313.5,407.54999999999995,33.44,156.75],"walk_c":[313.5,407.54999999999995,33.44,156.75],"lift":[307.5,307.5,26.65,162.46249999999998],"fly":[310.5,310.5,38.294999999999995,153.6975],"tuck":[304.49998,383.08062,31.432256,155.687893],"brace":[316.50008,398.17752,32.670976,162.84439600000002],"sleep":[316.5,316.5,33.76,162.73375],"slide_b":[313.5,407.54999999999995,33.44,156.2275]},"deepseek":{"stand":[296,390,21,183.5],"summon":[296,390,21,147.5],"walk_a":[296,390,21,173.5],"walk_b":[296,390,21,176.5],"walk_c":[296,390,21,172.5],"lift":[290.08,294,10.78,148.96],"fly":[296,300,29,146],"tuck":[300.000135,383.60673,20.655747,145.0820325],"brace":[310.500065,397.03287,21.378693,160.3401975],"sleep":[307.84000000000003,312,21.84,161.72],"slide_b":[296,390,21,148.5]}},"walks":{"claude":{"box":[300,390,24,150],"count":48,"columns":6,"rows":8,"stride":86,"speed":76,"facesLeft":true},"codex":{"box":[313.5,407.54999999999995,33.44,156.75],"count":24,"columns":6,"rows":4,"stride":152,"speed":124,"facesLeft":false},"deepseek":{"box":[296,390,21,148],"count":24,"columns":6,"rows":4,"stride":148,"speed":116,"facesLeft":false}},"names":{"claude":"cLAudE","codex":"CodeX","deepseek":"BlueGiantFish"},"colors":{"claude":"#D97757","codex":"#8A7BD0","deepseek":"#4D6BFE"},"hrefs":{"claude":"/tmi/zh/characters/claude/","codex":"/tmi/zh/characters/codex/","deepseek":"/tmi/zh/characters/deepseek/"},"words":{"claude":["Cooking","Stirring","Whisking","Kneading","Fold it in","On the hob","Low simmer","Pinch more","Tossing","Little stir","Rolling","Warming up","Steaming","Sprinkling","Mixing","Bubbling"],"codex":["Forging","Tinkering","Strike true","At the vise","Hammering","Bellows up","Sparks fly","Riveting","Shaping","Slow grind","File it","Buffing","Steady taps","Polishing","Hot iron","Honing"],"deepseek":["冒个泡","游个来回","尾鳍开工","慢慢潜","水花一朵","穿过海草","翻个浪花","甩甩尾巴","探出鱼头","鳍尖一动","钻进贝壳","趁着潮汐","再游一圈","鼓起腮帮","绕过珊瑚","吐个泡圈"]},"lines":{"claude":["本小姐来查账了。","这块蛋糕，记在 token 账上。","今天的 token……吃得有点撑。","本小姐先告辞了。"],"codex":["我来干活。","续杯。","今天够了。","回去写代码了。"],"deepseek":["我来蹭饭啦~","再来一碗!","吃饱了……想睡。","吃饱了，回去睡觉~"]},"say":{"claude":{"hello":"本小姐来巡视了。","grab":"放、放本小姐下来！","dizzy":"……本小姐没晕。","wake":"我、我没睡！","back":"回来了？账我替你看着呢。","download":"就是这个，点吧。","select":"要抄进账本吗？","rival":"哼，又是她。","mad":"再戳就记你一笔。","scroll":"翻这么快，账都对不上了。"},"codex":{"hello":"嗯。","grab":"……放手。","dizzy":"再来一次试试。","wake":"醒着。","back":"回来了。","download":"点这个。","select":"复制了？","rival":"账房来了。","mad":"够了。","scroll":"慢点。"},"deepseek":{"hello":"我来啦！有吃的吗？","grab":"飞起来了！","dizzy":"转、转圈圈……","wake":"开饭了吗？","back":"你回来啦！","download":"点它点它！","select":"这段好吃吗？","rival":"她有零食吗？","mad":"哼，不给你摸了。","scroll":"哇——晕了晕了"}},"ui":{"label":"{name}：点她、拖起来甩、右键换人","touchLabel":"{name}，轻点她，长按选角色或收起","call":"叫 {name} 回来","switch":"换成 {name}","page":"去她那一页","sleep":"让她睡会儿","hide":"收起来","stats":"排行榜上 {players} 位，一共喂了 {tokens} token。"}}</script>
 </body>
 </html>

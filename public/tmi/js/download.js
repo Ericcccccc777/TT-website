@@ -10,11 +10,6 @@ function detectOS() {
 const isPhone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
   || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform || "") && !matchMedia("(pointer: fine)").matches);
 
-const os = detectOS();
-// 首屏:主按钮给你这台电脑的系统,另一个降成一行字
-$$("[data-dl] [data-os]").forEach((a) => { a.hidden = a.dataset.os !== os; });
-$$("[data-os-other]").forEach((a) => { a.hidden = a.dataset.osOther === os; });
-
 const phone = $("[data-phone]");
 if (phone && isPhone) {
   phone.hidden = false;
@@ -25,7 +20,9 @@ if (phone && isPhone) {
 // 页签
 function setOS(o) {
   $$("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === o)));
-  $$(".stps, .chips").forEach((el) => { el.hidden = el.dataset.for !== o; });
+  $$("[data-dl] [data-os]").forEach((a) => { a.hidden = a.dataset.os !== o; });
+  $$("[data-os-other]").forEach((a) => { a.hidden = a.dataset.osOther === o; });
+  $$(".dlb-hero [data-for], .stps, .chips").forEach((el) => { el.hidden = el.dataset.for !== o; });
   watch();
 }
 $$("[data-tab]").forEach((t) => t.addEventListener("click", () => setOS(t.dataset.tab)));
@@ -49,4 +46,4 @@ function watch() {
   $$(".stps:not([hidden]) .stp:not(.in)").forEach((li) => io.observe(li));
 }
 if (!reduce && "IntersectionObserver" in window) $$(".stps").forEach((ol) => ol.classList.add("anim"));
-setOS(os);
+setOS(detectOS());

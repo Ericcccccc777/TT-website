@@ -63,7 +63,7 @@ async function loadBoard(current, selected, number) {
       const { data, total: n } = await rest(`leaderboard_value?select=user_id,value_usd,estimated_usd,unpriced_tokens&order=value_usd.desc,user_id.asc&offset=${from}&limit=${PAGE}`, { count: true });
       total = Number.isSafeInteger(n) && n >= 0 ? n : null;
       if (data.length) {
-        const { data: people } = await rest(`leaderboard?select=id,user_id,username,score,region,updated_at&user_id=in.${inList(data.map((v) => v.user_id))}`);
+        const { data: people } = await rest(`tmi_rankings?select=id,user_id,username,score,region,updated_at,main_chan,ring_stage&user_id=in.${inList(data.map((v) => v.user_id))}`);
         const byUid = new Map(people.map((p) => [p.user_id, p]));
         for (const v of data) {
           const p = byUid.get(v.user_id);
@@ -76,7 +76,7 @@ async function loadBoard(current, selected, number) {
     } else {
       const order = selected === "recent" ? "recent_score.desc,id.asc" : "score.desc,id.asc";
       const filter = selected === "recent" ? "&recent_score=gt.0" : "";
-      const { data, total: n } = await rest(`leaderboard_public?select=id,username,score,recent_score,region,updated_at${filter}&order=${order}&offset=${from}&limit=${PAGE}`, { count: true });
+      const { data, total: n } = await rest(`leaderboard_public?select=id,username,score,recent_score,region,updated_at,main_chan,ring_stage${filter}&order=${order}&offset=${from}&limit=${PAGE}`, { count: true });
       total = Number.isSafeInteger(n) && n >= 0 ? n : null;
       rows = data;
       for (const r of rows) {
