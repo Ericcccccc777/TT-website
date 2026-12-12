@@ -20,10 +20,10 @@
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mxk7uyd3">
+<link rel="stylesheet" href="/tmi/css/site.css?v=mxk83l0n">
 
-<script type="module" src="/tmi/js/site.js?v=mxk7uyd3"></script>
-<script type="module" src="/tmi/js/pet.js?v=mxk7uyd3"></script>
+<script type="module" src="/tmi/js/site.js?v=mxk83l0n"></script>
+<script type="module" src="/tmi/js/pet.js?v=mxk83l0n"></script>
 
 </head>
 <body class="page-legal" data-lang="zh">
@@ -54,7 +54,7 @@
     <div class="legal-body">
       <div class="panel legal-note">中英两版说的是同一件事，有出入时以英文版为准。</div>
       <h2 id="tmi-隐私声明-中文">TMI 隐私声明(中文)</h2>
-<p><strong>版本:</strong> 1.1-beta(发布前草案) · <strong>最后更新:</strong> 2026-11-30 · <strong>生效:</strong> 首个公开版本发布时 <strong>发布者:</strong> Poietic Studio</p>
+<p><strong>版本:</strong> 1.2(公开测试版) · <strong>最后更新:</strong> 2026-12-12 · <strong>生效:</strong> 2026-12-12,随 TMI v0.1.5 <strong>发布者:</strong> Poietic Studio</p>
 <p>TMI(Token-Made Intelligence)是一个桌面应用:几个动漫风格的小角色(每家 AI 一个)坐在屏幕角落,跟着你电脑上的 AI 编程工具做动作,并替你记下这些工具用掉的 token。本声明说明 App 读取什么、保存什么,以及——仅在你主动开启后——上传什么。本声明发布在官网上;改了什么写在下面的「变更」和每一版的更新说明里。</p>
 <h3 id="摘要">摘要</h3>
 <ul><li>核心功能<strong>在你的设备上运行</strong>:无需账号、无需 API key、无需网络。</li><li>App <strong>没有遥测、广告和崩溃上报</strong>。</li><li>它读取的是 <strong>AI 编程工具已经写在你本机的日志和状态文件</strong>,从不读取你的源代码文件(除非你在链接微信里给克劳德打开「看你的文件」,她就能读你的桌面、文稿、下载,见「链接微信」)。</li><li><strong>不保存、不上传 AI 编程工具里的 prompt、AI 回复或命令内容</strong>。(微信里跟她们聊的话,开着「记住聊过的事」时存在本机,见「链接微信」,不上传给我们。)</li><li>自动联网功能<strong>默认关闭</strong>,只有一个例外:装了 <code>claude</code> 命令行、又用 Claude Code,而且你回答过 Claude Code 提醒那张卡(「加上」「不用」都算)或在设置里点过「加上」「移除」以后,App 会在后台用你自己的 <code>claude</code> 命令行读 Claude 的额度(每次约 600 token,花你自己的 Claude 额度,一直在用 Claude 时大约半小时一次;用量气泡里「5 小时额度」「每周额度」都不勾就不再读,见「网络行为」)。看不到那张卡的人(Windows 上的,和 0.1.4 里钩子本来就开着的)只在自己双击气泡时读。新安装默认显示墨尼的桌面入口。会联网的可选功能是:邮箱账号(登录和跨设备同步)、排行榜(含项目展示)、价格表更新、更新检查(含安装包下载)、链接微信、App 里的聊天窗和住在这里的另外几位、她一直在想的问题和「成长」窗口、她知道你今天在忙什么、她的小屋里的斗地主、小游戏、一起看和平时说话、每日漫画成品接收、TMI 墨尼。上传到 TMI 服务器的只有登录邮箱账号以后的同步:登录前欢迎页和账号页会说明同步什么,加入排行榜要在另一个确认框里看过全部公开字段,关掉就隐藏你的名次。</li><li>在 macOS 和 Linux 上,这台电脑上有 Claude Code 时,App 会用一张卡问你一次:要不要在 Claude Code 的用户设置(<code>~/.claude/settings.json</code>)里加一个通知钩子,好在 Claude 等你批准时提醒你。你点「加上」才加,以后可以在设置里移除;见下面「Claude Code 的通知钩子」。</li><li>我们不出售个人数据。</li></ul>
