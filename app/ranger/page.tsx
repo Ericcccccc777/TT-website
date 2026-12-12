@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAdminUser } from "@/lib/ranger/auth";
-import { getRangerLeaderboard, getRangerTokenSeries, type RangerRow } from "@/lib/ranger/data";
+import { getAccountDevices, getRangerLeaderboard, getRangerTokenSeries, type RangerRow } from "@/lib/ranger/data";
 import { getRangerLang, t } from "@/lib/ranger/i18n";
 import { RangerLoginForm } from "@/components/ranger/login-form";
 import { RangerLangSwitcher } from "@/components/ranger/lang-switcher";
@@ -25,7 +25,11 @@ function fmtWhen(iso: string): string {
 
 const CELL = { border: "1px solid var(--color-soil)" } as const;
 
-export default async function RangerPage() {
+export default async function RangerPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ player?: string | string[] }>;
+}) {
   const admin = await getAdminUser();
   const lang = await getRangerLang();
 
@@ -59,7 +63,10 @@ export default async function RangerPage() {
   }
 
   // ── Signed in as admin → moderation table ──
-  const [{ rows, deletableOrphanIds, error }, { series, error: seriesError }] = await Promise.all([
+  const { player } = await searchParams;
+  const query = typeof player === "string" ? player.trim().slice(0, 512) : "";
+  const [lookup, { rows, deletableOrphanIds, error }, { series, error: seriesError }] = await Promise.all([
+    getAccountDevices(query),
     getRangerLeaderboard(),
     // Capped at MAX_SERIES: a 9th categorical hue is indistinguishable under colour-vision
     // deficiency, so the chart shows the leaders and the table below carries everyone else.
@@ -130,6 +137,53 @@ export default async function RangerPage() {
             {t(lang, "listLoadError", { e: error })}
           </p>
         )}
+
+        <section className="mt-6 rounded-sm bg-surface-card p-4 text-small text-text-forest">
+          <form action="/ranger" method="get" className="flex flex-wrap items-center gap-3">
+            <label htmlFor="tmi-player">{t(lang, "tmiPlayer")}</label>
+            <input
+              id="tmi-player"
+              className="min-w-0 flex-1 border border-soil bg-surface-parchment px-2 py-1 font-mono"
+              name="player"
+              maxLength={512}
+              defaultValue={query}
+              required
+            />
+            <button type="submit" className="ranger-btn bg-leaf-deep px-3 py-2 text-white">
+              {t(lang, "tmiLookup")}
+            </button>
+          </form>
+          {lookup?.message && <p role="status" className="mt-2">{t(lang, lookup.message)}</p>}
+          {lookup?.devices && (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left">
+                <thead>
+                  <tr>
+                    <th>{t(lang, "tmiUid")}</th>
+                    <th>{t(lang, "tmiRaw")}</th>
+                    <th>{t(lang, "tmiShown")}</th>
+                    <th>{t(lang, "tmiHeld")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lookup.devices.map((device) => (
+                    <tr key={device.device_id}>
+                      <td className="whitespace-nowrap py-1 pr-4">
+                        <Link href={`/ranger/${device.device_uid}`} className="font-mono underline">
+                          {device.device_uid}
+                        </Link>
+                        <span className="ml-2">{t(lang, device.active ? "tmiActive" : "tmiRemoved")}</span>
+                      </td>
+                      <td>{fmtTokens(device.earned)}</td>
+                      <td>{fmtTokens(device.shown)}</td>
+                      <td>{fmtTokens(device.withheld)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
 
         {/* Everyone against everyone: the shape of a run is the tell. An honest player's
             curve is a staircase that climbs while they work and holds flat while they

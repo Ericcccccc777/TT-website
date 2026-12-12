@@ -65,6 +65,38 @@ client's reach, which is what makes cheating slow rather than free.
 Players are never told. Their row stays, their uploads keep succeeding, and no
 error is returned.
 
+## Trusted accounts (migration 0033)
+
+The 0016 ceilings were calibrated in August 2026 on 20 accounts, when the heaviest
+honest account peaked at 337 M tokens an hour. By October the developer's own
+account — many parallel sessions, heavy cache reads — routinely ran past both
+`rate` (400 M an hour) and `peak` (75 M in one 5-minute bucket). A replay of its
+local logs flagged 101 of 897 syncs since August, about 32 B tokens; the live
+board had withheld about 25 B of it (raw 112.2 B, public 87.2 B). Honest heavy
+use and the authorised cheat run (up to 860 M an hour) no longer separate on
+throughput, so the ceilings were left alone and a human vouches instead.
+
+An admin can mark an account as **trusted**:
+
+- From then on its gains are never held automatically. Every sync is still
+  recorded in its history, just not marked as held, and a human can still
+  **Hold** a specific gain by hand.
+- The moment it is trusted, every gain it still has held is released in the same
+  step, signed with the admin's name, so the public score returns to the raw
+  total. The trust call reports how many gains were released, how many tokens,
+  and the reasons they had been held for — after release those reasons are only
+  visible in the history.
+- Untrusting removes the mark. Gains already released stay released; later
+  syncs are judged by the 0016 rules again.
+
+There is no button for this yet. Until a website deploy adds one, run it in the
+Supabase SQL Editor:
+
+```sql
+select * from public.trust_leaderboard_account('<user_id>', '<your name>');
+select public.untrust_leaderboard_account('<user_id>');
+```
+
 ## Reading a hold, and spotting a throttled run
 
 Each held gain carries the machine's reasons as codes — `peak`, `rate`,
@@ -98,3 +130,8 @@ implications) and is intentionally out of scope for now.
    both refused.
 4. Hide a test entry → confirm it vanishes from `/leaderboard` and the homepage
    counts. Unhide it → confirm it returns.
+5. Trusted accounts (needs 0033): on an account that has held gains, run
+   `trust_leaderboard_account` → confirm it reports the released gains and that
+   the board now shows the raw total. Let that account sync something over the
+   `rate` line → confirm nothing is held. Run `untrust_leaderboard_account` →
+   confirm the next over-the-line sync is held again.

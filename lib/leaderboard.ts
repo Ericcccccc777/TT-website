@@ -312,11 +312,10 @@ export const getPlayer = cache(async (id: string): Promise<PlayerProfile | null>
   try {
     const client = getSupabaseServerClient();
     const { data, error } = await client
-      .from("leaderboard_public")
+      .rpc("tmi_player", { player_id: id })
       .select(
         "id, username, score, stage_index, tree, region, trees, created_at, updated_at, project_name, project_desc, project_url, project_image, recent_score",
       )
-      .eq("id", id)
       .maybeSingle();
 
     if (error || !data) return null;

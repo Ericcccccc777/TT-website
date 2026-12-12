@@ -61,6 +61,11 @@ These are the ones that will break quietly. Each is load-bearing.
    **Any migration that changes the `raw_score` / `held_tokens` / `score`
    relationship must come back and re-examine `private.recent_gain`.**
 
+   Re-examined for 0033 (trusted accounts): it only decides whether a gain enters
+   `held_tokens`, and it releases through 0016's own path, so the relationship is
+   unchanged and the cap needs no change. Releasing raises `score`, and the capped
+   figure rises with it.
+
 2. **`leaderboard_public` must keep `security_invoker = true`.** Without it 0005's
    ban policy stops applying to visitors. 0031 re-declares the view, so the flag
    has to be re-stated every time the view is touched — this is how 0025 took the

@@ -208,9 +208,9 @@ export async function GET(_req: Request, ctx: { params: Promise<{ userId: string
 
   try {
     const client = getSupabaseServerClient();
-    // Anon read → public-read RLS excludes banned rows, so a banned user returns nothing here.
+    // The public projection excludes private accounts, device rows and bans.
     const { data: row } = await client
-      .from("leaderboard")
+      .from("tmi_rankings")
       .select("username, score, stage_index, tree")
       .eq("user_id", userId)
       .maybeSingle();
@@ -224,7 +224,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ userId: string
     // Count on user_id, NOT "*": migration 0008 revoked the anon SELECT grant on the private bkt_*
     // columns, so select("*") 401s → count comes back null → rank silently collapses to #1 for EVERYONE.
     const { count, error: countErr } = await client
-      .from("leaderboard")
+      .from("tmi_rankings")
       .select("user_id", { count: "exact", head: true })
       .gt("score", score);
     if (countErr) throw countErr; // degrade to the neutral badge rather than render a wrong rank
