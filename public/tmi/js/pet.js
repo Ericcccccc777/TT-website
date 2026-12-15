@@ -20,6 +20,9 @@ function boot(D) {
   let who = MAIN.includes(store.get("pet")) ? store.get("pet") : (MAIN.includes(D.who) ? D.who : MAIN[0]);
   const scale = () => coarse || innerWidth < 720 ? 0.27 : 0.4;          // 画布 1px 在屏幕上多大
   const WALK = ["walk_a", "walk_b", "walk_c", "walk_b"];
+  const V = D.v ? `?v=${D.v}` : "";                                    // 图片戳:换了图地址就变,浏览器不会拿旧图
+  // 走路表的宽高比要和格子数对得上;对不上(比如浏览器还留着旧版的表)就退回三张单图,别切出半个人。
+  const fits = (im, g) => Math.abs((im.naturalWidth * g.box[1] * g.rows) / (im.naturalHeight * g.box[0] * g.columns) - 1) < 0.02;
   const POINT_FLIP = { claude: false, codex: true, deepseek: true };   // 教鞭朝左:cLAudE 本来就朝左,另两位要翻过来
 
   // ── DOM ──
@@ -78,7 +81,7 @@ function boot(D) {
       strip.style.backgroundSize = `${w * gait.columns}px ${h * gait.rows}px`;
       strip.style.backgroundPosition = `${-(cel % gait.columns) * w}px ${-Math.floor(cel / gait.columns) * h}px`;
     } else {
-      const src = `/tmi/img/chars/${who}_${name}.webp`;
+      const src = `/tmi/img/chars/${who}_${name}.webp${V}`;
       if (img.getAttribute("src") !== src) img.src = src;
     }
     const drawing = gait ? strip : img;
@@ -148,7 +151,7 @@ function boot(D) {
         const phase = moved / stride + .25;
         const flip = (P.face < 0) !== (gait?.facesLeft ?? (who === "claude"));
         const sheet = sheets.get(who);
-        if (gait && sheet?.complete && sheet.naturalWidth) {
+        if (gait && sheet?.complete && sheet.naturalWidth && fits(sheet, gait)) {
           const index = Math.round(phase * gait.count);
           setFrame("amble", flip, index % gait.count);
           // 两张画之间仍然移动时，鞋底也对准地面。
@@ -205,7 +208,7 @@ function boot(D) {
     if (motion.matches || P.target === P.x) { finishWalk(); return; }
     if (D.walks?.[who] && !sheets.has(who)) {
       const image = new Image();
-      image.src = `/tmi/img/pet/${who}_amble.webp`;
+      image.src = `/tmi/img/pet/${who}_amble.webp${V}`;
       sheets.set(who, image);
     }
     kick();
@@ -371,6 +374,7 @@ function boot(D) {
 
   function swap(other) {
     who = other;
+    syncChoices();
     store.set("pet", other);
     root.style.setProperty("--c", D.colors[who]);
     root.classList.remove("poof"); void root.offsetWidth; root.classList.add("poof");
@@ -380,12 +384,42 @@ function boot(D) {
     setupTag();
   }
 
+  // The landing page and the context menu both control this same pet.
+  const choices = [...document.querySelectorAll("[data-companion]")];
+  function syncChoices() {
+    for (const button of choices) {
+      const active = !root.hidden && button.dataset.companion === who;
+      button.setAttribute("aria-pressed", String(active));
+      button.textContent = active ? button.dataset.picked : button.dataset.pick;
+    }
+  }
+  for (const button of choices) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const other = button.dataset.companion;
+      if (!MAIN.includes(other)) return;
+      clearTimeout(arrival);
+      if (root.hidden || P.exiting) {
+        store.set("pet_hidden", "");
+        call.hidden = true;
+        enter();
+      }
+      wake();
+      if (other === who) poke();
+      else swap(other);
+      syncChoices();
+    });
+  }
+  let arrival;
+  syncChoices();
+
   // ── 收起来 / 叫回来 ──
   function hide() {
     say(D.lines[who]?.[3] || "", { ms: 1400 });
     walkTo(innerWidth + w, "stand", () => {
       const focused = document.activeElement === root;
       root.hidden = true;
+      syncChoices();
       store.set("pet_hidden", "1");
       showCall();
       if (focused) call.focus({ preventScroll: true });
@@ -477,6 +511,7 @@ function boot(D) {
     lastY = scrollY; lastScrollAt = now; lastInput = now;
     if (root.hidden) return;
     if (P.state === "sleep") wake();
+    if (motion.matches || coarse || innerWidth < 720) return;
     const words = D.words[who] || [];
     if (words.length && now - wordAt > 700) {
       wordAt = now;
@@ -533,7 +568,9 @@ function boot(D) {
     setFrame(P.frame, flipped, P.cel);
     if (P.state === "walk") {
       P.y = innerHeight;
-      walkTo(P.target, P.after, P.then, P.exiting);
+      // A desktop-to-mobile resize can leave both endpoints far beyond the new edge.
+      P.x = Math.min(P.x, innerWidth + w / 2);
+      walkTo(P.target > innerWidth ? home() : P.target, P.after, P.then, P.exiting);
     }
     if (P.state === "idle" || P.state === "sleep" || P.state === "busy") {
       P.y = innerHeight;
@@ -545,6 +582,7 @@ function boot(D) {
   // ── 出场 ──
   function enter(greeting) {
     root.hidden = false;
+    syncChoices();
     P.x = motion.matches ? home() : innerWidth + 80;
     P.y = innerHeight;
     setFrame("stand", false);
@@ -561,5 +599,5 @@ function boot(D) {
     if (first) { session.set("pet_seen", "1"); say(D.lines[who]?.[0] || "", { ms: 3200 }); }
   };
   if (motion.matches) enter(greet);
-  else setTimeout(() => enter(greet), 900);
+  else arrival = setTimeout(() => enter(greet), 500);
 }

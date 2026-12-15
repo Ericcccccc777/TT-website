@@ -3,371 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TMI · Token-Made Intelligence · 住在你屏幕右下角的 AI 小人</title>
-<meta name="description" content="你写代码，她们靠你用掉的 token 过日子：cLAudE 记账，CodeX 打铁，大肥鱼吃饭。替你盯着 Claude Code 和 Codex，陪你聊天，记得你们说过的事。">
+<title>TMI · 把 AI 伙伴养在桌面上</title>
+<meta name="description" content="TMI 是住在桌面上的 AI 伙伴。写代码时她帮你盯进度、记用量，收工后可以一起布置 3D 小屋，约好友来打牌。">
 
 <link rel="canonical" href="https://www.tokenforest.com.au/tmi/zh/">
 <link rel="alternate" hreflang="zh-CN" href="https://www.tokenforest.com.au/tmi/zh/"><link rel="alternate" hreflang="en" href="https://www.tokenforest.com.au/tmi/en/"><link rel="alternate" hreflang="x-default" href="https://www.tokenforest.com.au/tmi/zh/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TMI">
-<meta property="og:title" content="TMI · Token-Made Intelligence · 住在你屏幕右下角的 AI 小人">
-<meta property="og:description" content="你写代码，她们靠你用掉的 token 过日子：cLAudE 记账，CodeX 打铁，大肥鱼吃饭。替你盯着 Claude Code 和 Codex，陪你聊天，记得你们说过的事。">
-<meta property="og:image" content="https://www.tokenforest.com.au/tmi/img/og-zh.png">
+<meta property="og:title" content="TMI · 把 AI 伙伴养在桌面上">
+<meta property="og:description" content="TMI 是住在桌面上的 AI 伙伴。写代码时她帮你盯进度、记用量，收工后可以一起布置 3D 小屋，约好友来打牌。">
+<meta property="og:image" content="https://www.tokenforest.com.au/tmi/img/post/cover-zh.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="克劳德从窗口探出身来打招呼，代码X抱着电脑，大肥鱼端着一碗饭。">
 <meta property="og:url" content="https://www.tokenforest.com.au/tmi/zh/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F4EFE6">
+<meta name="theme-color" content="#fffaf0">
 <link rel="icon" href="/tmi/img/icon/tmi-64.png" type="image/png" sizes="64x64">
 <link rel="icon" href="/tmi/img/icon/tmi-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/tmi/img/icon/apple-touch-icon.png">
 <link rel="preload" href="/tmi/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/tmi/css/site.css?v=mxk83l0n">
-<link rel="stylesheet" href="/tmi/css/desktop.css?v=mxk83l0n"><link rel="stylesheet" href="/tmi/css/arrival.css?v=mxk83l0n"><link rel="stylesheet" href="/tmi/css/spotlights.css?v=mxk83l0n"><link rel="stylesheet" href="/tmi/css/inkart.css?v=mxk83l0n">
-<script type="module" src="/tmi/js/site.js?v=mxk83l0n"></script>
-<script type="module" src="/tmi/js/pet.js?v=mxk83l0n"></script>
-<script type="module" src="/tmi/js/data.js?v=mxk83l0n"></script><script type="module" src="/tmi/js/desktop.js?v=mxk83l0n"></script><script type="module" src="/tmi/js/arrival.js?v=mxk83l0n"></script>
+<link rel="stylesheet" href="/tmi/css/site.css?v=a55354dd8a73">
+<link rel="stylesheet" href="/tmi/css/hello.css?v=a55354dd8a73">
+<link rel="stylesheet" href="/tmi/css/spark.css?v=a55354dd8a73">
+
+<script type="module" src="/tmi/js/site.js?v=a55354dd8a73"></script>
+<script type="module" src="/tmi/js/pet.js?v=a55354dd8a73"></script>
+<script type="module" src="/tmi/js/hello.js?v=a55354dd8a73"></script>
 </head>
 <body class="page-home" data-lang="zh">
 <a class="skip" href="#main">跳到正文</a>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="logo" href="/tmi/zh/" aria-label="TMI"><span class="ava  " style="--c:#D97757"><img
-    src="/tmi/img/avatars/claude.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="logo-word">TMI</span></a>
-    <nav class="nav" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" >她们会做什么</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/account/" >账号</a><a href="/tmi/zh/leaderboard/" >排行榜</a></nav>
+    <a class="logo" href="/tmi/zh/"><img alt="TMI" width="88" height="54" src="/tmi/img/post/logo.webp"></a>
+    <nav class="nav" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" >功能</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/friends/" >好友<svg class="glyph glyph-heart" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ff765d" d="M12 21 3 12C-2 4 7 0 12 7c5-7 14-3 9 5Z"/></svg></a><a href="/tmi/zh/leaderboard/" >排行榜</a><a href="/tmi/zh/account/" >账号</a></nav>
     <div class="topbar-end">
       <details class="lang">
-        <summary>中文</summary>
+        <summary><svg class="glyph glyph-globe" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>中文</summary>
         <div class="lang-list"><a href="/tmi/zh/" hreflang="zh-CN" lang="zh-CN" aria-current="true" data-lang="zh">中文</a><a href="/tmi/en/" hreflang="en" lang="en"  data-lang="en">English</a></div>
       </details>
-      <a class="btn btn-ink btn-sm" href="/tmi/zh/download/">下载</a>
+      <a class="btn btn-ink btn-sm" href="/tmi/zh/download/"><svg class="glyph glyph-download" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>下载 TMI</a>
       <details class="menu">
-        <summary>菜单</summary>
-        <nav class="menu-list" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" >她们会做什么</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/account/" >账号</a><a href="/tmi/zh/leaderboard/" >排行榜</a><a href="/tmi/zh/download/">下载</a></nav>
+        <summary aria-label="菜单"><svg class="glyph glyph-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+        <nav class="menu-list" aria-label="菜单"><a href="/tmi/zh/characters/" >角色</a><a href="/tmi/zh/features/" >功能</a><a href="/tmi/zh/house/" >小屋</a><a href="/tmi/zh/friends/" >好友<svg class="glyph glyph-heart" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ff765d" d="M12 21 3 12C-2 4 7 0 12 7c5-7 14-3 9 5Z"/></svg></a><a href="/tmi/zh/leaderboard/" >排行榜</a><a href="/tmi/zh/account/" >账号</a><a href="/tmi/zh/download/">下载 TMI</a></nav>
       </details>
     </div>
   </div>
 </header>
 <main id="main">
-<section class="imprint wrap" aria-labelledby="home-title">
-    <div class="imprint-copy">
-      <p class="imprint-platform"><span aria-hidden="true" class="registration"></span>macOS / Windows · v0.1.5 公开测试版</p>
-      <h1 id="home-title"><span>屏幕一角，</span> <em>住着她们。</em></h1>
-      <p class="imprint-lead">cLAudE 摊开账本，CodeX 敲着键盘，大肥鱼埋头吃点心。你用 AI 写代码，她们就住在桌面上，替你看着进度，歇下来还能聊两句。</p>
-      <div class="imprint-actions"><a class="btn btn-ink " href="/tmi/zh/download/" >下载</a><a class="cast-link" href="/tmi/zh/characters/" data-cast-link>翻开角色册</a></div>
-      <p class="hero-stats" data-stats data-template="排行榜上 {players} 位，一共喂了 {tokens} token" aria-live="polite"></p>
-    </div>
-    <div class="printing-press" data-printing-press>
-      <div class="plate">
-        <div class="plate-caption"><span>角色原画</span><span class="plate-position" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <span class="plate-disc" aria-hidden="true"></span>
-        <span class="plate-gutter" aria-hidden="true">01 10 11 00 10 11 01 01</span>
-        <div class="plate-art"><div class="print-stage" style="--stage-ratio:0.8105052416918428"><div class="portrait-print" data-print="claude" data-name="克劳德" data-poses="[{&quot;src&quot;:&quot;/tmi/img/chars/claude_ledger.webp&quot;,&quot;w&quot;:384,&quot;h&quot;:520,&quot;action&quot;:&quot;翻开账本&quot;,&quot;fit&quot;:&quot;--x:15.7224%;--floor:0.6444%;--size:66.8152%;--ratio:384/520&quot;},{&quot;src&quot;:&quot;/tmi/img/chars/claude_wave.webp&quot;,&quot;w&quot;:300,&quot;h&quot;:300,&quot;action&quot;:&quot;挥挥手&quot;,&quot;fit&quot;:&quot;--x:-8.5216%;--floor:-6.0423%;--size:111.8246%;--ratio:300/300&quot;},{&quot;src&quot;:&quot;/tmi/img/chars/claude_diary_a.webp&quot;,&quot;w&quot;:300,&quot;h&quot;:300,&quot;action&quot;:&quot;写进日记&quot;,&quot;fit&quot;:&quot;--x:-7.5897%;--floor:-6.0423%;--size:111.8246%;--ratio:300/300&quot;}]" >
-    <div class="print-image" style="--x:15.7224%;--floor:0.6444%;--size:66.8152%;--ratio:384/520">
-      <img class="print-original" src="/tmi/img/chars/claude_ledger.webp" width="384" height="520" alt="克劳德 · 翻开账本" draggable="false" decoding="async" fetchpriority="high">
-      <canvas class="print-ascii" aria-hidden="true"></canvas>
-    </div>
-  </div><div class="portrait-print" data-print="codex" data-name="代码X" data-poses="[{&quot;src&quot;:&quot;/tmi/img/chars/codex_type_a.webp&quot;,&quot;w&quot;:300,&quot;h&quot;:300,&quot;action&quot;:&quot;敲几行代码&quot;,&quot;fit&quot;:&quot;--x:-9.3807%;--floor:-8.9909%;--size:117.9750%;--ratio:300/300&quot;},{&quot;src&quot;:&quot;/tmi/img/chars/codex_draw_reveal.webp&quot;,&quot;w&quot;:303,&quot;h&quot;:390,&quot;action&quot;:&quot;举起今天的画&quot;,&quot;fit&quot;:&quot;--x:-10.8355%;--floor:-8.7464%;--size:116.2976%;--ratio:303/390&quot;},{&quot;src&quot;:&quot;/tmi/img/chars/codex_read_a.webp&quot;,&quot;w&quot;:300,&quot;h&quot;:300,&quot;action&quot;:&quot;翻开一本书&quot;,&quot;fit&quot;:&quot;--x:-8.3976%;--floor:-8.9909%;--size:117.9750%;--ratio:300/300&quot;}]" hidden>
-    <div class="print-image" style="--x:-9.3807%;--floor:-8.9909%;--size:117.9750%;--ratio:300/300">
-      <img class="print-original" src="/tmi/img/chars/codex_type_a.webp" width="300" height="300" alt="代码X · 敲几行代码" draggable="false" decoding="async" loading="lazy" fetchpriority="low">
-      <canvas class="print-ascii" aria-hidden="true"></canvas>
-    </div>
-  </div><div class="portrait-print" data-print="deepseek" data-name="蓝色大肥鱼" data-poses="[{&quot;src&quot;:&quot;/tmi/img/chars/deepseek_snack.webp&quot;,&quot;w&quot;:296,&quot;h&quot;:300,&quot;action&quot;:&quot;吃口点心&quot;,&quot;fit&quot;:&quot;--x:-8.5365%;--floor:-5.3897%;--size:114.7470%;--ratio:296/300&quot;},{&quot;src&quot;:&quot;/tmi/img/chars/deepseek_walk_b.webp&quot;,&quot;w&quot;:296,&quot;h&quot;:390,&quot;action&quot;:&quot;端碗散步&quot;,&quot;fit&quot;:&quot;--x:-15.7902%;--floor:-5.1360%;--size:110.3336%;--ratio:296/390&quot;},{&quot;src&quot;:&quot;/tmi/img/chars/deepseek_sleep.webp&quot;,&quot;w&quot;:296,&quot;h&quot;:300,&quot;action&quot;:&quot;打个盹儿&quot;,&quot;fit&quot;:&quot;--x:-10.2809%;--floor:-5.3897%;--size:114.7470%;--ratio:296/300&quot;}]" hidden>
-    <div class="print-image" style="--x:-8.5365%;--floor:-5.3897%;--size:114.7470%;--ratio:296/300">
-      <img class="print-original" src="/tmi/img/chars/deepseek_snack.webp" width="296" height="300" alt="蓝色大肥鱼 · 吃口点心" draggable="false" decoding="async" loading="lazy" fetchpriority="low">
-      <canvas class="print-ascii" aria-hidden="true"></canvas>
-    </div>
-  </div></div></div>
-        <div class="plate-name" aria-hidden="true"><i></i><span data-print-name>cLAudE</span></div>
-        <span class="plate-action" data-print-action aria-hidden="true"><span>翻开账本</span></span>
+<section class="mast">
+    <div class="wrap mast-row">
+      <div class="mast-copy">
+        <a class="dispatch" href="/tmi/zh/updates/"><svg class="glyph glyph-mail" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m3 7 9 7 9-7"/></svg><strong>v0.1.6</strong><span>好友来串门啦</span><svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <h1>把 <em>AI 伙伴<svg aria-hidden="true" viewBox="0 0 230 20" preserveAspectRatio="none"><path fill="currentColor" d="M2 15Q56 -2 223 5Q232 6 225 10Q90 9 19 19L25 15Q0 22 2 15Z"/></svg></em><br>养在桌面上。</h1>
+        <p>写代码时，她帮你盯进度、记用量。收工后，用攒下的 Token 布置 3D 小屋，约朋友来打牌。</p>
+        <div class="mast-actions"><a class="btn btn-ink start" href="/tmi/zh/download/"><svg class="glyph glyph-download" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>免费下载</a><a href="#day" class="btn tour-link" data-tour-link><svg class="glyph glyph-play" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 4q0-1 1 0l12 8-12 8q-1 1-1 0Z" fill="currentColor"/></svg>看看她的一天</a></div>
+        <small>macOS 12+  和  Windows x64 <i></i> 无需注册</small>
       </div>
-      <div class="press-choices" hidden data-print-controls role="group" aria-label="选一位桌面搭子"><button type="button" data-portrait-choice="claude" aria-pressed="" style="--swatch:#A9492A">
-        <span class="ava  " style="--c:#D97757"><img
-    src="/tmi/img/avatars/claude.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span>cLAudE</span></button><button type="button" data-portrait-choice="codex" aria-pressed="" style="--swatch:#5E4DAF">
-        <span class="ava  " style="--c:#8A7BD0"><img
-    src="/tmi/img/avatars/codex.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span>CodeX</span></button><button type="button" data-portrait-choice="deepseek" aria-pressed="" style="--swatch:#2F4BD8">
-        <span class="ava  " style="--c:#4D6BFE"><img
-    src="/tmi/img/avatars/deepseek.webp" width="30" height="30" alt="" loading="lazy" decoding="async"></span><span>BlueGiantFish</span></button></div>
-    </div>
-  </section><nav class="chapter-nav wrap" aria-label="这一页"><div><b>这一页</b><a href="#extra">0.1.5 号外</a><a href="#desk-day">工作时</a><a href="#cast">遇见她们</a><a href="#talk">聊两句</a><a href="#off-duty">她的日子</a><a href="#rooms">回小屋</a></div></nav><section class="wrap extra" id="extra" aria-labelledby="extra-title">
-  <div class="extra-sheet">
-    <header class="extra-mast">
-      <span class="extra-stamp">号外</span>
-      <h2 id="extra-title"><span class="extra-name">TMI</span> <span class="extra-issue num">0.1.5</span></h2>
-      <p class="extra-date num">2026 年 12 月 · 公开测试版 · macOS / Windows</p>
-    </header>
-    <div class="extra-grid">
-      <article class="xs xs-lead">
-    <div class="xs-art"><div class="duo " aria-hidden="true">
-    <div class="duo-screen is-mac">
-      <div class="duo-bar"><span class="duo-lights"><i></i><i></i><i></i></span><span>我的 Mac</span></div>
-      <img class="duo-her" src="/tmi/img/chars/claude_stand.webp" width="300" height="390" alt="" loading="lazy" decoding="async" draggable="false">
-      <div class="duo-dock"><i></i><i></i><i></i><i></i></div>
-    </div>
-    <div class="duo-mid">
-      <svg class="duo-link" viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M4 52 C 26 6, 94 6, 116 52" pathLength="100"/></svg>
-      <span class="duo-tag">同一个账号</span>
-    </div>
-    <div class="duo-screen is-win">
-      <div class="duo-bar"><span>我的 Windows</span><b>— ☐ ✕</b></div>
-      <img class="duo-her" src="/tmi/img/chars/codex_stand.webp" width="300" height="390" alt="" loading="lazy" decoding="async" draggable="false">
-      <div class="duo-task"><i></i><i class="on"></i><i></i></div>
-    </div>
-  </div></div>
-    <p class="xs-kicker">账号</p>
-    <h3>TMI 有账号了</h3>
-    <p class="xs-body">用邮箱登录，两台电脑可以同时开着。余额、小屋和三位的成长跟着账号走，聊天原文留在本机。不登录也照常能用。</p>
-    <a class="xs-link" href="/tmi/zh/account/">账号怎么用</a>
-  </article>
-      <article class="xs xs-moni">
-    <div class="xs-art"><div class="moni-art is-compact" aria-hidden="true">
-    <div class="studio">
-      <div class="studio-pic"><img src="/tmi/img/spotlights/ferry.webp" width="1000" height="667" alt="" loading="lazy" decoding="async"><span class="studio-lasso"></span></div>
-      <div class="studio-vers"><i class="">v1</i><i class="">v2</i><i class="on">v3</i><i class="empty">v4</i><i class="empty">v5</i><i class="empty">v6</i><i class="empty">v7</i><i class="empty">v8</i></div>
-    </div>
-    <div class="todo">
-      <span class="todo-ring" style="--p:67"><span class="sp-face" aria-hidden="true"><i></i></span></span>
-      <ul class="todo-list"><li class="is-done"><i></i>改登录页的按钮</li><li class="is-done"><i></i>给 PR 写说明</li><li class=""><i></i>周五前交周报</li></ul>
-    </div>
-  </div></div>
-    <p class="xs-kicker">墨尼</p>
-    <h3>墨尼开了画室</h3>
-    <p class="xs-body">说一句就开画，用你自己的 ChatGPT 额度；圈住一块，只改那一块。待办存在本机，头像外面绕一圈进度。</p>
-    <a class="xs-link" href="/tmi/zh/features/#studio">看墨尼会做的事</a>
-  </article>
-      <article class="xs xs-growth">
-    <div class="xs-art"><div class="trio" aria-hidden="true" style="--sheet:url(/tmi/img/journey/claude.webp)">
-    <span class="trio-big" style="--x:100%;--y:100%"><b class="num">09 / 09</b>无垠</span>
-    <span class="trio-strip"><i class="" style="--x:0%;--y:0%"></i><i class="" style="--x:50%;--y:0%"></i><i class="" style="--x:100%;--y:0%"></i><i class="" style="--x:0%;--y:50%"></i><i class="" style="--x:50%;--y:50%"></i><i class="" style="--x:100%;--y:50%"></i><i class="" style="--x:0%;--y:100%"></i><i class="" style="--x:50%;--y:100%"></i><i class="on" style="--x:100%;--y:100%"></i></span>
-    <span class="trio-ends"><span>01 初见</span><span>无垠 09</span></span>
-  </div></div>
-    <p class="xs-kicker">成长</p>
-    <h3>从初见到无垠</h3>
-    <p class="xs-body">三位各有九个阶段，第六阶「星轨」起换了光效。登录后可以给她零花钱：cLAudE 攒够了买书，CodeX 买咖啡，大肥鱼买水果。</p>
-    <a class="xs-link" href="/tmi/zh/features/#stages">看九个阶段</a>
-  </article>
-      <aside class="extra-briefs" aria-labelledby="briefs-title">
-        <h3 id="briefs-title">本期还有</h3>
-        <ul><li><b>她会叫你</b><span>Claude Code 写好计划，Codex 停下来问你或等你批准，她都会在头顶举牌。</span></li><li><b>小账单</b><span>双击她，看这一阵新增的用量；Claude 和 Codex 的额度画成检票券。</span></li><li><b>试衣间</b><span>换衣服先走进试衣间、关上门。每天 21:00 换睡衣，07:00 换回来。</span></li><li><b>留在最前</b><span>Windows 上她待在任务栏和其他窗口前面，不抢焦点，有全屏程序就让开。</span></li><li><b>赠款</b><span>官方送的 token 只发给登录的账号，只加余额，不算名次。</span></li><li><b>按账号排名</b><span>一个账号的几台电脑合成一个名次，以前的游客记录照旧显示。</span></li><li><b>大肥鱼搬走了</b><span>她不住小屋了，斗地主、麻将和小游戏照样请她来。</span></li></ul>
-      </aside>
-    </div>
-    <footer class="extra-foot">
-      <a class="xs-link" href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence/releases/tag/v0.1.5" rel="noopener" target="_blank">0.1.5 更新日志</a>
-      <a class="xs-link" href="/tmi/zh/features/">她们会做的全部事情</a>
-    </footer>
-  </div>
-</section><section class="day-section" id="desk-day" aria-labelledby="work-title"><div class="day-grid wrap">
-    <div class="day-aside"><header><h2 id="work-title">你在干活，她们也没闲着</h2><p>她们读的是 Claude Code、Codex 和 Kimi Code 写在你电脑上的用量日志，不碰你的代码，也不看你和 AI 说了什么。</p></header>
-      <div class="day-monitor" data-story-stage aria-hidden="true">
-        <div class="monitor-bar"><span>~/projects/website</span><span>桌面示意</span></div>
-        <div class="monitor-scene">
-          <div class="monitor-output"><div data-log="0" >› 把排行榜改成按近 30 天排序</div><div data-log="1" hidden>… 等你批准这次修改</div><div data-log="2" hidden>本周额度已用 90%</div><div data-log="3" hidden>✓ 检查通过，改完了</div></div>
-          <div class="monitor-frame" data-day-frame="0" ><img class="fig " src="/tmi/img/chars/claude_stand.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:12;--span:134;--rise:282" data-frame="stand" draggable="false" alt="克劳德" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/build.webp" width="64" height="64" alt="" loading="lazy"></div><div class="monitor-frame" data-day-frame="1" hidden><img class="fig " src="/tmi/img/chars/claude_slide_b.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:-0.5;--span:237;--rise:292" data-frame="slide_b" draggable="false" alt="克劳德" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/permission.webp" width="64" height="64" alt="" loading="lazy"></div><div class="monitor-frame" data-day-frame="2" hidden><img class="fig " src="/tmi/img/chars/claude_brace.webp" width="358" height="460"
-    style="--nw:300.000062;--nb:23.463691999999998;--body-shift:7.1229065;--span:218.715129;--rise:248.882733" data-frame="brace" draggable="false" alt="克劳德" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/battery_low.webp" width="64" height="64" alt="" loading="lazy"></div><div class="monitor-frame" data-day-frame="3" hidden><img class="fig air " src="/tmi/img/chars/claude_fly.webp" width="300" height="300"
-    style="--nw:300;--nb:35;--body-shift:15.5;--span:181;--rise:219" data-frame="fly" draggable="false" alt="克劳德" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/commit.webp" width="64" height="64" alt="" loading="lazy"></div>
-        </div>
-        <div class="monitor-status"><i></i><span data-day-status>正在工作</span></div>
-      </div>
-      <nav class="step-selector" aria-label="工作进度分镜"><a href="#work-1" data-step-link="0" aria-label="1 · 正在工作"><span aria-hidden="true">01</span></a><a href="#work-2" data-step-link="1" aria-label="2 · 等你批准"><span aria-hidden="true">02</span></a><a href="#work-3" data-step-link="2" aria-label="3 · 额度提醒"><span aria-hidden="true">03</span></a><a href="#work-4" data-step-link="3" aria-label="4 · 完成了"><span aria-hidden="true">04</span></a></nav>
-    </div>
-    <div class="day-steps" data-work-states="[&quot;正在工作&quot;,&quot;等你批准&quot;,&quot;额度提醒&quot;,&quot;完成了&quot;]"><article class="day-step" id="work-1" data-step="0" aria-labelledby="step-title-0">
-    <div class="step-art"><img class="fig " src="/tmi/img/chars/claude_stand.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:12;--span:134;--rise:282" data-frame="stand" draggable="false" alt="cLAudE" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/build.webp" width="64" height="64" alt="" loading="lazy"></div>
-    <div><span class="step-index" aria-hidden="true">01</span>
-    <h3 id="step-title-0">你开了 Claude Code</h3><p>头顶的牌子跟着你的 AI 换词：她做饭，CodeX 打铁，大肥鱼说中文。</p></div>
-    </article><article class="day-step" id="work-2" data-step="1" aria-labelledby="step-title-1">
-    <div class="step-art"><img class="fig " src="/tmi/img/chars/claude_slide_b.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:-0.5;--span:237;--rise:292" data-frame="slide_b" draggable="false" alt="cLAudE" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/permission.webp" width="64" height="64" alt="" loading="lazy"></div>
-    <div><span class="step-index" aria-hidden="true">02</span>
-    <h3 id="step-title-1">它停下来，等你点头</h3><p>Claude Code 或 Codex 要你批准、回答，或者 Claude Code 写好了计划，她都会举牌子叫你。</p><q>它在等你点头呢</q></div>
-    </article><article class="day-step" id="work-3" data-step="2" aria-labelledby="step-title-2">
-    <div class="step-art"><img class="fig " src="/tmi/img/chars/claude_brace.webp" width="358" height="460"
-    style="--nw:300.000062;--nb:23.463691999999998;--body-shift:7.1229065;--span:218.715129;--rise:248.882733" data-frame="brace" draggable="false" alt="cLAudE" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/battery_low.webp" width="64" height="64" alt="" loading="lazy"></div>
-    <div><span class="step-index" aria-hidden="true">03</span>
-    <h3 id="step-title-2">这周的额度用到 90%</h3><p>双击她，弹出一张小账单：新增的用量，还有 Claude 和 Codex 的 5 小时、每周额度。</p><q>今天悠着点</q></div>
-    </article><article class="day-step" id="work-4" data-step="3" aria-labelledby="step-title-3">
-    <div class="step-art"><img class="fig air " src="/tmi/img/chars/claude_fly.webp" width="300" height="300"
-    style="--nw:300;--nb:35;--body-shift:15.5;--span:181;--rise:219" data-frame="fly" draggable="false" alt="cLAudE" loading="lazy" decoding="async"><img class="mark " src="/tmi/img/marks/commit.webp" width="64" height="64" alt="" loading="lazy"></div>
-    <div><span class="step-index" aria-hidden="true">04</span>
-    <h3 id="step-title-3">跑完了</h3><p>做完了挂一块「✓」，你回来一眼就知道。</p></div>
-    </article></div>
-  </div></section><section class="sec wrap" id="cast">
-  <header class="sec-head"><h2>三个人，三种脾气</h2><p class="lead">谁坐在桌上你来定，另外两位也可以搬来一起住。你用哪家 AI 干活，哪家那位就过来坐一会儿。</p></header>
-  <div class="cast">
-    <a class="panel cast-card" href="/tmi/zh/characters/claude/" style="--c:#D97757">
-      <div class="cast-art"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="克劳德" loading="lazy" decoding="async"></div>
-      <div class="cast-body">
-        <span class="nametag" style="--c:#D97757;--ct:#A9492A"><b>cLAudE</b><small>克劳德</small></span>
-        <p class="cast-role">嘴硬心软的大小姐</p>
-        <p class="quote">累就别撑了
-今天的账我替你记着，明天再算</p>
-      </div>
-    </a><a class="panel cast-card" href="/tmi/zh/characters/codex/" style="--c:#8A7BD0">
-      <div class="cast-art"><img class="fig " src="/tmi/img/chars/codex_front.webp" width="300" height="390"
-    style="--nw:313.5;--nb:33.44;--body-shift:-23.5125;--span:170.33499999999998;--rise:292.59999999999997" data-frame="front" draggable="false" alt="代码X" loading="lazy" decoding="async"></div>
-      <div class="cast-body">
-        <span class="nametag" style="--c:#8A7BD0;--ct:#5E4DAF"><b>CodeX</b><small>代码X</small></span>
-        <p class="cast-role">冷静话少的白龙</p>
-        <p class="quote">睡
-别的明天再说</p>
-      </div>
-    </a><a class="panel cast-card" href="/tmi/zh/characters/deepseek/" style="--c:#4D6BFE">
-      <div class="cast-art"><img class="fig " src="/tmi/img/chars/deepseek_front.webp" width="296" height="390"
-    style="--nw:296;--nb:21;--body-shift:-30.5;--span:237;--rise:322" data-frame="front" draggable="false" alt="蓝色大肥鱼" loading="lazy" decoding="async"></div>
-      <div class="cast-body">
-        <span class="nametag" style="--c:#4D6BFE;--ct:#2F4BD8"><b>BlueGiantFish</b><small>蓝色大肥鱼</small></span>
-        <p class="cast-role">可爱贪吃的大肥鱼</p>
-        <p class="quote">那来摸鱼嘛！
-我分你一半点心，就一半</p>
-      </div>
-    </a>
-  </div>
-  <p class="guests"><span class="ava  " style="--c:#3D4A8C"><img
-    src="/tmi/img/avatars/kimi.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span class="ava  " style="--c:#2F7D6D"><img
-    src="/tmi/img/avatars/glm.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span class="ava  " style="--c:#4285F4"><img
-    src="/tmi/img/avatars/gemini.webp" width="52" height="52" alt="" loading="lazy" decoding="async"></span><span>还有小月、智狐、哈基米：你用 Kimi、GLM、Gemini 的时候，她们会来串门。</span></p>
-</section><section class="sec wrap">
-  <header class="sec-head"><h2>她替你记的账</h2><p class="lead">右键她，打开「她的账本」：每天花了多少、哪天用得最凶、钱花在哪个模型上、哪个项目最费。全在你电脑上算，金额按官网价格折算，不是账单。</p></header>
-  <div class="ledger">
-    <div class="panel ledger-big">
-      <div class="ledger-num">
-        <h3>今天花了多少</h3>
-        <div class="big" data-count>1.24亿</div>
-        <p class="muted num" style="font-size:20px;margin-top:10px">约 $86</p>
-        <p class="mock-note">示意，数据是编的</p>
-      </div>
-      <button class="poke " type="button" data-who="claude" data-lines="[&quot;本小姐来查账了。&quot;,&quot;这块蛋糕，记在 token 账上。&quot;,&quot;今天的 token……吃得有点撑。&quot;,&quot;本小姐先告辞了。&quot;]" aria-label="点她一下: cLAudE"><img class="fig " src="/tmi/img/chars/claude_front.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:9.5;--span:131;--rise:281" data-frame="front" draggable="false" alt="克劳德" loading="lazy" decoding="async"><span class="poke-say" aria-live="polite"></span></button>
-    </div>
-    <div class="rows">
-      <div class="panel">
-        <h3>钱花在哪个模型上</h3>
-        <div class="bars"><div class="bar her"><span>opus</span><i style="--w:62%"></i><span>62%</span></div><div class="bar dots"><span>sonnet</span><i style="--w:23%"></i><span>23%</span></div><div class="bar "><span>codex</span><i style="--w:11%"></i><span>11%</span></div><div class="bar dots"><span>haiku</span><i style="--w:4%"></i><span>4%</span></div></div>
-      </div>
-      <div class="row row2">
-        <div class="panel"><h3>哪天用得最凶</h3><div class="heat"><i class="l0 "></i><i class="l1 "></i><i class="l2 "></i><i class="l3 "></i><i class="l0 "></i><i class="l1 "></i><i class="l2 "></i><i class="l3 "></i><i class="l4 "></i><i class="l0 "></i><i class="l1 "></i><i class="l2 "></i><i class="l1 "></i><i class="l2 "></i><i class="l3 "></i><i class="l0 "></i><i class="l1 "></i><i class="l2 "></i><i class="l4 "></i><i class="l3 "></i><i class="l0 "></i><i class="l1 "></i><i class="l2 "></i><i class="l3 "></i><i class="l1 "></i><i class="l2 "></i><i class="l3 today"></i><i class="l4 "></i></div></div>
-        <div class="panel"><h3>哪个项目最费</h3><ul class="proj"><li><span>website</span><span>4,120 万</span></li><li><span>comic-studio</span><span>2,830 万</span></li><li><span>house-3d</span><span>1,960 万</span></li></ul></div>
+      <div class="mast-art">
+        <img src="/tmi/img/post/hello.webp" alt="克劳德从窗口探出身来打招呼，代码X抱着电脑，大肥鱼端着一碗饭。" fetchpriority="high" width="1536" height="1024">
+        <button data-hello hidden type="button" aria-label="打个招呼"></button>
+        <output class="hi" aria-live="polite"></output>
       </div>
     </div>
-  </div>
-</section><section class="sec wrap talk-section" id="talk">
-    <div class="talk-notes"><header class="sec-head"><h2>跟她说话</h2><p class="lead">App 里有一个聊天窗，也可以连上微信。她用的是你自己的脑子：cLAudE 走你的 Claude 订阅，CodeX 走你的 ChatGPT 订阅，大肥鱼用你填的 DeepSeek key。</p></header><ul class="points"><li>她记得你们聊过的事，也会慢慢忘：常提的记得牢，好久不提的变模糊。</li><li>她会主动来找你，一天最多几条你说了算。</li><li>表情包是她们自己的，拍一拍也有。</li></ul></div>
-    <div class="panel talk-demo" data-chat-demo>
-      <div class="talk-choices" role="group" aria-label="换一位聊聊" hidden>
-        <button type="button" data-chat-choice="claude" aria-pressed=""><span class="ava  " style="--c:#D97757"><img
-    src="/tmi/img/avatars/claude.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span>cLAudE</span></button><button type="button" data-chat-choice="codex" aria-pressed=""><span class="ava  " style="--c:#8A7BD0"><img
-    src="/tmi/img/avatars/codex.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span>CodeX</span></button><button type="button" data-chat-choice="deepseek" aria-pressed=""><span class="ava  " style="--c:#4D6BFE"><img
-    src="/tmi/img/avatars/deepseek.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span>BlueGiantFish</span></button>
+    <a class="drop-in" href="#cast" aria-label="今天，让谁陪你？"><svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    <svg class="coast" viewBox="0 0 1440 66" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-4 18 Q166 60 350 32T720 34T1080 31T1444 21V70H-4" fill="var(--sky)"/>
+      <path d="M-4 18 Q166 60 350 32T720 34T1080 31T1444 21" stroke="currentColor" stroke-width="2.5" fill="none"/>
+    </svg>
+  </section><section class="crew" id="cast">
+    <div class="wrap">
+      <h2 class="star-title"><svg class="glyph glyph-sparkle" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 1Q13 10 22 12Q14 13 12 23Q10 14 2 12Q11 10 12 1Z" fill="#ffcf43"/></svg><span>今天，让谁陪你？</span><svg class="glyph glyph-sparkle" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 1Q13 10 22 12Q14 13 12 23Q10 14 2 12Q11 10 12 1Z" fill="#ffcf43"/></svg></h2><p class="intro-line">点一下，她就会来网页右下角报到。</p>
+      <div class="crew-line">
+        <article class="pal pal-claude">
+          <div class="pal-spot">
+            <span class="mini-name">Claude Code</span>
+            <img loading="lazy" src="/tmi/img/chars/claude_chat_giggle.webp" width="300" height="300" alt="克劳德">
+            <svg class="glyph glyph-heart" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path fill="#ff765d" d="M12 21 3 12C-2 4 7 0 12 7c5-7 14-3 9 5Z"/></svg>
+          </div>
+          <div class="pal-copy">
+            <h3>cLAudE</h3>
+            <q>进度我盯着。你去倒杯水吧。</q>
+            <div><button type="button" data-companion="claude" data-pick="叫她过来" data-picked="正在陪你" hidden>叫她过来</button>
+            <a class="forward" href="/tmi/zh/characters/claude/">认识她<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          </div>
+        </article><article class="pal pal-codex">
+          <div class="pal-spot">
+            <span class="mini-name">Codex</span>
+            <img loading="lazy" src="/tmi/img/chars/codex_cheer.webp" width="300" height="300" alt="代码X">
+            <svg class="glyph glyph-mark" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 15 2 5M12 13l3-11M16 17l6-6" stroke-width="3"/></svg>
+          </div>
+          <div class="pal-copy">
+            <h3>CodeX</h3>
+            <q>这段跑完了。下一段呢？</q>
+            <div><button type="button" data-companion="codex" data-pick="叫她过来" data-picked="正在陪你" hidden>叫她过来</button>
+            <a class="forward" href="/tmi/zh/characters/codex/">认识她<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          </div>
+        </article><article class="pal pal-deepseek">
+          <div class="pal-spot">
+            <span class="mini-name">DeepSeek</span>
+            <img loading="lazy" src="/tmi/img/chars/deepseek_snack.webp" width="300" height="300" alt="蓝色大肥鱼">
+            <svg class="glyph glyph-sparkle" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 1Q13 10 22 12Q14 13 12 23Q10 14 2 12Q11 10 12 1Z" fill="#ffcf43"/></svg>
+          </div>
+          <div class="pal-copy">
+            <h3>BlueGiantFish</h3>
+            <q>再写一行，就可以开饭了吧？</q>
+            <div><button type="button" data-companion="deepseek" data-pick="叫她过来" data-picked="正在陪你" hidden>叫她过来</button>
+            <a class="forward" href="/tmi/zh/characters/deepseek/">认识她<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+          </div>
+        </article>
       </div>
-      <div class="chat-main" data-conversation="claude" aria-label="cLAudE" role="group">
-      <p class="chat-byline">cLAudE</p>
-      <div class="msg me">今天好累</div><div class="msg her">累就别撑了
-今天的账我替你记着，明天再算</div>
-      <div class="msg-pat">你拍了拍 cLAudE</div>
-      <figure class="msg-sticker"><img src="/tmi/img/stickers/v2/claude_waiting.webp" width="110" height="110" alt="" draggable="false" loading="lazy"><figcaption>本小姐才没有在等你</figcaption></figure>
-      <div class="msg me">你今天没来找我</div><div class="msg her">谁说的，写了一条，觉得不够好没发
-你少得意</div>
-    </div><div class="chat-main" data-conversation="codex" aria-label="CodeX" role="group">
-      <p class="chat-byline">CodeX</p>
-      <div class="msg me">今天好累</div><div class="msg her">睡
-别的明天再说</div>
-      
-      <figure class="msg-sticker"><img src="/tmi/img/stickers/v2/codex_compiled.webp" width="110" height="110" alt="" draggable="false" loading="lazy"><figcaption>编译通过</figcaption></figure>
-      <div class="msg me">你好厉害</div><div class="msg her">嗯
-（尾巴翘了一下，你没看见）</div>
-    </div><div class="chat-main" data-conversation="deepseek" aria-label="BlueGiantFish" role="group">
-      <p class="chat-byline">BlueGiantFish</p>
-      <div class="msg me">今天好累</div><div class="msg her">那来摸鱼嘛！
-我分你一半点心，就一半</div>
-      
-      <figure class="msg-sticker"><img src="/tmi/img/stickers/v2/deepseek_ojingjing.webp" width="110" height="110" alt="" draggable="false" loading="lazy"><figcaption>哦鲸鲸…</figcaption></figure>
-      <div class="msg me">你在干嘛</div><div class="msg her">饿着
-你要是有吃的我就不饿了</div>
     </div>
+  </section><section class="wrap itinerary" id="day">
+    <h2 class="star-title"><svg class="glyph glyph-sparkle" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 1Q13 10 22 12Q14 13 12 23Q10 14 2 12Q11 10 12 1Z" fill="#ffcf43"/></svg><span>从开工到收工</span><svg class="glyph glyph-sparkle" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 1Q13 10 22 12Q14 13 12 23Q10 14 2 12Q11 10 12 1Z" fill="#ffcf43"/></svg></h2>
+    <div class="scene-tabs" role="group" aria-label="切换场景" hidden>
+      <button data-scene="0" type="button"><svg class="glyph glyph-desk" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 8l2 2-2 2m5 0h4"/></svg>写代码</button><button data-scene="1" type="button"><svg class="glyph glyph-select" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M9 9l5 2-2 1-1 2Z"/></svg>圈选提问</button><button data-scene="2" type="button"><svg class="glyph glyph-chat" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14q3 0 3 3v8q0 3-3 3h-8l-6 4v-4q-3 0-3-3V7q0-3 3-3Z"/><path d="M7 11h.1m4.9 0h.1m4.9 0h.1" stroke-width="3"/></svg>聊两句</button><button data-scene="3" type="button"><svg class="glyph glyph-house" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 11 10-8 10 8M5 10v11h14V10m-9 11v-7h4v7"/></svg>回小屋</button><button data-scene="4" type="button"><svg class="glyph glyph-mail" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="m3 7 9 7 9-7"/></svg>串个门</button>
     </div>
-  </section><section class="sec wrap" id="off-duty">
-  <header class="sec-head"><h2>她也有自己的事做</h2><p class="lead">打开「她自己的时间」，她会翻书、画画，也会顺着昨天确实读到的公开线索多查一次。每个人都有自己的课题。你可以教她一点东西，再过些日子去考考她。</p></header>
-  <div class="own">
-    <figure><div class="panel"><button class="poke " type="button" data-who="claude" data-lines="[&quot;本小姐来查账了。&quot;,&quot;这块蛋糕，记在 token 账上。&quot;,&quot;今天的 token……吃得有点撑。&quot;,&quot;本小姐先告辞了。&quot;]" aria-label="点她一下: cLAudE"><img class="fig " src="/tmi/img/chars/claude_walk_a.webp" width="300" height="390"
-    style="--nw:300;--nb:24;--body-shift:0;--span:156;--rise:280" data-frame="walk_a" draggable="false" alt="克劳德" loading="lazy" decoding="async"><span class="poke-say" aria-live="polite"></span></button></div><figcaption>逛到一个怪网页</figcaption></figure><figure><div class="panel"><button class="poke " type="button" data-who="deepseek" data-lines="[&quot;我来蹭饭啦~&quot;,&quot;再来一碗!&quot;,&quot;吃饱了……想睡。&quot;,&quot;吃饱了，回去睡觉~&quot;]" aria-label="点她一下: BlueGiantFish"><img class="fig " src="/tmi/img/chars/deepseek_read_a.webp" width="296" height="300"
-    style="--nw:307.84000000000003;--nb:21.84;--body-shift:-3.12;--span:226.71999999999997;--rise:270.40000000000003" data-frame="read_a" draggable="false" alt="蓝色大肥鱼" loading="lazy" decoding="async"><span class="poke-say" aria-live="polite"></span></button></div><figcaption>读你推荐的书</figcaption></figure><figure><div class="panel"><button class="poke " type="button" data-who="codex" data-lines="[&quot;我来干活。&quot;,&quot;续杯。&quot;,&quot;今天够了。&quot;,&quot;回去写代码了。&quot;]" aria-label="点她一下: CodeX"><img class="fig " src="/tmi/img/chars/codex_draw_reveal.webp" width="303" height="390"
-    style="--nw:312.00000900000003;--nb:32.950496;--body-shift:-7.207921000000001;--span:252.27723499999996;--rise:291.405949" data-frame="draw_reveal" draggable="false" alt="代码X" loading="lazy" decoding="async"><span class="poke-say" aria-live="polite"></span></button></div><figcaption>今天的画</figcaption></figure><figure><div class="panel"><button class="poke " type="button" data-who="claude" data-lines="[&quot;本小姐来查账了。&quot;,&quot;这块蛋糕，记在 token 账上。&quot;,&quot;今天的 token……吃得有点撑。&quot;,&quot;本小姐先告辞了。&quot;]" aria-label="点她一下: cLAudE"><img class="fig " src="/tmi/img/chars/claude_diary_a.webp" width="300" height="300"
-    style="--nw:300;--nb:24;--body-shift:-4.5;--span:177;--rise:237" data-frame="diary_a" draggable="false" alt="克劳德" loading="lazy" decoding="async"><span class="poke-say" aria-live="polite"></span></button></div><figcaption>写进小本子</figcaption></figure>
-  </div>
-  <div class="topics">
-    <div class="panel topic" style="--ct:#A9492A"><span class="ava  " style="--c:#D97757"><img
-    src="/tmi/img/avatars/claude.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><div><small>cLAudE · 她们在想的问题</small><b>何为两清</b></div></div><div class="panel topic" style="--ct:#5E4DAF"><span class="ava  " style="--c:#8A7BD0"><img
-    src="/tmi/img/avatars/codex.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><div><small>CodeX · 她们在想的问题</small><b>何为完成</b></div></div><div class="panel topic" style="--ct:#2F4BD8"><span class="ava  " style="--c:#4D6BFE"><img
-    src="/tmi/img/avatars/deepseek.webp" width="56" height="56" alt="" loading="lazy" decoding="async"></span><div><small>BlueGiantFish · 她们在想的问题</small><b>何为饱</b></div></div>
-  </div>
-  <p class="growth-link"><a class="cast-link" href="/tmi/zh/features/#stages">看看她的成长和课题</a></p>
-</section><section class="sec wrap" id="rooms">
-  <header class="sec-head"><h2>攒够了 token，给她们买个家</h2><p class="lead">cLAudE 和 CodeX 住在里面；大肥鱼不住小屋了，打牌、玩小游戏照样请她来。54 ㎡ 小公寓的饭桌打斗地主，120 ㎡ 大一居的圆桌上还能凑齐四个人，打六番封顶的四川麻将。登录后，买过的房子跟着账号走。</p></header>
-  <div class="room-options">
-    <article class="panel">
-      <img src="/tmi/img/house/n1.webp" width="1400" height="820" alt="" loading="lazy">
-      <div class="tier"><h3>小公寓 <span class="size">54 ㎡</span></h3>
-        <strong>饭桌只玩斗地主</strong><p class="fine">飞镖 · 大话骰 · 电视游戏</p>
-        <span class="room-cost">1,000 万 token</span>
-      </div>
-    </article><article class="panel">
-      <img src="/tmi/img/house/r2.webp" width="1400" height="820" alt="" loading="lazy">
-      <div class="tier"><h3>大一居 <span class="size">120 ㎡</span></h3>
-        <strong>棋牌室可选斗地主或四川麻将</strong><p class="fine">桌球 · 下棋 · 谁是卧底</p>
-        <span class="room-cost">1 亿 token</span>
-      </div>
-    </article>
-  </div>
-  <p style="margin-top:24px"><a class="textlink" href="/tmi/zh/house/">小屋里有什么</a></p>
-</section><section class="sec wrap">
-  <header class="sec-head"><h2>排行榜</h2><p class="lead">登录邮箱账号、确认加入以后才上榜。一个账号的几台电脑合成一个名次，榜上显示总量、榜单主角和她的 ∞ 阶段。以前用游客身份上过榜的记录照旧显示，登录后并进账号。</p></header>
-  <div class="panel" style="padding:8px 18px 14px">
-    <table class="board" data-board="teaser" data-limit="5" data-failed="没取到，过一会儿再刷新试试。"><tbody><tr><td class="board-state">正在取…</td></tr></tbody></table>
-  </div>
-  <p style="margin-top:24px"><a class="textlink" href="/tmi/zh/leaderboard/">看完整的榜</a></p>
-</section><section class="sec wrap">
-  <header class="sec-head"><h2>什么留在你电脑上</h2></header>
-  <div class="tiers tiers-4"><div class="panel card"><h3>代码、提示词、聊天记录</h3><p>不上传。她只读日志里的 token 数和模型名。跟她聊天时，话会发给你选的那家 AI。</p></div><div class="panel card"><h3>账号</h3><p>不登录，就不往我们的服务器发你的数据。登录后同步用量、余额、小屋和三位的成长，聊天原文留在本机。</p></div><div class="panel card"><h3>排行榜</h3><p>账号默认不上榜，确认加入才公开。邮箱、余额、小屋和聊天不公开；随时可以撤下，账号照样同步。</p></div><div class="panel card"><h3>网站本身</h3><p>这个网站不放统计脚本，不用 cookie 记你。</p></div></div>
-  <p style="margin-top:24px"><a class="textlink" href="/tmi/zh/privacy/">读完整的隐私说明</a></p>
-</section><section class="sec wrap" id="arrival">
-  <div class="panel dl arrival-panel">
-    <div class="dl-copy">
-      <h2 style="font-size:clamp(28px,3.6vw,40px)">从聊天框，到你的桌角</h2>
-      <p class="lead muted" style="margin-top:12px;font-size:18px">你说今天好累。她在桌角坐下，把今天的账替你记好。</p>
-      <div class="dl-buttons"><a class="btn btn-ink " href="/tmi/zh/download/" >下载</a><a class="cast-link" href="/tmi/zh/characters/" data-cast-link>翻开角色册</a></div>
+    <div class="moments"><article class="moment" data-moment="0">
+    <div class="miniature"><div class="desk-app"><div class="mast-dots"><i></i><i></i><i></i></div>
+      <code>~/projects/tmi</code><strong>今天的用量</strong>
+      <span></span><b>128,420</b></div>
+      <img class="on-desktop" src="/tmi/img/chars/claude_slide_b.webp" alt="" loading="lazy"></div>
+    <div class="moment-body"><small>09:15　/　情景示意</small>
+    <h3>有人在等你点头。</h3><p>Claude Code 或 Codex 停下来等你批准时，她会举牌提醒。双击她，看看今天用掉了多少 Token，还剩多少额度。</p><a class="forward" href="/tmi/zh/features/#remind">看看桌面提醒<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article><article class="moment" data-moment="1">
+    <div class="miniature"><img class="ferry" src="/tmi/img/spotlights/ferry.webp" alt="" loading="lazy">
+      <div class="schedule">09:40　10:20　11:10</div><span class="snippet"></span></div>
+    <div class="moment-body"><small>10:00　/　情景示意</small>
+    <h3>「这班船还赶得上吗？」</h3><p>把屏幕上的时刻表圈给墨尼，确认附图后再提问。遇到生词，选中文字就能翻译。</p><a class="forward" href="/tmi/zh/features/#moni">试试圈选<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article><article class="moment" data-moment="2">
+    <div class="miniature"><div class="texting"><div>那今晚可以把闹钟关了吧？</div><div><span class="ava  " style="--c:#8A7BD0"><img
+    src="/tmi/img/avatars/codex.webp" width="48" height="48" alt="" loading="lazy" decoding="async"></span></div>
+      <img src="/tmi/img/chars/codex_cheer.webp" alt="" loading="lazy"></div></div>
+    <div class="moment-body"><small>15:30　/　情景示意</small>
+    <h3>她还记得那场面试。</h3><p>用自己的 Claude、ChatGPT 订阅或 DeepSeek 密钥和她聊。打开聊天记忆，她能接着聊上次的事。还可以选个职业，看她每天练习。</p><a class="forward" href="/tmi/zh/features/#chat">看看聊天与记忆<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article><article class="moment" data-moment="3">
+    <div class="miniature"><img class="ferry" src="/tmi/img/post/flat-0.webp" alt="免费入住" loading="lazy"><span class="snippet">免费入住 · </span></div>
+    <div class="moment-body"><small>18:45　/　情景示意</small>
+    <h3>第一间房，已经留好了。</h3><p>10 ㎡ 的小单间免费入住，墙上的画和留言板都由她打理。搬进大一点的家，还能用她的电脑画像素头像、听灯塔电台。</p><a class="forward" href="/tmi/zh/house/">挑一间小屋<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article><article class="moment" data-moment="4">
+    <div class="miniature"><img class="post-flight" src="/tmi/img/post/letter.webp" alt="今天的来信" loading="lazy"></div>
+    <div class="moment-body"><small>20:15　/　情景示意</small>
+    <h3>信箱里多了一幅画。</h3><p>加好友后，双方都开门，两边的角色就能自己来往。想亲自串门？敲敲门，等朋友接听，一起去屋里坐坐。</p><a class="forward" href="/tmi/zh/friends/">打开好友簿<svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  </article></div>
+    <div class="film-strip" hidden>
+      <button type="button" data-step="-1" aria-label="上一幕"><svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" data-play data-run="播放" data-pause="暂停" data-again="再看一遍">播放</button>
+      <button type="button" data-step="1" aria-label="下一幕"><svg class="glyph glyph-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     </div>
-    <div class="arrival-art" data-arrival data-frames="[{&quot;src&quot;:&quot;/tmi/img/chars/claude_diary_a.webp&quot;,&quot;x&quot;:245.5795285477413,&quot;y&quot;:41.59838109499418,&quot;w&quot;:222.17567272283242,&quot;h&quot;:222.17567272283242},{&quot;src&quot;:&quot;/tmi/img/chars/claude_diary_b.webp&quot;,&quot;x&quot;:246.69040691135547,&quot;y&quot;:41.59838109499418,&quot;w&quot;:222.17567272283242,&quot;h&quot;:222.17567272283242},{&quot;src&quot;:&quot;/tmi/img/chars/claude_ledger.webp&quot;,&quot;x&quot;:291.896484375,&quot;y&quot;:67.6171875,&quot;w&quot;:132.75,&quot;h&quot;:179.765625}]">
-    <div class="arrival-scene" role="img" aria-label="聊天框里的三个墨点飞出来，逐笔拼成克劳德。她低头写了两笔，笑着举起账本。">
-      <div class="arrival-table" aria-hidden="true"></div>
-      <div class="arrival-window" aria-hidden="true">
-        <div class="arrival-titlebar"><span class="arrival-light"></span>cLAudE</div>
-        <div class="arrival-dialogue"><span class="arrival-user">今天好累。</span>
-          <div class="arrival-answer"><span class="arrival-typing"><i></i><i></i><i></i></span><span class="arrival-written">今天的账我替你记着。</span></div>
-        </div>
-      </div>
-      <div class="arrival-shadow" aria-hidden="true"></div>
-      <img class="arrival-still" aria-hidden="true" alt="" draggable="false" src="/tmi/img/chars/claude_ledger.webp" loading="lazy"
-        style="left:58.379296875%;top:22.843644425675677%;width:26.55%">
-      <canvas class="arrival-ink" aria-hidden="true" hidden></canvas>
-      <span class="arrival-entry" aria-hidden="true" style="left:71.654296875%;top:53.81677576013513%;width:4.248%"><i></i><i></i><b>✓</b></span>
-    </div>
-    <button class="arrival-replay" type="button" hidden><span aria-hidden="true">↻</span> 再看一次</button>
-  </div>
-  </div>
-</section>
+  </section><aside class="wrap"><div class="send-off">
+  <div><h2>桌面右下角，给她留个位置。</h2><p>公开测试版免费。聊天和职业练习等功能会使用你的模型额度。</p></div>
+  <div><a class="btn btn-ink start" href="/tmi/zh/download/"><svg class="glyph glyph-download" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>免费下载</a><a href="/tmi/zh/faq/">先看看常见问题</a></div>
+</div></aside><aside class="after-dark">
+    <button type="button" aria-label="向对岸打个信号" data-signal hidden><svg class="glyph glyph-sparkle" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 1Q13 10 22 12Q14 13 12 23Q10 14 2 12Q11 10 12 1Z" fill="#ffcf43"/></svg></button>
+    <b>Cooooming soon<span>...</span></b><span aria-live="polite" data-hint="咚。  咚。  听到了！">河对岸，好像有灯亮了。</span>
+    <div class="shore" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </aside>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
-      <a class="logo" href="/tmi/zh/"><span class="ava  " style="--c:#D97757"><img
-    src="/tmi/img/avatars/claude.webp" width="36" height="36" alt="" loading="lazy" decoding="async"></span><span class="logo-word">TMI</span></a>
-      <p>住在你屏幕右下角的 AI 小人。</p>
+      <a class="logo" href="/tmi/zh/"><img alt="TMI" width="88" height="54" src="/tmi/img/post/logo.webp"></a>
+      <p>住在你屏幕右下角的 AI 小人。</p><a class="back-top" href="#main"><svg class="glyph glyph-up" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>回到顶部</a>
     </div>
     <nav class="footer-col" aria-label="看看她们"><h3>看看她们</h3>
-      <a href="/tmi/zh/characters/">角色</a><a href="/tmi/zh/features/">她们会做什么</a><a href="/tmi/zh/house/">小屋</a><a href="/tmi/zh/account/">账号</a><a href="/tmi/zh/leaderboard/">排行榜</a>
-      <a href="/tmi/zh/download/">下载</a></nav>
+      <a href="/tmi/zh/characters/">角色</a><a href="/tmi/zh/features/">功能</a><a href="/tmi/zh/house/">小屋</a><a href="/tmi/zh/friends/">好友</a><a href="/tmi/zh/leaderboard/">排行榜</a><a href="/tmi/zh/account/">账号</a>
+      <a href="/tmi/zh/download/">下载 TMI</a></nav>
     <nav class="footer-col" aria-label="帮助"><h3>帮助</h3>
+      <a href="/tmi/zh/updates/">更新日志</a>
       <a href="/tmi/zh/faq/">常见问题</a>
       <a href="/tmi/zh/about/">关于和致谢</a>
       <a href="https://github.com/Ericcccccc777/TMI-Token-Made-Intelligence" rel="noopener" target="_blank">下载页（GitHub）</a>
@@ -379,6 +182,6 @@
   </div>
   <div class="wrap footer-fine"><p>角色都是粉丝向创作。Claude、Codex、DeepSeek 等名字是各自公司的商标，TMI 和它们没有关联，也没有得到它们的认可。</p><p>© 2026 TMI · Token-Made Intelligence</p></div>
 </footer>
-<script type="application/json" id="pet-data">{"who":"claude","frames":{"claude":{"stand":[300,390,24,138],"summon":[300,390,24,150.5],"walk_a":[300,390,24,150],"walk_b":[300,390,24,150],"walk_c":[300,390,24,150],"lift":[300,300,18,133.5],"fly":[300,300,35,134.5],"tuck":[322.500004,414.38548000000003,25.223464,164.853354],"brace":[300.000062,385.47494,23.463691999999998,142.8771245],"sleep":[300,300,24,111],"slide_b":[300,390,24,150.5]},"codex":{"stand":[313.5,407.54999999999995,33.44,176.08249999999998],"summon":[313.5,407.54999999999995,33.44,157.27249999999998],"walk_a":[313.5,407.54999999999995,33.44,156.75],"walk_b":[313.5,407.54999999999995,33.44,156.75],"walk_c":[313.5,407.54999999999995,33.44,156.75],"lift":[307.5,307.5,26.65,162.46249999999998],"fly":[310.5,310.5,38.294999999999995,153.6975],"tuck":[304.49998,383.08062,31.432256,155.687893],"brace":[316.50008,398.17752,32.670976,162.84439600000002],"sleep":[316.5,316.5,33.76,162.73375],"slide_b":[313.5,407.54999999999995,33.44,156.2275]},"deepseek":{"stand":[296,390,21,183.5],"summon":[296,390,21,147.5],"walk_a":[296,390,21,173.5],"walk_b":[296,390,21,176.5],"walk_c":[296,390,21,172.5],"lift":[290.08,294,10.78,148.96],"fly":[296,300,29,146],"tuck":[300.000135,383.60673,20.655747,145.0820325],"brace":[310.500065,397.03287,21.378693,160.3401975],"sleep":[307.84000000000003,312,21.84,161.72],"slide_b":[296,390,21,148.5]}},"walks":{"claude":{"box":[300,390,24,150],"count":48,"columns":6,"rows":8,"stride":86,"speed":76,"facesLeft":true},"codex":{"box":[313.5,407.54999999999995,33.44,156.75],"count":24,"columns":6,"rows":4,"stride":152,"speed":124,"facesLeft":false},"deepseek":{"box":[296,390,21,148],"count":24,"columns":6,"rows":4,"stride":148,"speed":116,"facesLeft":false}},"names":{"claude":"cLAudE","codex":"CodeX","deepseek":"BlueGiantFish"},"colors":{"claude":"#D97757","codex":"#8A7BD0","deepseek":"#4D6BFE"},"hrefs":{"claude":"/tmi/zh/characters/claude/","codex":"/tmi/zh/characters/codex/","deepseek":"/tmi/zh/characters/deepseek/"},"words":{"claude":["Cooking","Stirring","Whisking","Kneading","Fold it in","On the hob","Low simmer","Pinch more","Tossing","Little stir","Rolling","Warming up","Steaming","Sprinkling","Mixing","Bubbling"],"codex":["Forging","Tinkering","Strike true","At the vise","Hammering","Bellows up","Sparks fly","Riveting","Shaping","Slow grind","File it","Buffing","Steady taps","Polishing","Hot iron","Honing"],"deepseek":["冒个泡","游个来回","尾鳍开工","慢慢潜","水花一朵","穿过海草","翻个浪花","甩甩尾巴","探出鱼头","鳍尖一动","钻进贝壳","趁着潮汐","再游一圈","鼓起腮帮","绕过珊瑚","吐个泡圈"]},"lines":{"claude":["本小姐来查账了。","这块蛋糕，记在 token 账上。","今天的 token……吃得有点撑。","本小姐先告辞了。"],"codex":["我来干活。","续杯。","今天够了。","回去写代码了。"],"deepseek":["我来蹭饭啦~","再来一碗!","吃饱了……想睡。","吃饱了，回去睡觉~"]},"say":{"claude":{"hello":"本小姐来巡视了。","grab":"放、放本小姐下来！","dizzy":"……本小姐没晕。","wake":"我、我没睡！","back":"回来了？账我替你看着呢。","download":"就是这个，点吧。","select":"要抄进账本吗？","rival":"哼，又是她。","mad":"再戳就记你一笔。","scroll":"翻这么快，账都对不上了。"},"codex":{"hello":"嗯。","grab":"……放手。","dizzy":"再来一次试试。","wake":"醒着。","back":"回来了。","download":"点这个。","select":"复制了？","rival":"账房来了。","mad":"够了。","scroll":"慢点。"},"deepseek":{"hello":"我来啦！有吃的吗？","grab":"飞起来了！","dizzy":"转、转圈圈……","wake":"开饭了吗？","back":"你回来啦！","download":"点它点它！","select":"这段好吃吗？","rival":"她有零食吗？","mad":"哼，不给你摸了。","scroll":"哇——晕了晕了"}},"ui":{"label":"{name}：点她、拖起来甩、右键换人","touchLabel":"{name}，轻点她，长按选角色或收起","call":"叫 {name} 回来","switch":"换成 {name}","page":"去她那一页","sleep":"让她睡会儿","hide":"收起来","stats":"排行榜上 {players} 位，一共喂了 {tokens} token。"}}</script>
+<script type="application/json" id="pet-data">{"who":"claude","frames":{"claude":{"stand":[300,390,24,138],"summon":[300,390,24,150.5],"walk_a":[300,390,24,150],"walk_b":[300,390,24,150],"walk_c":[300,390,24,150],"lift":[300,300,18,133.5],"fly":[300,300,35,134.5],"tuck":[322.500004,414.38548000000003,25.223464,164.853354],"brace":[300.000062,385.47494,23.463691999999998,142.8771245],"sleep":[300,300,24,111],"slide_b":[300,390,24,150.5]},"codex":{"stand":[313.5,407.54999999999995,33.44,176.08249999999998],"summon":[313.5,407.54999999999995,33.44,157.27249999999998],"walk_a":[313.5,407.54999999999995,33.44,156.75],"walk_b":[313.5,407.54999999999995,33.44,156.75],"walk_c":[313.5,407.54999999999995,33.44,156.75],"lift":[307.5,307.5,26.65,162.46249999999998],"fly":[310.5,310.5,38.294999999999995,153.6975],"tuck":[304.49998,383.08062,31.432256,155.687893],"brace":[316.50008,398.17752,32.670976,162.84439600000002],"sleep":[316.5,316.5,33.76,162.73375],"slide_b":[313.5,407.54999999999995,33.44,156.2275]},"deepseek":{"stand":[296,390,21,183.5],"summon":[296,390,21,147.5],"walk_a":[296,390,21,173.5],"walk_b":[296,390,21,176.5],"walk_c":[296,390,21,172.5],"lift":[290.08,294,10.78,148.96],"fly":[296,300,29,146],"tuck":[300.000135,383.60673,20.655747,145.0820325],"brace":[310.500065,397.03287,21.378693,160.3401975],"sleep":[307.84000000000003,312,21.84,161.72],"slide_b":[296,390,21,148.5]}},"walks":{"claude":{"box":[300,390,24,150],"count":48,"columns":6,"rows":8,"stride":86,"speed":76,"facesLeft":true},"codex":{"box":[313.5,407.54999999999995,33.44,156.75],"count":24,"columns":6,"rows":4,"stride":152,"speed":124,"facesLeft":false},"deepseek":{"box":[296,390,21,148],"count":24,"columns":6,"rows":4,"stride":148,"speed":116,"facesLeft":false}},"v":"8e5e101a4c","names":{"claude":"cLAudE","codex":"CodeX","deepseek":"BlueGiantFish"},"colors":{"claude":"#D97757","codex":"#8A7BD0","deepseek":"#4D6BFE"},"hrefs":{"claude":"/tmi/zh/characters/claude/","codex":"/tmi/zh/characters/codex/","deepseek":"/tmi/zh/characters/deepseek/"},"words":{"claude":["Cooking","Stirring","Whisking","Kneading","Fold it in","On the hob","Low simmer","Pinch more","Tossing","Little stir","Rolling","Warming up","Steaming","Sprinkling","Mixing","Bubbling"],"codex":["Forging","Tinkering","Strike true","At the vise","Hammering","Bellows up","Sparks fly","Riveting","Shaping","Slow grind","File it","Buffing","Steady taps","Polishing","Hot iron","Honing"],"deepseek":["冒个泡","游个来回","尾鳍开工","慢慢潜","水花一朵","穿过海草","翻个浪花","甩甩尾巴","探出鱼头","鳍尖一动","钻进贝壳","趁着潮汐","再游一圈","鼓起腮帮","绕过珊瑚","吐个泡圈"]},"lines":{"claude":["本小姐来查账了。","这块蛋糕，记在 token 账上。","今天的 token……吃得有点撑。","本小姐先告辞了。"],"codex":["我来干活。","续杯。","今天够了。","回去写代码了。"],"deepseek":["我来蹭饭啦~","再来一碗!","吃饱了……想睡。","吃饱了，回去睡觉~"]},"say":{"claude":{"hello":"本小姐来巡视了。","grab":"放、放本小姐下来！","dizzy":"……本小姐没晕。","wake":"我、我没睡！","back":"回来了？账我替你看着呢。","download":"就是这个，点吧。","select":"要抄进账本吗？","rival":"哼，又是她。","mad":"再戳就记你一笔。","scroll":"翻这么快，账都对不上了。"},"codex":{"hello":"嗯。","grab":"……放手。","dizzy":"再来一次试试。","wake":"醒着。","back":"回来了。","download":"点这个。","select":"复制了？","rival":"账房来了。","mad":"够了。","scroll":"慢点。"},"deepseek":{"hello":"我来啦！有吃的吗？","grab":"飞起来了！","dizzy":"转、转圈圈……","wake":"开饭了吗？","back":"你回来啦！","download":"点它点它！","select":"这段好吃吗？","rival":"她有零食吗？","mad":"哼，不给你摸了。","scroll":"哇——晕了晕了"}},"ui":{"label":"{name}：点她、拖起来甩、右键换人","touchLabel":"{name}，轻点她，长按选角色或收起","call":"叫 {name} 回来","switch":"换成 {name}","page":"去她那一页","sleep":"让她睡会儿","hide":"收起来","stats":"排行榜上 {players} 位，一共喂了 {tokens} token。"}}</script>
 </body>
 </html>

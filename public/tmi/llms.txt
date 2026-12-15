@@ -1,10 +1,21 @@
 # TMI (Token-Made Intelligence)
 
-> A desktop companion app: little AI girls who live in the bottom-right corner of your screen. They track the tokens you spend with Claude Code, Codex and Kimi Code from local logs, remind you when your AI needs approval or your quota runs low, chat with you through your own Claude / ChatGPT subscription or DeepSeek key, keep memories, and live in a 3D house you buy with tokens. An optional email account (since v0.1.5) syncs balance, homes and companion growth across two computers; the app works without one.
+> TMI is a desktop companion app for macOS and Windows. It tracks local Claude Code, Codex and Kimi Code usage, flags tasks waiting for approval and lets you ask Moni about a selection. Chat and career practice use your own AI plan or key. Start with a free 10 m² home. An optional account adds cross-device sync, friend visits and online Token games. Publishing a ranking is a separate choice.
 
 ## Pages
 - [中文](https://www.tokenforest.com.au/tmi/zh/)
 - [English](https://www.tokenforest.com.au/tmi/en/)
+- [features](https://www.tokenforest.com.au/tmi/en/features/)
+- [characters](https://www.tokenforest.com.au/tmi/en/characters/)
+- [house](https://www.tokenforest.com.au/tmi/en/house/)
+- [friends](https://www.tokenforest.com.au/tmi/en/friends/)
+- [updates](https://www.tokenforest.com.au/tmi/en/updates/)
+- [account](https://www.tokenforest.com.au/tmi/en/account/)
+- [download](https://www.tokenforest.com.au/tmi/en/download/)
+- [faq](https://www.tokenforest.com.au/tmi/en/faq/)
+- [privacy](https://www.tokenforest.com.au/tmi/en/privacy/)
+- [security](https://www.tokenforest.com.au/tmi/en/security/)
+- [terms](https://www.tokenforest.com.au/tmi/en/terms/)
 
 ## Notes
 - Characters are fan creations; Claude, Codex, DeepSeek and other names are trademarks of their owners. Not affiliated with or endorsed by them.
