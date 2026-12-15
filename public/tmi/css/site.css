@@ -1,6 +1,4 @@
-/* TMI 官网。画法照 App 的设计契约《她的账本》(Token-Forest/docs/design/DESIGN.md):
-   纸底墨线、直角、2.5px 墨线框加一层错开的网点当投影;她的颜色只给她的名牌和她那家的数据。
-   网点只有一种网线数(点距 4px)、一个角度,深浅只靠点的大小。不用 emoji、图标字体、圆角卡片、模糊阴影。 */
+/* Base layout, app illustrations and widgets. spark.css is the shared site theme. */
 
 @font-face { font-family: "JetBrains Mono"; src: url("/tmi/fonts/JetBrainsMono-Regular.woff2") format("woff2"), url("/tmi/fonts/JetBrainsMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("/tmi/fonts/JetBrainsMono-Bold.woff2") format("woff2"), url("/tmi/fonts/JetBrainsMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }

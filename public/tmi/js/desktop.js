@@ -37,6 +37,7 @@ function drawGlyphs(image, canvas, cols) {
 }
 
 function printingPress(root) {
+  const slider = root.querySelector("[data-wipe]");
   const choices = [...root.querySelectorAll("[data-portrait-choice]")];
   const castLinks = document.querySelectorAll("a[data-cast-link]");
   const prints = new Map([...root.querySelectorAll("[data-print]")].map(el => [el.dataset.print, {
@@ -124,6 +125,11 @@ function printingPress(root) {
 
   function display(id, poseIndex) {
     version++;
+    if (slider) slider.value = 0;
+    for (const {image,canvas} of prints.values()) {
+      image.style.removeProperty("clip-path");
+      canvas.style.removeProperty("clip-path");
+    }
     animations.forEach(a => a.cancel());
     animations = [];
     nextOnReturn = false;
@@ -168,6 +174,21 @@ function printingPress(root) {
   document.addEventListener("visibilitychange", sync);
   motion.addEventListener("change", () => display(person, index));
   root.querySelector("[data-print-controls]").hidden = false;
+  if (slider) {
+    slider.hidden = false;
+    slider.addEventListener("input",async () => {
+      const current = ++version;
+      animations.forEach(a=>a.cancel());
+      animations = [];
+      phase = "manual";
+      const art = prints.get(person);
+      try { await art.image.decode(); } catch { return; }
+      if (version !== current || !updateInk(art)) return;
+      const cut = Number(slider.value);
+      art.image.style.clipPath = "inset(0 0 0 "+cut+"%)";
+      art.canvas.style.clipPath = "inset(0 "+(100-cut)+"% 0 0)";
+    });
+  }
   display(person, 0);
 }
 

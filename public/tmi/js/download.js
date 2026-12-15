@@ -14,18 +14,36 @@ const phone = $("[data-phone]");
 if (phone && isPhone) {
   phone.hidden = false;
   const b = $("[data-copy]", phone);
-  b.addEventListener("click", () => navigator.clipboard?.writeText(location.href).then(() => { b.textContent = b.dataset.done; }));
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href); b.textContent = b.dataset.done; }
+    catch { b.textContent = location.href; }
+  });
 }
 
 // 页签
 function setOS(o) {
-  $$("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === o)));
+  $$("[data-choose-os]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.chooseOs===o)));
+  for (const tab of tabs) {
+    const active = tab.dataset.tab === o;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+  }
   $$("[data-dl] [data-os]").forEach((a) => { a.hidden = a.dataset.os !== o; });
   $$("[data-os-other]").forEach((a) => { a.hidden = a.dataset.osOther === o; });
-  $$(".dlb-hero [data-for], .stps, .chips").forEach((el) => { el.hidden = el.dataset.for !== o; });
+  $$(".dlb-hero [data-for], #verify [data-for], .stps, .chips").forEach((el) => { el.hidden = el.dataset.for !== o; });
   watch();
 }
-$$("[data-tab]").forEach((t) => t.addEventListener("click", () => setOS(t.dataset.tab)));
+const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => setOS(tab.dataset.tab));
+  tab.addEventListener("keydown", event => {
+    const dest = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+    if (dest === undefined) return;
+    event.preventDefault();
+    setOS(tabs[dest].dataset.tab);
+    tabs[dest].focus();
+  });
+});
 
 // 卡在哪一步:跳过去,那一步的号码闪两下
 $$("[data-jump]").forEach((a) => a.addEventListener("click", (e) => {
@@ -46,4 +64,15 @@ function watch() {
   $$(".stps:not([hidden]) .stp:not(.in)").forEach((li) => io.observe(li));
 }
 if (!reduce && "IntersectionObserver" in window) $$(".stps").forEach((ol) => ol.classList.add("anim"));
+$(".os-picker").hidden=false;
+$$("[data-choose-os]").forEach(b=>b.addEventListener("click",()=>setOS(b.dataset.chooseOs)));
+function syncOS() {
+  const match = location.hash.match(/^#(mac|win)-\d+$/);
+  if (match) {
+    setOS(match[1]);
+    document.getElementById(match[0].slice(1))?.scrollIntoView();
+  }
+}
 setOS(detectOS());
+syncOS();
+addEventListener("hashchange",syncOS);

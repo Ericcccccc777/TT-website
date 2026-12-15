@@ -1,6 +1,6 @@
 # Feature: TMI site at /tmi
 
-## Status: AS-BUILT 2026-11-28 · updated 2026-12-12 for TMI v0.1.5
+## Status: AS-BUILT 2026-11-28 · updated 2026-12-15 for TMI v0.1.6
 
 ## 1. What this feature is for
 
@@ -14,9 +14,17 @@ TMI (Token-Made Intelligence) is the desktop app that replaced the tree game: AI
 
 ### 2.2 A visitor browses the TMI site
 
-Every page of the TMI site is reachable under `/tmi/<lang>/…`: home, characters, features, house, comics, account, leaderboard, download, FAQ, about, privacy, security, terms. The leaderboard pages read the same Supabase database as this site, read-only, with the public anon key.
+Every page of the TMI site is reachable under `/tmi/<lang>/…`: home, characters, features, house, friends, updates, comics, account, leaderboard, download, FAQ, about, privacy, security, terms. The leaderboard pages read the same Supabase database as this site, read-only, with the public anon key.
 
 The account page (`/tmi/<lang>/account/`, added for v0.1.5) explains the optional email account: the three sign-in steps in the app, what syncs and what stays on the computer, two computers at once, balance and gifts, joining the leaderboard, signing out and deleting. While the build runs with `--no-comics`, the comics page still exists but is left out of the top bar, the footer and the sitemap, and carries `noindex`.
+
+#### TMI 0.1.6 walkthrough
+
+- Pick a companion on the home page or from the desktop pet menu. Selection, visibility and language stay in browser storage. The walking sheet and individual poses share an image-content version. If the sheet dimensions disagree with the frame grid, the pet walks using individual poses.
+- The five illustrated scenes lead to task-based feature groups, three room layouts and Friends. The invitation walkthrough, pixel board and Moni timetable work locally. The site does not capture a screen, send invitations, open a room or spend Tokens.
+- `/tmi/<lang>/friends/` explains approval, separate doors and personal visits. `/tmi/<lang>/updates/` links to the new features. Account, ranking and download pages distinguish public and private information and support the current desktop flow.
+- The privacy notice is v1.3, effective with TMI v0.1.6. The security policy mirrors the candidate. The app's English licence is still the 1.1-beta draft. Each page displays a separate guide above the shared source. Review the licence’s data transfer and update wording before publication.
+- Local smoke checks cover old walking sheets, touch and desktop widths, both languages, hash navigation, the two installer filenames, verification commands and links between notices. Check the public GitHub release before a single combined site deployment. Keep unrelated database changes separate.
 
 ### 2.3 The TMI desktop app links here
 
