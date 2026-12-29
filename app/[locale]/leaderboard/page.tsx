@@ -508,7 +508,7 @@ export default async function LeaderboardPage({
           {/* Live badge sample from the SVG endpoint — always the current design. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/badge/demo.svg"
+            src="/badge/demo.svg?v=tmi-1"
             alt={t("badgeAlt")}
             width={460}
             height={140}

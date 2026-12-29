@@ -1,6 +1,6 @@
 // 排行榜页:四个页签(总榜 / 近 30 天 / 厂商和模型 / 按价格折算),每页 50 人,地址里记 ?tab=&page=。
-import { rest, stats, partners, playerRow, el, fmt, inList, vendorOf } from "./data.js";
-import { money, fullNum } from "./format.js";
+import { rest, stats, partners, playerRow, el, fmt, inList, vendorOf } from "./data.js?v=fcabea8e00e0";
+import { money, fullNum } from "./format.js?v=fcabea8e00e0";
 
 const root = document.querySelector("[data-board-page]");
 const S = JSON.parse(root.dataset.strings);
@@ -173,8 +173,8 @@ for (const [i, b] of tabs.entries()) {
     event.preventDefault(); tabs[dest].focus(); tabs[dest].click();
   });
 }
-pager.querySelector("[data-prev]").addEventListener("click", () => { page = Math.max(1, page - 1); show(true); root.scrollIntoView(); });
-pager.querySelector("[data-next]").addEventListener("click", () => { page += 1; show(true); root.scrollIntoView(); });
+pager.querySelector("[data-prev]").addEventListener("click", () => { page = Math.max(1, page - 1); show(true); (root.querySelector("[data-board-top]") || root).scrollIntoView(); });
+pager.querySelector("[data-next]").addEventListener("click", () => { page += 1; show(true); (root.querySelector("[data-board-top]") || root).scrollIntoView(); });
 window.addEventListener("popstate", () => { readUrl(); show(); });
 readUrl();
 loadStats();

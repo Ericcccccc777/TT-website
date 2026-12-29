@@ -37,7 +37,7 @@ export function GET() {
 - Opt-in global leaderboard: ${base}/en/leaderboard
 
 ## README badge
-- A live SVG badge (species, growth stage, total tokens, world rank) you paste into your GitHub profile README; it updates itself from the leaderboard. You copy your own badge from inside the app (menu: Leaderboard → Badge Setup). How-to: ${base}/en/badge
+- TMI’s GitHub README badge shows the chosen companion, ∞ stage, total tokens and global rank. Join the public leaderboard, then copy the badge under Account & rank → Badge setup… in TMI. [Badge guide](${base}/en/badge)
 
 ## Guides
 - How much does Claude Code cost? Token pricing explained: ${base}/en/claude-code-cost

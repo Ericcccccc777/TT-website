@@ -1,6 +1,6 @@
 # Feature: TMI site at /tmi
 
-## Status: AS-BUILT 2026-11-28 · updated 2026-12-15 for TMI v0.1.6
+## Status: AS-BUILT 2026-11-28 · updated 2026-12-28 for TMI v0.1.7
 
 ## 1. What this feature is for
 
@@ -18,7 +18,16 @@ Every page of the TMI site is reachable under `/tmi/<lang>/…`: home, character
 
 The account page (`/tmi/<lang>/account/`, added for v0.1.5) explains the optional email account: the three sign-in steps in the app, what syncs and what stays on the computer, two computers at once, balance and gifts, joining the leaderboard, signing out and deleting. While the build runs with `--no-comics`, the comics page still exists but is left out of the top bar, the footer and the sitemap, and carries `noindex`.
 
-#### TMI 0.1.6 walkthrough
+#### TMI 0.1.7 public beta
+
+- The Chinese and English editions share a comic layout. The home page has a draggable companion, task panels, a local Moni demonstration, memory art and a room slider. The four companion pages include Hajimi at `characters/hajimi/`.
+- The house and friends pages use day and night scenes and local interactions. The account walkthrough simulates email verification. The leaderboard illustrates usage as a stack of pages, with the public rankings and player profiles below it.
+- The static site and the [badge route](badge.md) ship together. Current and earlier badge URLs render TMI artwork. New copies append `?v=tmi-1` to refresh README previews.
+- The download page uses the GitHub release tag and the measured file sizes of the two public installers. Only the studio, small apartment and one-bedroom home are available.
+- Privacy notice 1.4, the security policy and the English 1.1-beta licence come from the 0.1.7 release candidate. The reading guide is separate from the original documents.
+- Run `node --test tools/test_acts.mjs tools/test_public_pages.mjs` in the static source. Run `node tools/check_links.mjs <output parent> /tmi` for the generated files. Test the Next.js badge with and without the design query.
+
+#### TMI 0.1.6 walkthrough (previous release)
 
 - Pick a companion on the home page or from the desktop pet menu. Selection, visibility and language stay in browser storage. The walking sheet and individual poses share an image-content version. If the sheet dimensions disagree with the frame grid, the pet walks using individual poses.
 - The five illustrated scenes lead to task-based feature groups, three room layouts and Friends. The invitation walkthrough, pixel board and Moni timetable work locally. The site does not capture a screen, send invitations, open a room or spend Tokens.
@@ -28,7 +37,7 @@ The account page (`/tmi/<lang>/account/`, added for v0.1.5) explains the optiona
 
 ### 2.3 The TMI desktop app links here
 
-The app's privacy, security, terms and leaderboard links open `/tmi/zh/…` or `/tmi/en/…` (Japanese and Korean fall back to English until the TMI site has those languages). The app's README badge image is still served by this site at `/badge/<id>.svg`.
+The app's privacy, security, terms and leaderboard links open `/tmi/zh/…` or `/tmi/en/…` (Japanese and Korean fall back to English until the TMI site has those languages). The [README badge](badge.md) uses `/badge/<id>.svg?v=tmi-1`. Older links without the query keep working. The Next.js route draws the TMI portrait, the ∞ stage when available and a rank stamp. Deploy the route and its artwork together. Updating the static pages alone leaves the previous renderer in place.
 
 ### 2.4 Registered accounts on the leaderboard
 
@@ -76,11 +85,11 @@ The email-account rollout uses migrations 0036–0038 together. Public profiles 
 
 Apply the schema before publishing the site clients. Keep the existing Supabase project and Singapore region. Verify guest badges, hidden accounts, one published row per account, model aggregation and old wallet compatibility. Email delivery and templates are configured separately in Supabase Auth.
 
-The site uses `main_chan` and `ring_stage` from the public views for the chosen companion and her highest stage. The profile shows all nine stages. Private accounts, balances, allowance records and activity counts stay off the site. When the old schema omits these fields, the site keeps the legacy avatar and hides the stage. Test both schemas before shipping.
+The site uses `main_chan` and `ring_stage` from the public views for the chosen companion and her highest stage. The profile previews all nine stages for companions with a growth track. Hajimi (`gemini`) uses `hajimi.webp` on the board and profile. Omit the stage, even if a stale row has a value. Her README badge follows the same rule. Private accounts, balances, allowance records and activity counts stay off the site. When the old schema omits these fields, the site keeps the legacy avatar and hides the stage. Test both schemas before shipping.
 
 Migration 20261210124715 splits installation counters from public scores. The default is two concurrent devices and two historical imports. Never derive a public score by adding installation meters or by including wallet grants. Display only the moderated account projection. Companion notes, goals, counters, installation IDs and plan limits are private. Check both language versions of the privacy and security pages when changing the sync contract.
 
 ## 5. Out of scope
 
-- The Token Forest pages, downloads, leaderboard and badge of this site are unchanged.
+- The legacy Token Forest downloads and leaderboard layout stay in place. The README badge and its guide are shared with TMI.
 - A separate domain or Netlify site for TMI.
