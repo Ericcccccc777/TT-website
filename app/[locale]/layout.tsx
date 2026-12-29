@@ -53,7 +53,7 @@ const notoSansSC = Noto_Sans_SC({
 });
 
 const notoSansJP = Noto_Sans_JP({
-  weight: ["400", "500", "700"],
+  weight: "variable",
   subsets: ["latin"],
   variable: "--font-body",
   display: "swap",

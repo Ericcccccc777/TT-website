@@ -285,33 +285,28 @@ export const SEO_COPY: Record<string, Partial<Record<Locale, SeoCopy>>> = {
   },
   "/badge": {
     en: {
-      title: "Token Forest README Badge — Show Your Claude Code Stats",
+      title: "TMI leaderboard badge for your GitHub profile",
       description:
-        "A live GitHub README badge of your Token Forest — tree, tokens, and worldwide rank. Paste one line of Markdown; it updates itself as your tree grows.",
-      keywords: [
-        "token forest badge",
-        "github readme coding badge",
-        "claude code stats badge",
-        "coding stats readme",
-      ],
+        "Show your companion, ∞ stage, total tokens and global rank in your GitHub README. Paste one line from TMI and the badge updates automatically.",
+      keywords: ["TMI badge", "GitHub README badge", "token leaderboard"],
     },
     zh: {
-      title: "Token Forest README 徽章 — 秀出你的 Claude Code 数据",
+      title: "TMI 的 GitHub 个人主页徽章",
       description:
-        "一张实时的 GitHub README 徽章:你的树、token 总量、全球排名。贴一行 Markdown,它会随你的树成长自己更新。",
-      keywords: ["token forest 徽章", "github readme 徽章", "claude code 徽章", "编程数据徽章"],
+        "把你选择的榜单主角、∞ 阶段、累计 token 和全球排名放进 GitHub README。只需粘贴一次，成绩自动更新。",
+      keywords: ["TMI 徽章", "GitHub README 徽章", "token 排名"],
     },
     ja: {
-      title: "Token Forest README バッジ — Claude Code の実績を表示",
+      title: "GitHub プロフィール用 TMI ランキングバッジ",
       description:
-        "あなたの Token Forest のライブ GitHub README バッジ——木・トークン・世界ランク。Markdown を 1 行貼るだけ、木が育つと自動更新。",
-      keywords: ["token forest バッジ", "github readme バッジ", "claude code バッジ"],
+        "キャラクター、∞ の段階、累計トークン数と世界順位を GitHub README に表示。TMI から 1 行貼り付ければ自動更新されます。",
+      keywords: ["TMI バッジ", "GitHub README バッジ", "トークンランキング"],
     },
     ko: {
-      title: "Token Forest README 배지 — Claude Code 통계 자랑하기",
+      title: "GitHub 프로필용 TMI 리더보드 배지",
       description:
-        "당신의 Token Forest 실시간 GitHub README 배지——나무, 토큰, 세계 순위. Markdown 한 줄만 붙이면 나무가 자라며 스스로 업데이트됩니다.",
-      keywords: ["token forest 배지", "github readme 배지", "claude code 배지"],
+        "GitHub README에 캐릭터와 ∞ 단계, 누적 토큰 수, 세계 순위를 표시하세요. TMI에서 한 줄만 붙여 넣으면 자동으로 갱신돼요.",
+      keywords: ["TMI 배지", "GitHub README 배지", "토큰 순위"],
     },
   },
   "/leaderboard/value": {

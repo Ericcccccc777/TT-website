@@ -100,6 +100,28 @@
 
   /* Neon section-title size (bigger + responsive) */
   --text-neon: clamp(2.05rem, 4.2vw, 2.4rem);
+
+  /* Parchment palette shared by the dashboard and its homepage preview. */
+  --dash-wood-hi: #b07434;
+  --dash-wood-mid: #96591f;
+  --dash-wood-lo: #7c4a1e;
+  --dash-wood-edge: #1c1206;
+  --dash-tab-edge: #241505;
+  --dash-parchment: #f2dfae;
+  --dash-card: #faedc8;
+  --dash-slot: #e3cd8f;
+  --dash-line: #452508;
+  --dash-card-line: #4a2a0d;
+  --dash-card-inner: #e7cd92;
+  --dash-ink: #33210d;
+  --dash-ink-soft: #7c5a2a;
+  --dash-claude: #e0885f;
+  --dash-codex: #5cc2c9;
+  --dash-heat-0: #eadcab;
+  --dash-heat-1: #b9d98b;
+  --dash-heat-2: #8cc46a;
+  --dash-heat-3: #57a94e;
+  --dash-heat-4: #2e7d3c;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -958,7 +980,7 @@ footer {
 /* Pixel-font headings: wrap gracefully on narrow viewports */
 [style*="--font-pixel"],
 [style*="font-pixel"] {
-  word-break: break-word;
+  word-break: normal;
   overflow-wrap: anywhere;
 }
 
@@ -1850,7 +1872,7 @@ body {
   }
 }
 
-@media (min-width: 640px) {
+@media (width >= 640px) {
   @supports (animation-timeline: scroll()) {
     .scroll-hud {
       display: block;
@@ -1973,28 +1995,6 @@ body {
    (Token-Forest design_handoff_dashboard_v2a) — deliberately NOT
    site tokens: the mock reproduces the real app window.
 ───────────────────────────────────────────────────────────── */
-:root {
-  --dash-wood-hi: #b07434;
-  --dash-wood-mid: #96591f;
-  --dash-wood-lo: #7c4a1e;
-  --dash-wood-edge: #1c1206;
-  --dash-tab-edge: #241505;
-  --dash-parchment: #f2dfae;
-  --dash-card: #faedc8;
-  --dash-slot: #e3cd8f;
-  --dash-line: #452508;
-  --dash-card-line: #4a2a0d;
-  --dash-card-inner: #e7cd92;
-  --dash-ink: #33210d;
-  --dash-ink-soft: #7c5a2a;
-  --dash-claude: #e0885f;
-  --dash-codex: #5cc2c9;
-  --dash-heat-0: #eadcab;
-  --dash-heat-1: #b9d98b;
-  --dash-heat-2: #8cc46a;
-  --dash-heat-3: #57a94e;
-  --dash-heat-4: #2e7d3c;
-}
 
 /* Parchment card inside the mock window */
 .dash-card {

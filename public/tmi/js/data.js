@@ -1,12 +1,14 @@
 // 读排行榜:和旧官网同一个 Supabase 项目,只用公开的 anon key 读公开的视图(权限在数据库的 RLS)。
 // 网站不写数据库。页面上的字一律 textContent。
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
-import { bigNum, ago, regionName } from "./format.js";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js?v=fcabea8e00e0";
+import { bigNum, ago, regionName } from "./format.js?v=fcabea8e00e0";
 
 export const LANG = document.body.dataset.lang || "zh";
 export const SUPABASE = SUPABASE_URL;
-export const MAIN = ["claude", "codex", "deepseek"];
-export const COLORS = { claude: "#D97757", codex: "#8A7BD0", deepseek: "#4D6BFE", kimi: "#3D4A8C", glm: "#2F7D6D", gemini: "#4285F4" };
+// Keep legacy guests' deterministic fallback unchanged.
+const LEGACY = ["claude", "codex", "deepseek"];
+export const MAIN = [...LEGACY, "gemini"];
+export const COLORS = { claude: "#D97757", codex: "#8A7BD0", deepseek: "#4D6BFE", kimi: "#3D4A8C", glm: "#2F7D6D", gemini: "#E38FA6" };
 
 export async function rest(query, { count = false, method = "GET", body } = {}) {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) throw new Error("no_db");
@@ -27,10 +29,14 @@ export async function rest(query, { count = false, method = "GET", body } = {}) 
 
 export const inList = (xs) => `(${xs.map((x) => `"${String(x).replace(/"/g, "")}"`).join(",")})`;
 
-export async function stats() {
-  const { data } = await rest("rpc/get_leaderboard_stats", { method: "POST", body: {} });
-  const row = Array.isArray(data) ? data[0] : data;
-  return { players: Number(row?.total_trees || 0), tokens: Number(row?.total_tokens || 0) };
+let counted = null;
+export function stats() {
+  counted ||= rest("rpc/get_leaderboard_stats", { method: "POST", body: {} }).then(({ data }) => {
+    const row = Array.isArray(data) ? data[0] : data;
+    return { players: Number(row?.total_trees || 0), tokens: Number(row?.total_tokens || 0) };
+  });
+  counted.catch(() => { counted = null; });
+  return counted;
 }
 
 // ── 每个人身边站谁:优先用账号主角色，旧版按用量或 id 回退 ──
@@ -48,7 +54,7 @@ export function vendorOf(provider, model = "") {
 export function lotOf(id) {
   let h = 2166136261;
   for (const ch of String(id)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
-  return MAIN[(h >>> 0) % MAIN.length];
+  return LEGACY[(h >>> 0) % LEGACY.length];
 }
 
 /** rows 要有 id;回 Map(id → {who, lot, byVendor})。三次请求:id → user_id → 模型明细。 */
@@ -96,7 +102,7 @@ export function el(tag, attrs = {}, ...kids) {
 
 export function avatar(who, { size = 44, lot = false } = {}) {
   return el("span", { class: `ava${lot ? " is-lot" : ""}`, style: `--c:${COLORS[who] || "#1F1E1D"};width:${size}px;height:${size}px` },
-    el("img", { src: `/tmi/img/avatars/${who}.webp`, width: size, height: size, alt: "", loading: "lazy" }));
+    el("img", { src: `/tmi/img/avatars/${who === "gemini" ? "hajimi" : who}.webp`, width: size, height: size, alt: "", loading: "lazy" }));
 }
 
 export function region(code) {
@@ -137,7 +143,7 @@ export const STAGES = LANG === "zh" ? ["初见","回声","连线","同栖","共�
 export function ringLabel(stage) {
   return Number.isInteger(stage) && stage >= 1 && stage <= 9 ? `∞ ${stage}/9 · ${STAGES[stage - 1]}` : "";
 }
-const castName = { claude: "cLAudE", codex: "CodeX", deepseek: LANG === "zh" ? "大肥鱼" : "BlueGiantFish" };
+const castName = { claude: "Claudy", codex: "Codexy", deepseek: LANG === "zh" ? "大肥鱼" : "BlueGiantFish", gemini: LANG === "zh" ? "哈吉米" : "Hajimi" };
 // 0.1.5 起只有账号能新上榜;以前的游客(12-12 快照里的那些)照旧显示,它们的 main_chan 是 null。
 // 只在这一列确实取到了(新版数据库)时才标,旧库退回不带这两列时什么都不标。
 const legacyGuest = (r) => Object.prototype.hasOwnProperty.call(r, "main_chan") && r.main_chan == null;
@@ -148,12 +154,13 @@ export const playerHref = (id) => `/tmi/${LANG}/p/?id=${encodeURIComponent(id)}`
 export function playerRow(r, rank, partner, { score, sub = "", updated = r.updated_at } = {}) {
   const href = playerHref(r.id);
   const name = (r.username || "").trim() || "—";
+  const stage = partner?.who === "gemini" ? "" : ringLabel(r.ring_stage);
   const tr = el("tr", { class: "clickable" },
     el("td", { class: `rank${rank <= 3 ? " top" : ""}`, text: String(rank) }),
     el("td", {}, el("div", { class: "who" }, avatar(partner?.who || lotOf(r.id), { size: 44, lot: partner ? partner.lot : true }),
       el("div", { class: "who-copy" }, el("a", { href, text: name }),
-        partner?.chosen ? el("small", { class: "who-stage", text: [castName[partner.who], ringLabel(r.ring_stage),
-          ringLabel(r.ring_stage) && (LANG === "zh" ? "由客户端同步" : "Synced from app")].filter(Boolean).join(" · ") })
+        partner?.chosen ? el("small", { class: "who-stage", text: [castName[partner.who], stage,
+          stage && (LANG === "zh" ? "由客户端同步" : "Synced from app")].filter(Boolean).join(" · ") })
           : legacyGuest(r) ? el("small", { class: "who-stage is-guest", text: GUEST_NOTE }) : null))),
     el("td", { class: "hide-sm" }, region(r.region)),
     el("td", { class: "r" }, el("span", { class: "tok", text: fmt(score) }), sub ? el("div", { class: "sub", text: sub }) : null),

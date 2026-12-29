@@ -22,7 +22,7 @@ export function bigNum(n, lang = "zh") {
     if (a >= 1e3) return trim(v / 1e3) + "K";
     return String(Math.round(v));
   }
-  const [wan, yi, zhao] = UNITS[lang] || UNITS.zh;
+  const [wan, yi, zhao] = (UNITS[lang] || UNITS.zh).map((u) => (lang === "zh" ? ` ${u}` : u));   // 中文的数字和单位之间空一格
   if (a >= 1e12) return trim(v / 1e12) + zhao;
   if (a >= 1e8) return trim(v / 1e8) + yi;
   if (a >= 1e4) return trim(v / 1e4) + wan;

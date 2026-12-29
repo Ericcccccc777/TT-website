@@ -1,14 +1,15 @@
 // 玩家页:?id=<排行榜那一行的 id>。昵称、项目说明这些是玩家自己填的字,一律 textContent。
-import { rest, partners, el, fmt, avatar, region, vendorOf, COLORS, LANG, SUPABASE, STAGES, ringLabel, MAIN } from "./data.js";
-import { fullNum } from "./format.js";
-import { stars } from "./ring.js";
+import { rest, partners, el, fmt, avatar, region, vendorOf, COLORS, LANG, SUPABASE, STAGES, ringLabel, MAIN } from "./data.js?v=fcabea8e00e0";
+import { fullNum } from "./format.js?v=fcabea8e00e0";
+import { stars } from "./ring.js?v=fcabea8e00e0";
+import { put } from "./stage.js?v=fcabea8e00e0";
 
 const root = document.querySelector("[data-player-page]");
 const S = JSON.parse(root.dataset.strings);
 const $ = (q) => root.querySelector(q);
 const id = new URLSearchParams(location.search).get("id") || "";
 
-const baseTitle = document.title;
+const baseTitle = document.title; let her = null;
 const date = (iso) => {
   const parsed = new Date(iso);
   return Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleDateString(LANG === "zh" ? "zh-CN" : LANG);
@@ -40,6 +41,8 @@ async function main() {
   $("[data-total]").textContent = fmt(row.score);
   $("[data-total]").title = fullNum(row.score);
   $("[data-recent]").textContent = fmt(row.recent_score || 0);
+  const m = (Number(row.score) || 0) / 5e6, tidy = (n, d) => n.toFixed(d).replace(/\.0+$/, "");   // 一页 500 个 token、一厘米 100 页
+  $("[data-pile-height]").textContent = m >= 1000 ? `${tidy(m / 1000, 1)} ${S.km}` : `${tidy(m, m >= 10 ? 0 : 1)} ${S.m}`;
   showProject(row);
   pageState("player");
   showMeta(row);
@@ -69,22 +72,14 @@ async function showMeta(row) {
 async function showCompanion(row) {
   const who = (await partners([row])).get(row.id);
   const w = who?.who || "claude";
-  // 大立绘只有三位主角有(slide_a 和它的尺寸):旧版游客按用量分到小月、智狐、哈基米时,立绘和台词退回 cLAudE,
-  // 下面的名牌和头像照样写分到的那一位。
-  const figWho = MAIN.includes(w) ? w : "claude";
-  const art = S.boxes[figWho];
-  $("[data-fig]").style.setProperty("--c", COLORS[figWho]);
-  $("[data-fig]").replaceChildren(el("img", { class: "fig", src: `/tmi/img/chars/${figWho}_slide_a.webp`, width: art.w, height: art.h,
-    style: `--nw:${art.width};--nb:${art.below};--body-shift:${art.shift}`, alt: S.latin[figWho] }));
-  const say = S.say?.[figWho];
-  if (say) {
-    $("[data-say]").textContent = say.replace("{total}", fmt(row.score)).replace("{recent}", fmt(row.recent_score || 0));
-    $("[data-say]").hidden = false;
-  }
+  // 旧版游客按用量分到小月、智狐时，站出来的是 Claudy，名牌和头像照写分到的那一位。
+  const figWho = MAIN.includes(w) ? w : "claude", say = S.say?.[figWho];
+  her?.off(); her = put($("[data-fig]"), figWho, { act: "idle", tall: .66, foot: 16, max: 1.7 });
+  if (say) setTimeout(() => { her.g.do("wave", { then: () => her.g.do("idle") }); her.g.say(say.replace("{total}", fmt(row.score)).replace("{recent}", fmt(row.recent_score || 0)), 9000); }, 500);
   const partner = $("[data-partner]");
   partner.replaceChildren(avatar(w, { size: 56, lot: who?.lot }), el("div", {},
     el("small", { class: "muted", text: S.partner }),
-    el("div", {}, el("b", { style: `font-family:var(--serif);font-size:22px;color:${COLORS[w]}`, text: S.latin[w] }), (S.names[w] !== S.latin[w] ? el("span", { class: "muted", text: ` ${S.names[w]}` }) : null)),
+    el("div", {}, el("b", { style: `color:${COLORS[w]}`, text: S.latin[w] }), (S.names[w] !== S.latin[w] ? el("span", { class: "muted", text: ` ${S.names[w]}` }) : null)),
     el("small", { class: "fine", text: who?.chosen ? S.partnerChosen : who?.lot ? S.partnerLot : S.partnerBy.replace("{ai}", S.ai[w]) })));
 
   palace(row, w);
@@ -152,6 +147,8 @@ async function compareStage(who, level, note) {
 function palace(row, w) {
   const box = $("[data-palace]");
   if (!box) return;
+  // 哈吉米没有 ∞ 阶段或预览图，不能套用 Claudy 的图集。
+  if (w === "gemini") { box.hidden = true; return; }
   const level = ringLabel(row.ring_stage) ? row.ring_stage : null;
   const canvas = box.querySelector("canvas");
   const caption = $("[data-preview-label]");
